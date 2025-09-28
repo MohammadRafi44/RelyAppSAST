@@ -4,12 +4,12 @@ const initialState = {
 
 }
 
-const dashBoardSlice = createSlice({
-  name: 'dashBoardSlice',
+const dashboardSlice = createSlice({
+  name: 'dashboardSlice',
   initialState,
   reducers: {}
 });
 
-export const {} = dashBoardSlice.actions
+export const {} = dashboardSlice.actions
 
-export default dashBoardSlice.reducer
+export default dashboardSlice.reducer

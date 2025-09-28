@@ -1,6 +1,6 @@
 import { combineReducers } from 'redux';
 import authSlice from '../../features/auth/state/auth_slice';
-import dashBoardSlice from '../../features/dashboard/state/dashboardSlice';
+import dashboardSlice from '../../features/dashboard/state/dashboardSlice';
 import themeSlice from './themeSlice';
 import languageSlice from './languageSlice';
 import common_types from '@core/types/common_types';
@@ -9,7 +9,7 @@ import { Api } from '../config/api_config';
 // Combine multiple reducers
 const appReducer = combineReducers({
   auth: authSlice,
-  dashBoardSlice: dashBoardSlice,
+  dashboardSlice: dashboardSlice,
   theme: themeSlice,
   language: languageSlice,
   [Api.reducerPath]:Api.reducer
