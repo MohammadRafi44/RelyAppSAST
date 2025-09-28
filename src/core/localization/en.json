@@ -1,0 +1,128 @@
+{
+  "login": {
+    "title": "Your job, simplified",
+    "benefit1": "Everything work related, centralized",
+    "benefit2": "Leaves, payslips, issues: simplified",
+    "benefit3": "Never miss any task or update",
+    "cta": "Get started now!",
+    "disclaimer": "By getting started you are accepting T&Cs and Privacy Policy",
+    "yourJob":"Your job,",
+    "simplified":"simplified",
+    "byGettingStarted":"By getting started you are accepting ",
+    "termsAndConditions":"T&Cs",
+    "and":"and",
+    "privacyPolicy":"Privacy Policy"
+  }
+  ,
+  "employeeId": {
+    "back": "Back",
+    "title": "Welcome to Rely",
+    "subtitle": "Please enter your Employee ID to log in",
+    "label": "Employee ID",
+    "hint": "Employee ID",
+    "helpTitle": "Need help?",
+    "help": "If you have a problem to login, tap here",
+    "error": "Please enter a valid Employee ID",
+    "continue": "Continue",
+    "sending": "Sending OTP...",
+    "invalidEmployeeId":"Invalid ID. If you have a problem logging in,",
+    "tapHere": "tap here",
+    "employeeIdQuery":"What’s the employee ID and how can I get it?",
+    "needInformation":"(Need information for this copy!)",
+    "havingProblem":"It seems you are having problems to login",
+    "havingProblemDesc":"Please reach out to your supervisor/line manager in case you need help.",
+    "LoginWithDifferent":"Login with different employee ID"
+  }
+  ,
+  "otp": {
+    "title": "Enter the 6-digit code",
+    "subtitle": "We just sent a One Time Password (OTP) to your registered number {{phoneMasked}}.\n\nPlease type it in here to continue:",
+    "resendCountdown": "Didn't receive the code? Send another one in {{seconds}} seconds...",
+    "resend": "Resend code",
+    "continue": "Continue",
+    "error": {
+      "title": "Invalid code. To resend the OTP code, tap here",
+      "invalidCode": "Invalid code. To resend the OTP code, "
+    },
+    "resendButton": "Resend OTP code",
+    "failedLogin": {
+      "title": "You have failed to log in 3 times",
+      "message": "Please reach out to your supervisor/line manager to login.",
+      "close": "Close"
+    }
+  }
+  ,
+  "permissions": {
+    "title": "We need you to enable push notifications",
+    "subtitle": "This action is mandatory, as notifications are essential for the app to function properly.",
+    "cta": "Enable push notifications",
+    "requiredTitle": "Notifications Required",
+    "requiredBody": "Push notifications are mandatory for the app to function properly. Please enable them in settings.",
+    "openSettings": "Open Settings"
+  },
+  "permissionsIntro": {
+    "title": "Make the most of your experience",
+    "location": {
+      "title": "Allow location permissions",
+      "subtitle": "This help us show you relevant tasks and streamline your workday."
+    },
+    "biometric": {
+      "title": "Enable biometric access",
+      "subtitle": "So you can log in instantly and securely to your account."
+    },
+    "continue": "Continue"
+  },
+  "pinLogin": {
+    "title": "Welcome back",
+    "subtitle": "Enter your 6-digit PIN to continue",
+    "cta": "Continue"
+  },
+  "success": {
+    "title": "It is all set!",
+    "subtitle": "Welcome to Rely!\nFrom now on you can count on us to keep your work life organized and hassle-free!",
+    "cta": "Explore the app"
+  },
+  "userLogin": {
+    "hello": "Hello 👋",
+    "login": "Log in",
+    "differentId": "Log in with different Employee ID"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close":"Close",
+    "tapHere": "tap here"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Welcome to your dashboard",
+    "overview": "Overview",
+    "description": "This is your main dashboard where you can manage your work and tasks.",
+    "quickActions": "Quick Actions",
+    "viewTasks": "View Tasks",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "demo": {
+    "title": "Theme & Localization Demo",
+    "subtitle": "Showcasing dark/light theme and RTL support",
+    "themeSection": "Theme Controls",
+    "currentTheme": "Current theme: {{theme}}",
+    "currentLanguage": "Current language: {{language}}",
+    "rtlStatus": "RTL mode: {{status}}",
+    "colorPalette": "Color Palette",
+    "buttonVariants": "Button Variants",
+    "primaryButton": "Primary",
+    "secondaryButton": "Secondary",
+    "outlineButton": "Outline",
+    "ghostButton": "Ghost",
+    "textVariants": "Text Variants",
+    "onBackgroundText": "On Background Text",
+    "onSurfaceText": "On Surface Text",
+    "onSurfaceVariantText": "On Surface Variant Text",
+    "buttonFeatures": "Button Features Demo",
+    "rtlDemo": "RTL Support Demo",
+    "rtlText": "This text shows in Arabic with RTL support"
+  }
+}
+
+

@@ -1,0 +1,6 @@
+export default {
+    AUTH_SCREEN:'authScreen',
+    DASHBOARD_SCREEN:'dashboardScreen',
+    ONBOARDING_SCREEN:'onboardingScreen',
+    DEMO_SCREEN:'demoScreen',
+}

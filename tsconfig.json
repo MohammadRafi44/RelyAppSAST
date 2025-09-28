@@ -1,5 +1,18 @@
 {
-  "extends": "@react-native/typescript-config",
-  "include": ["**/*.ts", "**/*.tsx"],
-  "exclude": ["**/node_modules", "**/Pods"]
+  "extends": "@react-native/typescript-config/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react",
+    "baseUrl": ".",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@component/*": ["src/core/components/*"],
+      "@utils/*": ["src/core/utils/*"],
+      "@visuals/*": ["src/core/visuals/*"],
+      "@config/*": ["src/core/config/*"],
+      "@assets/*": ["src/core/assets/*"],
+      "@routes/*": ["src/core/routes/*"],
+      "@core/*": ["src/core/*"],
+    }
+  }
 }

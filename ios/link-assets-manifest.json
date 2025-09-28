@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "src/core/assets/fonts/SSTArabicBold.ttf",
+      "sha1": "a136f26213c3a69094062c8848f3719f8f739e56"
+    },
+    {
+      "path": "src/core/assets/fonts/SSTArabicLight.ttf",
+      "sha1": "3c058cdd5576798cee4e27c8db3af549e2cff791"
+    },
+    {
+      "path": "src/core/assets/fonts/SSTArabicMedium.ttf",
+      "sha1": "d0f3aaedb5645df8700f3963ad84b03f329e9057"
+    },
+    {
+      "path": "src/core/assets/fonts/SSTArabicRoman.ttf",
+      "sha1": "13c6c6378b4ac8cab22fd6a50332305010407dbc"
+    }
+  ]
+}
