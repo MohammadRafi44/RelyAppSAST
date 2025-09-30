@@ -3,6 +3,7 @@ import { TouchableOpacity, TouchableOpacityProps, StyleSheet, ViewStyle, TextSty
 import { ThemedText } from '@component/ThemedText';
 import { useAppTheme } from '@core/hooks/useAppTheme';
 import { _scaleWidth, _scaleHeight, _scaleFontSize, _scaleBorderRadius } from '../config/ui_config';
+import app_fonts from '@visuals/app_fonts';
 
 interface ThemedButtonProps extends TouchableOpacityProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -42,7 +43,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
 
   const getButtonStyle = (): ViewStyle => {
     const baseStyle: ViewStyle = {
-      borderRadius: _scaleBorderRadius(1), // 1% of screen height
+      borderRadius: _scaleBorderRadius(10),
       alignItems: 'center',
       justifyContent: 'center',
       flexDirection: 'row',
@@ -197,7 +198,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
 
 const styles = StyleSheet.create({
   text: {
-    fontWeight: '600',
+    fontFamily: app_fonts.medium,
     textAlign: 'center',
   },
   loadingIndicator: {

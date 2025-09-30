@@ -13,7 +13,7 @@ import {
   FloatingActionButton,
 } from '../components';
 
-const ProfileScreen = () => {
+const ProfileScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createProfileScreenStyles(colors, isRTL);
@@ -101,10 +101,7 @@ const ProfileScreen = () => {
         </View>
 
         {/* Job Portal Card */}
-        <JobPortalCard
-          onPress={handleJobPortalPress}
-          applicationsOpen={2}
-        />
+        <JobPortalCard onPress={handleJobPortalPress} applicationsOpen={2} />
 
         {/* Logout Button */}
         <ThemedButton

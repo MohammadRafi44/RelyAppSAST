@@ -9,7 +9,7 @@ const Navigation: React.FC = () => {
     
   return (
     <NavigationContainer ref={navigationRef} onReady={()=>BootSplash.hide({fade:true})}>
-        {false? <AuthNavigator/> : <MainNavigator />}
+        {true? <AuthNavigator/> : <MainNavigator />}
     </NavigationContainer>
   );
 };
