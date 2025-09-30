@@ -39,7 +39,7 @@ const _scaleBorderRadius: ScaleFunction = (size) => hp(size);
 // Function to scale text based on screen size
 const _scaleFontSize: TextScaleFunction = (size) => responsiveFontSize(size);
 
-const isPotrait = orientation === 'portrait';
+const isPortrait = orientation === 'portrait';
 
 export {
   statusBarHeight,
@@ -48,7 +48,7 @@ export {
   widthScreen,
   heightScreen,
   orientation,
-  isPotrait,
+  isPortrait,
   _scaleWidth,
   _scaleHeight,
   _scaleFontSize,

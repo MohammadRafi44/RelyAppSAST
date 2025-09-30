@@ -10,8 +10,6 @@ interface ThemedButtonProps extends TouchableOpacityProps {
   children?: React.ReactNode;
   text?: string;
   textStyle?: TextStyle;
-  customStyle?: ViewStyle;
-  customTextStyle?: TextStyle;
   isLoading?: boolean;
   loadingText?: string;
   disabled?: boolean;
@@ -29,8 +27,6 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
   size = 'medium',
   style,
   textStyle,
-  customStyle,
-  customTextStyle,
   children,
   text,
   isLoading = false,
@@ -163,7 +159,6 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
             style={[
               styles.text,
               { fontSize: getTextSize() },
-              customTextStyle,
               textStyle,
             ]}
           >
@@ -180,7 +175,6 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
         style={[
           styles.text,
           { fontSize: getTextSize() },
-          customTextStyle,
           textStyle,
         ]}
       >
@@ -191,7 +185,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
 
   return (
     <TouchableOpacity
-      style={[getButtonStyle(), customStyle, style]}
+      style={[getButtonStyle(), style]}
       activeOpacity={disabled ? 1 : 0.7}
       disabled={disabled || isLoading}
       {...props}

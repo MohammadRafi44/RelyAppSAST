@@ -6,7 +6,6 @@ import { _scaleWidth, _scaleHeight, _scaleBorderRadius } from '@config/ui_config
 interface ThemedViewProps extends ViewProps {
   variant?: 'background' | 'surface' | 'surfaceVariant' | 'surfaceContainer';
   children?: React.ReactNode;
-  customStyle?: ViewStyle;
   overrideTheme?: boolean;
 }
 
@@ -17,7 +16,6 @@ interface ThemedViewProps extends ViewProps {
 export const ThemedView: React.FC<ThemedViewProps> = ({
   variant = 'background',
   style,
-  customStyle,
   overrideTheme = false,
   children,
   ...props
@@ -44,9 +42,8 @@ export const ThemedView: React.FC<ThemedViewProps> = ({
   return (
     <View
       style={[
-        styles.container,
+        !overrideTheme && styles.container,
         !overrideTheme && { backgroundColor: getBackgroundColor() },
-        customStyle,
         style,
       ]}
       {...props}

@@ -122,6 +122,44 @@
     "buttonFeatures": "Button Features Demo",
     "rtlDemo": "RTL Support Demo",
     "rtlText": "This text shows in Arabic with RTL support"
+  },
+  "profile": {
+    "title": "My profile",
+    "personalData": {
+      "title": "Personal data",
+      "name": "Salem Haddad",
+      "role": "Technician",
+      "personalDetails": "Personal details",
+      "healthInsurance": "Health insurance",
+      "emergencyContact": "Emergency contact"
+    },
+    "leaves": {
+      "title": "Leaves",
+      "daysApproved": "Days approved",
+      "daysPending": "Days pending",
+      "daysOffLeft": "{{count}} days off left"
+    },
+    "documents": {
+      "title": "Documents",
+      "passport": "Passport",
+      "visa-id": "Visa and ID",
+      "drivers-license": "Driver's licence",
+      "certificates": "Certificates"
+    },
+    "roster": {
+      "title": "Roster",
+      "shiftTime": "8 AM - 6 PM",
+      "location": "At dubai mall",
+      "dayOff": "Sundays are your day off, take a rest"
+    },
+    "jobPortal": {
+      "title": "Job portal",
+      "applicationsOpen": "{{count}} Applications open",
+      "hotel-technician": "Hotel technician",
+      "lobby-technician": "Lobby technician",
+      "jobId": "Job ID {{id}}"
+    },
+    "logout": "Logout"
   }
 }
 

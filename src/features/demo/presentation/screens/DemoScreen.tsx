@@ -115,7 +115,7 @@ export const DemoScreen = () => {
           {/* Custom Text Styling */}
           <ThemedText 
             variant="onSurface" 
-            customStyle={styles.customText}
+            style={styles.customText}
             customColor="#FF6B6B"
           >
             Custom Styled Text
@@ -124,7 +124,7 @@ export const DemoScreen = () => {
             variant="onSurface" 
             overrideTheme={true}
             customColor="#4ECDC4"
-            customStyle={styles.customText2}
+            style={styles.customText2}
           >
             Override Theme Text
           </ThemedText>
@@ -176,9 +176,8 @@ export const DemoScreen = () => {
               variant="primary" 
               size="medium"
               text="Custom Style"
-              customStyle={styles.customButton}
-              customTextStyle={styles.customButtonText}
-              style={styles.demoButton}
+              style={[styles.customButton, styles.demoButton]}
+              textStyle={styles.customButtonText}
             />
             <ThemedButton 
               variant="outline" 
@@ -200,13 +199,13 @@ export const DemoScreen = () => {
           </ThemedText>
           
           <ThemedView 
-            customStyle={styles.customView}
+            style={styles.customView}
             overrideTheme={true}
           >
             <ThemedText 
               variant="onSurface" 
               customColor="#FFFFFF"
-              customStyle={styles.customViewText}
+              style={styles.customViewText}
             >
               Custom Styled View
             </ThemedText>

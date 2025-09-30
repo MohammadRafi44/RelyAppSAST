@@ -2,11 +2,11 @@ import * as React from 'react';
 import { Text, TextProps, StyleSheet, TextStyle } from 'react-native';
 import { useAppTheme } from '@core/hooks/useAppTheme';
 import { _scaleFontSize } from '@config/ui_config';
+import app_fonts from '@visuals/app_fonts';
 
 interface ThemedTextProps extends TextProps {
   variant?: 'onBackground' | 'onSurface' | 'onSurfaceVariant' | 'onPrimary' | 'onSecondary';
   children?: React.ReactNode;
-  customStyle?: TextStyle;
   overrideTheme?: boolean;
   customColor?: string;
 }
@@ -18,7 +18,6 @@ interface ThemedTextProps extends TextProps {
 export const ThemedText: React.FC<ThemedTextProps> = ({
   variant = 'onBackground',
   style,
-  customStyle,
   overrideTheme = false,
   customColor,
   children,
@@ -51,7 +50,6 @@ export const ThemedText: React.FC<ThemedTextProps> = ({
       style={[
         styles.text,
         !overrideTheme && { color: getTextColor() },
-        customStyle,
         style,
       ]}
       {...props}
@@ -64,5 +62,7 @@ export const ThemedText: React.FC<ThemedTextProps> = ({
 const styles = StyleSheet.create({
   text: {
     fontSize: _scaleFontSize(2), // 2% of screen width
+    fontFamily: app_fonts.regular,
+    includeFontPadding: false
   },
 });

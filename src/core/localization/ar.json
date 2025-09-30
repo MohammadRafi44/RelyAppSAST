@@ -121,6 +121,44 @@
     "buttonFeatures": "عرض ميزات الأزرار",
     "rtlDemo": "عرض دعم RTL",
     "rtlText": "هذا النص يظهر باللغة العربية مع دعم RTL"
+  },
+  "profile": {
+    "title": "ملفي الشخصي",
+    "personalData": {
+      "title": "البيانات الشخصية",
+      "name": "سالم حداد",
+      "role": "فني",
+      "personalDetails": "التفاصيل الشخصية",
+      "healthInsurance": "التأمين الصحي",
+      "emergencyContact": "جهة الاتصال في حالات الطوارئ"
+    },
+    "leaves": {
+      "title": "الإجازات",
+      "daysApproved": "أيام معتمدة",
+      "daysPending": "أيام معلقة",
+      "daysOffLeft": "{{count}} أيام إجازة متبقية"
+    },
+    "documents": {
+      "title": "المستندات",
+      "passport": "جواز السفر",
+      "visa-id": "التأشيرة والهوية",
+      "drivers-license": "رخصة القيادة",
+      "certificates": "الشهادات"
+    },
+    "roster": {
+      "title": "جدول العمل",
+      "shiftTime": "8 صباحاً - 6 مساءً",
+      "location": "في دبي مول",
+      "dayOff": "الأحد هو يوم إجازتك، استرح"
+    },
+    "jobPortal": {
+      "title": "بوابة الوظائف",
+      "applicationsOpen": "{{count}} طلبات مفتوحة",
+      "hotel-technician": "فني فندق",
+      "lobby-technician": "فني لوبي",
+      "jobId": "رقم الوظيفة {{id}}"
+    },
+    "logout": "تسجيل الخروج"
   }
 }
 

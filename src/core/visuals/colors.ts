@@ -105,6 +105,7 @@ export const baseColors = {
   LOWER_LEFT_BLOOM: '#D7A9F0',
   BOTTOM_BLOOM: '#E9CFF9',
   RIGHT_BOTTOM_BLOOM: '#F3A0D8',
+  DEEP_PURPLE: '#30004F',
 };
 
 // Light theme colors
@@ -116,6 +117,11 @@ export const lightColors = {
   SURFACE: '#F8F9FA',
   SURFACE_VARIANT: '#F1F3F4',
   SURFACE_CONTAINER: '#F6F0FA',
+  
+  // Deep Purple variants for light theme
+  DEEP_PURPLE_LIGHT: '#4A0066',
+  DEEP_PURPLE_MEDIUM: '#30004F',
+  DEEP_PURPLE_DARK: '#1F0033',
   
   // Text colors
   ON_BACKGROUND: '#1A1A1A',
@@ -181,6 +187,11 @@ export const darkColors = {
   SURFACE: '#1A1A1A',
   SURFACE_VARIANT: '#2A2A2A',
   SURFACE_CONTAINER: '#1E1E1E',
+  
+  // Deep Purple variants for dark theme
+  DEEP_PURPLE_LIGHT: '#5C0080',
+  DEEP_PURPLE_MEDIUM: '#4A0066',
+  DEEP_PURPLE_DARK: '#30004F',
   
   // Text colors
   ON_BACKGROUND: '#FFFFFF',
