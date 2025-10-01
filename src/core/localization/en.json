@@ -6,14 +6,13 @@
     "benefit3": "Never miss any task or update",
     "cta": "Get started now!",
     "disclaimer": "By getting started you are accepting T&Cs and Privacy Policy",
-    "yourJob":"Your job,",
-    "simplified":"simplified",
-    "byGettingStarted":"By getting started you are accepting ",
-    "termsAndConditions":"T&Cs",
-    "and":"and",
-    "privacyPolicy":"Privacy Policy"
-  }
-  ,
+    "yourJob": "Your job,",
+    "simplified": "simplified",
+    "byGettingStarted": "By getting started you are accepting ",
+    "termsAndConditions": "T&Cs",
+    "and": "and",
+    "privacyPolicy": "Privacy Policy"
+  },
   "employeeId": {
     "back": "Back",
     "title": "Welcome to Rely",
@@ -25,15 +24,14 @@
     "error": "Please enter a valid Employee ID",
     "continue": "Continue",
     "sending": "Sending OTP...",
-    "invalidEmployeeId":"Invalid ID. If you have a problem logging in,",
+    "invalidEmployeeId": "Invalid ID. If you have a problem logging in,",
     "tapHere": "tap here",
-    "employeeIdQuery":"What’s the employee ID and how can I get it?",
-    "needInformation":"(Need information for this copy!)",
-    "havingProblem":"It seems you are having problems to login",
-    "havingProblemDesc":"Please reach out to your supervisor/line manager in case you need help.",
-    "LoginWithDifferent":"Login with different employee ID"
-  }
-  ,
+    "employeeIdQuery": "What’s the employee ID and how can I get it?",
+    "needInformation": "(Need information for this copy!)",
+    "havingProblem": "It seems you are having problems to login",
+    "havingProblemDesc": "Please reach out to your supervisor/line manager in case you need help.",
+    "LoginWithDifferent": "Login with different employee ID"
+  },
   "otp": {
     "title": "Enter the 6-digit code",
     "subtitle": "We just sent a One Time Password (OTP) to your registered number {{phoneMasked}}.\n\nPlease type it in here to continue:",
@@ -49,10 +47,10 @@
       "title": "You have failed to log in 3 times",
       "message": "Please reach out to your supervisor/line manager to login.",
       "close": "Close"
-    }
-  }
-  ,
-  "permissions": {
+    },
+    "verifying": "verifying"
+  },
+  "notificationPermissions": {
     "title": "We need you to enable push notifications",
     "subtitle": "This action is mandatory, as notifications are essential for the app to function properly.",
     "cta": "Enable push notifications",
@@ -60,7 +58,7 @@
     "requiredBody": "Push notifications are mandatory for the app to function properly. Please enable them in settings.",
     "openSettings": "Open Settings"
   },
-  "permissionsIntro": {
+  "permissions": {
     "title": "Make the most of your experience",
     "location": {
       "title": "Allow location permissions",
@@ -89,7 +87,7 @@
   },
   "common": {
     "cancel": "Cancel",
-    "close":"Close",
+    "close": "Close",
     "tapHere": "tap here"
   },
   "dashboard": {
@@ -164,5 +162,3 @@
     "logout": "Logout"
   }
 }
-
-

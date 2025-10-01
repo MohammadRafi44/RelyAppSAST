@@ -2,7 +2,7 @@ import {
   _scaleBorderRadius,
   _scaleFontSize,
   _scaleHeight,
-  _scaleWidth
+  _scaleWidth,
 } from '@config/ui_config';
 import app_fonts from '@visuals/app_fonts';
 import { ColorScheme } from '@visuals/colors';
@@ -44,7 +44,7 @@ export const createEmployeeIdLoginStyles = (
       paddingVertical: _scaleHeight(1.2),
       marginBottom: _scaleHeight(1),
       backgroundColor: colors.BACKGROUND,
-      flexDirection: isRTL?'row-reverse':'row',
+      flexDirection: isRTL ? 'row-reverse' : 'row',
     },
     inputFocusedStyles: {
       borderColor: colors.PRIMARY,
@@ -80,11 +80,5 @@ export const createEmployeeIdLoginStyles = (
       textDecorationLine: 'underline',
       color: colors.PRIMARY,
       fontSize: _scaleFontSize(1.8),
-    },
-    button: {
-      backgroundColor: colors.PRIMARY,
-      borderRadius: _scaleBorderRadius(3),
-      alignItems: 'center',
-      marginTop: _scaleHeight(3),
     },
   });

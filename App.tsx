@@ -10,7 +10,7 @@ import './src/core/localization'; // Initialize i18n
 const App = () => {
   return (
     <Provider store={store}>
-      <GestureHandlerRootView style={{flex:1}}>
+      <GestureHandlerRootView>
         <PersistGate loading={null} persistor={persistor}>
           <AppContextProvider>
             <Navigation />

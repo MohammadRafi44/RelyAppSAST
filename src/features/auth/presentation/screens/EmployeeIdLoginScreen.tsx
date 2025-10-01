@@ -120,12 +120,11 @@ export const EmployeeIdLoginScreen: React.FC = () => {
             </ThemedView>
 
             <ThemedButton
-              style={styles.button}
               onPress={handleContinue}
               text={
                 isLoading ? t('employeeId.sending') : t('employeeId.continue')
               }
-              disabled={!employeeId.trim() || isLoading}
+              disabled={employeeId.trim() || isLoading}
             />
 
             <InfoBottomSheet

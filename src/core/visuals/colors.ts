@@ -112,25 +112,26 @@ export const baseColors = {
 // Light theme colors
 export const lightColors = {
   ...baseColors,
-  
+
   // Background colors
   BACKGROUND: '#FFFFFF',
   SURFACE: '#F8F9FA',
   SURFACE_VARIANT: '#F1F3F4',
   SURFACE_CONTAINER: '#F6F0FA',
-  
+
   // Deep Purple variants for light theme
   DEEP_PURPLE_LIGHT: '#4A0066',
   DEEP_PURPLE_MEDIUM: '#30004F',
   DEEP_PURPLE_DARK: '#1F0033',
-  
+
   // Text colors
   ON_BACKGROUND: '#1A1A1A',
   ON_SURFACE: '#1A1A1A',
   ON_SURFACE_VARIANT: '#5F6368',
   ON_PRIMARY: '#FFFFFF',
   ON_SECONDARY: '#FFFFFF',
-  
+  GRAY: '#625B68',
+
   // Neutral colors for light theme
   NEUTRAL0: '#151631',
   NEUTRAL10: '#151631',
@@ -144,15 +145,15 @@ export const lightColors = {
   NEUTRAL90: '#E5E9EF',
   NEUTRAL95: '#F5F7FA',
   NEUTRAL100: '#FFFFFF',
-  
+
   // Border colors
   OUTLINE: '#E0E0E0',
   OUTLINE_VARIANT: '#F0F0F0',
-  
+
   // Shadow colors
   SHADOW: 'rgba(0, 0, 0, 0.1)',
   SHADOW_VARIANT: 'rgba(0, 0, 0, 0.05)',
-  
+
   // Overlay colors
   BLACK: '#000000',
   BLACK5: 'rgba(0, 0, 0, 0.05)',
@@ -165,7 +166,7 @@ export const lightColors = {
   BLACK70: 'rgba(0, 0, 0, 0.7)',
   BLACK80: 'rgba(0, 0, 0, 0.8)',
   BLACK90: 'rgba(0, 0, 0, 0.9)',
-  
+
   WHITE: '#FFFFFF',
   WHITE5: 'rgba(255, 255, 255, 0.05)',
   WHITE10: 'rgba(255, 255, 255, 0.1)',
@@ -182,25 +183,25 @@ export const lightColors = {
 // Dark theme colors
 export const darkColors = {
   ...baseColors,
-  
+
   // Background colors
   BACKGROUND: '#0A0A0A',
   SURFACE: '#1A1A1A',
   SURFACE_VARIANT: '#2A2A2A',
   SURFACE_CONTAINER: '#1E1E1E',
-  
+
   // Deep Purple variants for dark theme
   DEEP_PURPLE_LIGHT: '#5C0080',
   DEEP_PURPLE_MEDIUM: '#4A0066',
   DEEP_PURPLE_DARK: '#30004F',
-  
+
   // Text colors
   ON_BACKGROUND: '#FFFFFF',
   ON_SURFACE: '#FFFFFF',
   ON_SURFACE_VARIANT: '#B0B0B0',
   ON_PRIMARY: '#FFFFFF',
   ON_SECONDARY: '#FFFFFF',
-  
+
   // Neutral colors for dark theme
   NEUTRAL0: '#FFFFFF',
   NEUTRAL10: '#F0F0F0',
@@ -214,15 +215,15 @@ export const darkColors = {
   NEUTRAL90: '#303030',
   NEUTRAL95: '#202020',
   NEUTRAL100: '#151631',
-  
+
   // Border colors
   OUTLINE: '#404040',
   OUTLINE_VARIANT: '#2A2A2A',
-  
+
   // Shadow colors
   SHADOW: 'rgba(0, 0, 0, 0.3)',
   SHADOW_VARIANT: 'rgba(0, 0, 0, 0.2)',
-  
+
   // Overlay colors
   BLACK: '#000000',
   BLACK5: 'rgba(0, 0, 0, 0.05)',
@@ -235,7 +236,7 @@ export const darkColors = {
   BLACK70: 'rgba(0, 0, 0, 0.7)',
   BLACK80: 'rgba(0, 0, 0, 0.8)',
   BLACK90: 'rgba(0, 0, 0, 0.9)',
-  
+
   WHITE: '#FFFFFF',
   WHITE5: 'rgba(255, 255, 255, 0.05)',
   WHITE10: 'rgba(255, 255, 255, 0.1)',

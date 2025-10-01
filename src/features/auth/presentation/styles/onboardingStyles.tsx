@@ -46,7 +46,6 @@ export const createOnboardingStyles = (
     footerBlock: {
       flex: 1,
       justifyContent: 'center',
-      paddingBottom: _scaleHeight(2),
     },
     disclaimerText: {
       fontSize: _scaleFontSize(1.8),
@@ -62,8 +61,9 @@ export const createOnboardingStyles = (
       textDecorationLine: 'underline',
     },
     cta: {
-      width: '90%',
-      alignSelf: 'center',
+      // width: '90%',
+      // alignSelf: 'center',
+      marginHorizontal: _scaleWidth(4),
     },
     iconSize: {
       fontSize: _scaleFontSize(8),

@@ -1,9 +1,12 @@
 import BottomSheet from '@gorhom/bottom-sheet';
+import { navigate } from '@routes/navigation_handler';
+import routes from '@routes/routes';
 import { useCallback, useRef, useState } from 'react';
 
 export const useEmployeeIdLoginScreenLogic = () => {
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [employeeId, setEmployeeId] = useState('');
+
   const [error, setError] = useState(false);
   const isLoading = false;
 
@@ -31,6 +34,7 @@ export const useEmployeeIdLoginScreenLogic = () => {
   }, []);
   const handleContinue = useCallback(() => {
     //TO-DO
+    navigate(routes.OTP_SCREEN);
   }, []);
 
   return {
@@ -46,6 +50,6 @@ export const useEmployeeIdLoginScreenLogic = () => {
     handleCloseInfoSheet,
     handleContinue,
     infoSheetRef,
-    errorSheetRef
+    errorSheetRef,
   };
 };

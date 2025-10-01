@@ -28,6 +28,26 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.OTP_SCREEN}
+        component={Screens.OTPScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.NOTIFICATION_PERMISSION_SCREEN}
+        component={Screens.NotificationPermissionsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.PERMISSIONS_SCREEN}
+        component={Screens.PermissionsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.SUCCESS_SCREEN}
+        component={Screens.SuccessScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.DASHBOARD_SCREEN}
         component={Screens.DashboardScreen}
         options={{ headerShown: false }}

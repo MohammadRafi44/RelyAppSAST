@@ -4,3 +4,7 @@ export { DashboardScreen } from '../../features/dashboard';
 export { DemoScreen } from '../../features/demo';
 export { ProfileScreen } from '../../features/profile';
 export { EmployeeIdLoginScreen } from '../../features/auth';
+export { OTPScreen } from '../../features/auth';
+export { NotificationPermissionsScreen } from '../../features/auth';
+export { PermissionsScreen } from '../../features/auth';
+export { SuccessScreen } from '../../features/auth';
