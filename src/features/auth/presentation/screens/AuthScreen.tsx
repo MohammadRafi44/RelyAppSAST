@@ -1,15 +1,15 @@
-import { TextInput, TouchableOpacity } from 'react-native'
-import React, { useState } from 'react'
-import ScreenWrapper from '@core/components/ScreenWrapper'
-import { ThemedView, ThemedText, ThemedButton } from '@core/components'
-import { useAppTheme, useAppLocalization } from '@core/hooks'
-import { createAuthStyles } from '../styles/authStyles'
+import { TextInput, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import ScreenWrapper from '@core/components/ScreenWrapper';
+import { ThemedView, ThemedText, ThemedButton } from '@core/components';
+import { useAppTheme, useAppLocalization } from '@core/hooks';
+import { createAuthStyles } from '../styles/authStyles';
 
 const AuthScreen = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createAuthStyles(colors, isRTL);
-  
+
   const [employeeId, setEmployeeId] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -29,7 +29,10 @@ const AuthScreen = () => {
               {t('employeeId.title', 'Welcome to Rely')}
             </ThemedText>
             <ThemedText variant="onSurfaceVariant" style={styles.subtitle}>
-              {t('employeeId.subtitle', 'Please enter your Employee ID to log in')}
+              {t(
+                'employeeId.subtitle',
+                'Please enter your Employee ID to log in',
+              )}
             </ThemedText>
           </ThemedView>
 
@@ -51,8 +54,8 @@ const AuthScreen = () => {
             </ThemedView>
 
             <ThemedView variant="surface" style={styles.buttonContainer}>
-              <ThemedButton 
-                variant="primary" 
+              <ThemedButton
+                variant="primary"
                 size="large"
                 onPress={handleLogin}
                 isLoading={isLoading}
@@ -76,7 +79,7 @@ const AuthScreen = () => {
         </ThemedView>
       </ThemedView>
     </ScreenWrapper>
-  )
-}
+  );
+};
 
-export default AuthScreen
+export default AuthScreen;
