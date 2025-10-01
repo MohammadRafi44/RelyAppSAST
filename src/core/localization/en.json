@@ -137,7 +137,9 @@
       "title": "Leaves",
       "daysApproved": "Days approved",
       "daysPending": "Days pending",
-      "daysOffLeft": "{{count}} days off left"
+      "youHave":"You have",
+      "daysOff": "{{count}} days off",
+      "leftToEnjoy": "left to enjoy this year"
     },
     "documents": {
       "title": "Documents",
@@ -154,7 +156,7 @@
     },
     "jobPortal": {
       "title": "Job portal",
-      "applicationsOpen": "{{count}} Applications open",
+      "applicationsOpen": "Applications open",
       "hotel-technician": "Hotel technician",
       "lobby-technician": "Lobby technician",
       "jobId": "Job ID {{id}}"

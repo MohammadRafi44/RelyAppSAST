@@ -10,7 +10,7 @@ import React from 'react';
 import { TouchableOpacity } from 'react-native';
 import { createPersonalDataCardStyles } from '../styles/PersonalDataCardStyles';
 import { ProfileAvatar } from './ProfileAvatar';
-import { RedirectIconComp } from './RedirectIcon';
+import { RedirectIconComp } from './RedirectIconComp';
 
 interface PersonalDataCardProps {
   onPress?: () => void;

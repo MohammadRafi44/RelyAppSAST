@@ -12,6 +12,7 @@ import {
   JobPortalCard,
   FloatingActionButton,
 } from '../components';
+import { LogoutIcon } from '@assets/svgs';
 
 const ProfileScreen: React.FC = () => {
   const { colors } = useAppTheme();
@@ -91,14 +92,14 @@ const ProfileScreen: React.FC = () => {
         />
 
         {/* Documents and Roster Row */}
-        <View style={styles.rowContainer}>
-          <View style={styles.halfWidth}>
+        <ThemedView style={styles.rowContainer} overrideTheme>
+          <ThemedView style={styles.halfWidth} overrideTheme>
             <DocumentsCard onPress={handleDocumentsPress} />
-          </View>
-          <View style={styles.halfWidth}>
+          </ThemedView>
+          <ThemedView style={styles.halfWidth} overrideTheme>
             <RosterCard onPress={handleRosterPress} />
-          </View>
-        </View>
+          </ThemedView>
+        </ThemedView>
 
         {/* Job Portal Card */}
         <JobPortalCard onPress={handleJobPortalPress} applicationsOpen={2} />
@@ -106,18 +107,26 @@ const ProfileScreen: React.FC = () => {
         {/* Logout Button */}
         <ThemedButton
           variant="outline"
-          size="large"
           style={styles.logoutButton}
           onPress={handleLogoutPress}
           customBackgroundColor="transparent"
           customBorderColor={colors.PRIMARY}
           customTextColor={colors.PRIMARY}
+          overrideTheme
+          leftComponent={
+            <LogoutIcon
+              width={styles.LogoutIcon.fontSize}
+              height={styles.LogoutIcon.fontSize}
+              color={styles.LogoutIcon.color}
+              style={styles.LogoutIconStyles}
+            />
+          }
         >
-          🚪 {t('profile.logout', 'Logout')}
+          {t('profile.logout', 'Logout')}
         </ThemedButton>
 
         {/* Bottom Spacer for FAB */}
-        <View style={styles.bottomSpacer} />
+        <ThemedView style={styles.bottomSpacer} overrideTheme />
       </ScrollView>
 
       {/* Floating Action Button */}

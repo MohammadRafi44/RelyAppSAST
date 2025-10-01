@@ -6,13 +6,13 @@ import app_fonts from '@visuals/app_fonts';
 export const createProfileHeaderStyles = (colors: ColorScheme, isRTL: boolean = false) => StyleSheet.create({
   gradientContainer: {
     paddingTop: statusBarHeight + _scaleHeight(1),
-    height: isPortrait ? _scaleHeight(17) : _scaleWidth(12), // Responsive height
+    height: isPortrait ? _scaleHeight(14) : _scaleWidth(12), // Responsive height
     alignItems: 'center',
     justifyContent: 'center',
     borderBottomLeftRadius: _scaleBorderRadius(3), // 3% of screen height
     borderBottomRightRadius: _scaleBorderRadius(3), // 3% of screen height
     filter: `drop-shadow(0px 2px 1px ${colors.SHADOW})`,
-    paddingHorizontal: _scaleWidth(5), 
+    paddingHorizontal: _scaleWidth(4), 
     shadowColor: colors.SHADOW,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
@@ -26,10 +26,11 @@ export const createProfileHeaderStyles = (colors: ColorScheme, isRTL: boolean = 
     flexDirection: isRTL ? 'row-reverse' : 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom:_scaleHeight(2),
     width: '100%',
   },
   title: {
-    fontSize: isPortrait ? _scaleFontSize(4) : _scaleFontSize(3.5), // Responsive font size
+    fontSize: isPortrait ? _scaleFontSize(3.5) : _scaleFontSize(3.5), // Responsive font size
     fontFamily: app_fonts.medium,
     textAlign: isRTL ? 'right' : 'left',
     flex: 1,

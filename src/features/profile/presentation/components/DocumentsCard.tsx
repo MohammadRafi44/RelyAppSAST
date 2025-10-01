@@ -1,13 +1,21 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
-import { ThemedText } from '@core/components';
+import { TouchableOpacity } from 'react-native';
+import { ThemedText, ThemedView } from '@core/components';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { createDocumentsCardStyles } from '../styles/DocumentsCardStyles';
+import { RedirectIconComp } from './RedirectIconComp';
+import {
+  CertificateIcon,
+  DriverIcon,
+  PassportIcon,
+  VisaIcon,
+} from '@assets/svgs';
+import { SvgProps } from 'react-native-svg';
 
 interface DocumentItem {
   id: string;
   title: string;
-  icon: string;
+  icon: React.FC<SvgProps>;
   onPress?: () => void;
 }
 
@@ -20,22 +28,22 @@ const defaultDocuments: DocumentItem[] = [
   {
     id: 'passport',
     title: 'Passport',
-    icon: '📘',
+    icon: PassportIcon,
   },
   {
     id: 'visa-id',
     title: 'Visa and ID',
-    icon: '🆔',
+    icon: VisaIcon,
   },
   {
     id: 'drivers-license',
     title: "Driver's licence",
-    icon: '🚗',
+    icon: DriverIcon,
   },
   {
     id: 'certificates',
     title: 'Certificates',
-    icon: '📄',
+    icon: CertificateIcon,
   },
 ];
 
@@ -43,30 +51,22 @@ export const DocumentsCard: React.FC<DocumentsCardProps> = ({
   onPress,
   documents = defaultDocuments,
 }) => {
-  const { colors } = useAppTheme();
+  const { colors, isDark } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createDocumentsCardStyles(colors, isRTL);
 
   return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
       {/* Card Header */}
-      <View style={styles.cardHeader}>
+      <ThemedView style={styles.cardHeader} overrideTheme>
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.documents.title', 'Documents')}
         </ThemedText>
-        <View style={styles.expandIcon}>
-          <ThemedText variant="onPrimary" style={styles.expandIconText}>
-            ↗
-          </ThemedText>
-        </View>
-      </View>
+        <RedirectIconComp />
+      </ThemedView>
 
       {/* Documents List */}
-      <View style={styles.documentsList}>
+      <ThemedView style={styles.documentsList} overrideTheme>
         {documents.map((document, index) => (
           <TouchableOpacity
             key={document.id}
@@ -77,17 +77,19 @@ export const DocumentsCard: React.FC<DocumentsCardProps> = ({
             onPress={document.onPress}
             activeOpacity={0.7}
           >
-            <View style={styles.documentIcon}>
-              <ThemedText variant="onPrimary" style={styles.iconText}>
-                {document.icon}
-              </ThemedText>
-            </View>
+            <ThemedView style={styles.documentIcon} overrideTheme>
+              <document.icon
+                width={styles.documentIconSize.fontSize}
+                height={styles.documentIconSize.fontSize}
+                color={isDark ? colors.PRIMARY : colors.DEEP_PURPLE}
+              />
+            </ThemedView>
             <ThemedText variant="onSurface" style={styles.documentTitle}>
               {t(`profile.documents.${document.id}`, document.title)}
             </ThemedText>
           </TouchableOpacity>
         ))}
-      </View>
+      </ThemedView>
     </TouchableOpacity>
   );
 };

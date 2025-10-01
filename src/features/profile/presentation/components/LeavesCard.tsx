@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native';
 import { ThemedText, ThemedView } from '@core/components';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { createLeavesCardStyles } from '../styles/LeavesCardStyles';
-import { RedirectIconComp } from './RedirectIcon';
+import { RedirectIconComp } from './RedirectIconComp';
 
 interface LeavesCardProps {
   onPress?: () => void;
@@ -53,7 +53,7 @@ export const LeavesCard: React.FC<LeavesCardProps> = ({
         <ThemedView style={styles.statItem} overrideTheme>
           <ThemedText
             variant="onSurface"
-            style={[styles.statNumber, { color: colors.WARNING50 }]}
+            style={[styles.statNumber, styles.statNumberPending]}
           >
             {pendingDays}
           </ThemedText>
@@ -87,7 +87,13 @@ export const LeavesCard: React.FC<LeavesCardProps> = ({
           </ThemedView>
           <ThemedView style={styles.progressTextContainer} overrideTheme>
             <ThemedText variant="onSurface" style={styles.progressDescription}>
-              {t('profile.leaves.daysOffLeft', { count: daysOffLeft })}
+              {t('profile.leaves.youHave', { count: daysOffLeft })}
+            </ThemedText>
+            <ThemedText overrideTheme style={[styles.progressDescription,styles.daysOffText]}>
+              {' '}{t('profile.leaves.daysOff', { count: daysOffLeft })}{' '}
+            </ThemedText>
+            <ThemedText variant="onSurface" style={styles.progressDescription}>
+              {t('profile.leaves.leftToEnjoy', { count: daysOffLeft })}
             </ThemedText>
           </ThemedView>
         </ThemedView>

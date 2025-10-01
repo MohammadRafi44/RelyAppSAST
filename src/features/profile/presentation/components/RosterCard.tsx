@@ -1,8 +1,9 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
-import { ThemedText } from '@core/components';
+import { TouchableOpacity } from 'react-native';
+import { ThemedText, ThemedView } from '@core/components';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { createRosterCardStyles } from '../styles/RosterCardStyles';
+import { RedirectIconComp } from './RedirectIconComp';
 
 interface RosterCardProps {
   onPress?: () => void;
@@ -28,36 +29,32 @@ export const RosterCard: React.FC<RosterCardProps> = ({
       activeOpacity={0.7}
     >
       {/* Card Header */}
-      <View style={styles.cardHeader}>
+      <ThemedView style={styles.cardHeader} overrideTheme>
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.roster.title', 'Roster')}
         </ThemedText>
-        <View style={styles.expandIcon}>
-          <ThemedText variant="onPrimary" style={styles.expandIconText}>
-            ↗
-          </ThemedText>
-        </View>
-      </View>
+        <RedirectIconComp />
+      </ThemedView>
 
       {/* Shift Details */}
-      <View style={styles.shiftDetails}>
+      <ThemedView style={styles.shiftDetails} overrideTheme>
         <ThemedText variant="onSurface" style={styles.shiftTime}>
           {t('profile.roster.shiftTime', shiftTime)}
         </ThemedText>
         <ThemedText variant="onSurfaceVariant" style={styles.shiftLocation}>
           {t('profile.roster.location', location)}
         </ThemedText>
-      </View>
+      </ThemedView>
 
       {/* Divider */}
-      <View style={styles.divider} />
+      <ThemedView style={styles.divider} overrideTheme />
 
       {/* Day Off Info */}
-      <View style={styles.dayOffContainer}>
+      <ThemedView style={styles.dayOffContainer} overrideTheme>
         <ThemedText variant="onSurfaceVariant" style={styles.dayOffText}>
           {t('profile.roster.dayOff', dayOff)}
         </ThemedText>
-      </View>
+      </ThemedView>
     </TouchableOpacity>
   );
 };

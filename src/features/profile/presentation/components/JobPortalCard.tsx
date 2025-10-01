@@ -1,8 +1,12 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
-import { ThemedText } from '@core/components';
+import { TouchableOpacity } from 'react-native';
+import { ThemedText, ThemedView } from '@core/components';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { createJobPortalCardStyles } from '../styles/JobPortalCardStyles';
+import { RedirectIconComp } from './RedirectIconComp';
+import { BriefCaseIcon } from '@assets/svgs';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
+
 
 interface JobItem {
   id: string;
@@ -40,63 +44,55 @@ export const JobPortalCard: React.FC<JobPortalCardProps> = ({
   const styles = createJobPortalCardStyles(colors, isRTL);
 
   return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
       {/* Card Header */}
-      <View style={styles.cardHeader}>
+      <ThemedView style={styles.cardHeader} overrideTheme>
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.jobPortal.title', 'Job portal')}
         </ThemedText>
-        <View style={styles.expandIcon}>
-          <ThemedText variant="onPrimary" style={styles.expandIconText}>
-            ↗
-          </ThemedText>
-        </View>
-      </View>
+        <RedirectIconComp />
+      </ThemedView>
 
       {/* Applications Open */}
-      <View style={styles.applicationsContainer}>
+      <ThemedView style={styles.applicationsContainer} overrideTheme>
+        <ThemedText variant="onSurface" style={styles.applicationsTextCount}>
+          {applicationsOpen}
+        </ThemedText>
         <ThemedText variant="onSurface" style={styles.applicationsText}>
           {t('profile.jobPortal.applicationsOpen', { count: applicationsOpen })}
         </ThemedText>
-      </View>
+      </ThemedView>
 
       {/* Job Listings */}
-      <View style={styles.jobsList}>
+      <ThemedView style={styles.jobsList} overrideTheme>
         {jobs.map((job, index) => (
           <TouchableOpacity
             key={job.id}
-            style={[
-              styles.jobItem,
-              index === jobs.length - 1 && styles.lastJobItem,
-            ]}
+            style={styles.jobItem}
             onPress={job.onPress}
             activeOpacity={0.7}
           >
-            <View style={styles.jobIcon}>
-              <ThemedText variant="onPrimary" style={styles.iconText}>
-                💼
-              </ThemedText>
-            </View>
-            <View style={styles.jobDetails}>
+            <ThemedView style={styles.jobIcon} overrideTheme>
+              <BriefCaseIcon
+                width={styles.briefCaseIcon.fontSize}
+                height={styles.briefCaseIcon.fontSize}
+                color={colors.WARNING0}
+              />
+            </ThemedView>
+            <ThemedView style={styles.jobDetails} overrideTheme>
               <ThemedText variant="onSurface" style={styles.jobTitle}>
                 {t(`profile.jobPortal.${job.id}`, job.title)}
               </ThemedText>
               <ThemedText variant="onSurfaceVariant" style={styles.jobId}>
                 {t('profile.jobPortal.jobId', { id: job.jobId })}
               </ThemedText>
-            </View>
-            <View style={styles.chevronIcon}>
-              <ThemedText variant="onSurfaceVariant" style={styles.chevronText}>
-                ›
-              </ThemedText>
-            </View>
+            </ThemedView>
+            <ThemedView style={styles.chevronIcon} overrideTheme>
+              <EvilIcons name={isRTL?'chevron-left':'chevron-right'} size={styles.rightIconSize.fontSize} color={colors.ON_SURFACE_VARIANT}/>
+            </ThemedView>
           </TouchableOpacity>
         ))}
-      </View>
+      </ThemedView>
     </TouchableOpacity>
   );
 };

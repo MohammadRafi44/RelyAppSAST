@@ -7,8 +7,16 @@ import RedirectIcon from '../svgs/RedirectIcon.svg';
 import LogoIcon from '../svgs/LogoIcon.svg';
 import PayslipIcon from '../svgs/PayslipIcon.svg';
 import WorkIcon from '../svgs/WorkIcon.svg';
+import CertificateIcon from '../svgs/CertificateIcon.svg';
+import DriverIcon from '../svgs/DriverIcon.svg';
+import PassportIcon from '../svgs/PassportIcon.svg';
+import VisaIcon from '../svgs/VisaIcon.svg';
+import BriefCaseIcon from '../svgs/BriefCaseIcon.svg';
+import AddIconCircle from '../svgs/AddIconCircle.svg';
+import LogoutIcon from '../svgs/LogoutIcon.svg';
 
 export {
+    AddIconCircle,
     SplashLogo,
     BellIcon,
     UserIcon,
@@ -17,6 +25,12 @@ export {
     RedirectIcon,
     LogoIcon,
     PayslipIcon,
-    WorkIcon
+    WorkIcon,
+    CertificateIcon,
+    DriverIcon,
+    PassportIcon,
+    VisaIcon,
+    BriefCaseIcon,
+    LogoutIcon
 };
 

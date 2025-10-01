@@ -21,6 +21,6 @@ export const createFloatingActionButtonStyles = (colors: ColorScheme) => StyleSh
   },
   fabIcon: {
     fontSize: _scaleFontSize(3), // 3% of screen width
-    fontWeight: 'bold',
+    color:colors.BACKGROUND
   },
 });

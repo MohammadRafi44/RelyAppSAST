@@ -7,7 +7,7 @@ export const createPersonalDataCardStyles = (colors: ColorScheme, isRTL: boolean
   card: {
     borderRadius: _scaleBorderRadius(2), // 2% of screen height
     padding: _scaleWidth(4), // 4% of screen width
-    marginHorizontal: _scaleWidth(5), // 5% of screen width
+    marginHorizontal: _scaleWidth(4), // 4% of screen width
     marginBottom: _scaleHeight(2), // 2% of screen height
     shadowColor: colors.SHADOW,
     shadowOffset: { width: 0, height: 2 },

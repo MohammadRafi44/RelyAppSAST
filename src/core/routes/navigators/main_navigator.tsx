@@ -8,10 +8,10 @@ export default function () {
   return (
     <Stack.Navigator>
       {/* <Stack.Screen
-                name={navigationStrings.DEMO_SCREEN}
-                component={Screens.DemoScreen}
-                options={{ headerShown: false }}
-            /> */}
+        name={navigationStrings.DEMO_SCREEN}
+        component={Screens.DemoScreen}
+        options={{ headerShown: false }}
+      /> */}
       <Stack.Screen
         name={navigationStrings.PROFILE_SCREEN}
         component={Screens.ProfileScreen}
