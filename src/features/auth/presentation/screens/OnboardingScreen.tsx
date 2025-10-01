@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { ScrollView } from 'react-native';
 
 import ScreenWrapper from '@component/ScreenWrapper';
@@ -9,11 +9,22 @@ import { LogoIcon } from '@core/assets/svgs';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import BenefitList from '../components/BenefitList';
 import { createOnboardingStyles } from '../styles/onboardingStyles';
+import PolicyBottomSheet from '../components/PolicyBottomSheet';
+import BottomSheet from '@gorhom/bottom-sheet';
 
 export const OnboardingScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
   const { colors } = useAppTheme();
   const styles = createOnboardingStyles(colors, isRTL);
+  const privacyPolicySheetRef = useRef<BottomSheet>(null);
+  const tcSheetRef = useRef<BottomSheet>(null);
+
+  const handlePrivacyPolicy = () => {
+    privacyPolicySheetRef.current?.expand();
+  };
+  const handleTermsAndConditions = () => {
+    tcSheetRef.current?.expand();
+  };
 
   return (
     <ScreenWrapper style={styles.container}>
@@ -39,16 +50,30 @@ export const OnboardingScreen: React.FC = () => {
         <ThemedView style={styles.footerBlock} overrideTheme>
           <ThemedText style={styles.disclaimerText} variant="onSurface">
             {t('login.byGettingStarted')}{' '}
-            <ThemedText style={styles.highlightedText}>
+            <ThemedText
+              style={styles.highlightedText}
+              onPress={handleTermsAndConditions}
+            >
               {t('login.termsAndConditions')}
             </ThemedText>{' '}
             {t('login.and')}{' '}
-            <ThemedText style={styles.highlightedText}>
+            <ThemedText
+              style={styles.highlightedText}
+              onPress={handlePrivacyPolicy}
+            >
               {t('login.privacyPolicy')}
             </ThemedText>
           </ThemedText>
           <ThemedButton text={t('login.cta')} style={styles.cta} />
         </ThemedView>
+        <PolicyBottomSheet
+          bottomSheetRef={privacyPolicySheetRef as any}
+          title="Privacy Policy"
+        />
+        <PolicyBottomSheet
+          bottomSheetRef={tcSheetRef as any}
+          title="Terms and Conditions"
+        />
       </ScrollView>
     </ScreenWrapper>
   );

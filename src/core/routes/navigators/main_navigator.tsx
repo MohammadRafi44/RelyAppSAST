@@ -1,27 +1,27 @@
-import React from "react"
-import navigationStrings from "../routes";
-import * as Screens from "../routes_barrel";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React from 'react';
+import navigationStrings from '../routes';
+import * as Screens from '../routes_barrel';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 export default function () {
-    const Stack = createNativeStackNavigator()
-    return (
-        <Stack.Navigator>
-            <Stack.Screen
+  const Stack = createNativeStackNavigator();
+  return (
+    <Stack.Navigator>
+      {/* <Stack.Screen
                 name={navigationStrings.DEMO_SCREEN}
                 component={Screens.DemoScreen}
                 options={{ headerShown: false }}
-            />
-            {/* <Stack.Screen
-                name={navigationStrings.PROFILE_SCREEN}
-                component={Screens.ProfileScreen}
-                options={{ headerShown: false }}
             /> */}
-            <Stack.Screen
-                name={navigationStrings.DASHBOARD_SCREEN}
-                component={Screens.DashboardScreen}
-                options={{ headerShown: false }}
-            />
-        </Stack.Navigator>
-    );
+      <Stack.Screen
+        name={navigationStrings.PROFILE_SCREEN}
+        component={Screens.ProfileScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.DASHBOARD_SCREEN}
+        component={Screens.DashboardScreen}
+        options={{ headerShown: false }}
+      />
+    </Stack.Navigator>
+  );
 }

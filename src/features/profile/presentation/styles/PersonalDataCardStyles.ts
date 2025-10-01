@@ -22,7 +22,7 @@ export const createPersonalDataCardStyles = (colors: ColorScheme, isRTL: boolean
     marginBottom: _scaleHeight(2), // 2% of screen height
   },
   cardTitle: {
-    fontSize: _scaleFontSize(2), // 2.5% of screen width
+    fontSize: _scaleFontSize(2), // 2% of screen width
     fontFamily:app_fonts.medium,
   },
   profileInfo: {
@@ -35,9 +35,9 @@ export const createPersonalDataCardStyles = (colors: ColorScheme, isRTL: boolean
     marginRight: isRTL ? 0 : _scaleWidth(3), // 3% of screen width
   },
   profileImage: {
-    width: isPortrait?_scaleWidth(15):_scaleWidth(8), // 15% of screen width
-    height: isPortrait?_scaleWidth(15):_scaleWidth(8), // 15% of screen width
-    borderRadius: isPortrait?_scaleWidth(7.5):_scaleWidth(4), // 7.5% of screen width
+    width: isPortrait?_scaleWidth(12):_scaleWidth(8), // 15% of screen width
+    height: isPortrait?_scaleWidth(12):_scaleWidth(8), // 15% of screen width
+    borderRadius: isPortrait?_scaleWidth(6):_scaleWidth(4), // 7.5% of screen width
   },
   profileDetails: {
     justifyContent: 'center',
@@ -46,13 +46,13 @@ export const createPersonalDataCardStyles = (colors: ColorScheme, isRTL: boolean
     flex: 1,
   },
   profileName: {
-    fontSize: _scaleFontSize(2.5), // 2.5% of screen width
+    fontSize: _scaleFontSize(2), // 2% of screen width
     fontFamily:app_fonts.medium,
     marginBottom: _scaleHeight(0.5), // 0.5% of screen height
     textAlign: isRTL ? 'right' : 'left',
   },
   profileRole: {
-    fontSize: _scaleFontSize(2), // 2% of screen width
+    fontSize: _scaleFontSize(1.6), // 2% of screen width
     color: colors.ON_SURFACE_VARIANT,
     textAlign: isRTL ? 'right' : 'left',
   },
@@ -75,22 +75,22 @@ export const createPersonalDataCardStyles = (colors: ColorScheme, isRTL: boolean
     marginHorizontal: _scaleWidth(1), // 1% of screen width
   },
   detailIcon: {
-    width: isPortrait?_scaleHeight(4):_scaleWidth(6), // 8% of screen width
-    height: isPortrait?_scaleHeight(4):_scaleWidth(6), // 8% of screen width
-    borderRadius: isPortrait?_scaleHeight(2):_scaleWidth(3), // 4% of screen width
+    width: isPortrait?_scaleHeight(3):_scaleWidth(6), // 8% of screen width
+    height: isPortrait?_scaleHeight(3):_scaleWidth(6), // 8% of screen width
+    borderRadius: isPortrait?_scaleHeight(1.5):_scaleWidth(3), // 4% of screen width
     backgroundColor: colors.SURFACE_CONTAINER,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: isRTL ? 0 : _scaleWidth(3), // 3% of screen width
-    marginLeft: isRTL ? _scaleWidth(3) : 0, // 3% of screen width
+    marginRight: isRTL ? 0 : _scaleWidth(2), // 3% of screen width
+    marginLeft: isRTL ? _scaleWidth(2) : 0, // 3% of screen width
   },
   iconSize: {
-    fontSize: isPortrait ? _scaleFontSize(2.5) : _scaleFontSize(2.5)
+    fontSize: isPortrait ? _scaleFontSize(2) : _scaleFontSize(2.5)
   },
   iconText: {
     fontSize: _scaleFontSize(2), // 2% of screen width
   },
   detailText: {
-    fontSize: _scaleFontSize(1.8), // 2% of screen width
+    fontSize: _scaleFontSize(1.6), // 2% of screen width
   },
 });

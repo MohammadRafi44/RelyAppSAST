@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { ThemedText, ThemedView } from '@core/components';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { createLeavesCardStyles } from '../styles/LeavesCardStyles';
@@ -24,70 +24,74 @@ export const LeavesCard: React.FC<LeavesCardProps> = ({
   const { t, isRTL } = useAppLocalization();
   const styles = createLeavesCardStyles(colors, isRTL);
 
-  const progressPercentage = ((totalDaysOff - daysOffLeft) / totalDaysOff) * 100;
+  const progressPercentage =
+    ((totalDaysOff - daysOffLeft) / totalDaysOff) * 100;
 
   return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
       {/* Card Header */}
       <ThemedView style={styles.cardHeader}>
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.leaves.title', 'Leaves')}
         </ThemedText>
-        <RedirectIconComp/>
+        <RedirectIconComp />
       </ThemedView>
 
       {/* Summary Stats */}
-      <View style={styles.summaryContainer}>
-        <View style={styles.statItem}>
-          <ThemedText variant="onSurface" style={styles.statNumber}>
+      <ThemedView style={styles.summaryContainer} overrideTheme>
+        <ThemedView style={styles.statItem} overrideTheme>
+          <ThemedText style={styles.statNumber}>
             {approvedDays}
           </ThemedText>
-          <ThemedText variant="onSurface" style={styles.statLabel}>
+          <ThemedText style={styles.statLabel}>
             {t('profile.leaves.daysApproved', 'Days approved')}
           </ThemedText>
-        </View>
+        </ThemedView>
 
-        <View style={styles.divider} />
+        <ThemedView style={styles.divider} overrideTheme />
 
-        <View style={styles.statItem}>
-          <ThemedText variant="onSurface" style={[styles.statNumber, { color: colors.WARNING50 }]}>
+        <ThemedView style={styles.statItem} overrideTheme>
+          <ThemedText
+            variant="onSurface"
+            style={[styles.statNumber, { color: colors.WARNING50 }]}
+          >
             {pendingDays}
           </ThemedText>
           <ThemedText variant="onSurface" style={styles.statLabel}>
             {t('profile.leaves.daysPending', 'Days pending')}
           </ThemedText>
-        </View>
-      </View>
+        </ThemedView>
+      </ThemedView>
+
+      {/* Horizontal Divider */}
+      <ThemedView style={styles.horizontalDivider} />
 
       {/* Progress Section */}
-      <View style={styles.progressSection}>
-        <View style={styles.progressContainer}>
-          <View style={styles.progressCircle}>
-            <View style={styles.progressInner}>
+      <ThemedView style={styles.progressSection} overrideTheme>
+        <ThemedView style={styles.progressContainer} overrideTheme>
+          <ThemedView style={styles.progressCircle} overrideTheme>
+            <ThemedView style={styles.progressInner} overrideTheme>
               <ThemedText variant="onSurface" style={styles.progressText}>
                 {daysOffLeft}
               </ThemedText>
-            </View>
-            <View
+            </ThemedView>
+            <ThemedView
               style={[
                 styles.progressArc,
                 {
                   transform: [{ rotate: `${progressPercentage * 3.6}deg` }],
                 },
               ]}
+              overrideTheme
             />
-          </View>
-          <View style={styles.progressTextContainer}>
+          </ThemedView>
+          <ThemedView style={styles.progressTextContainer} overrideTheme>
             <ThemedText variant="onSurface" style={styles.progressDescription}>
               {t('profile.leaves.daysOffLeft', { count: daysOffLeft })}
             </ThemedText>
-          </View>
-        </View>
-      </View>
+          </ThemedView>
+        </ThemedView>
+      </ThemedView>
     </TouchableOpacity>
   );
 };

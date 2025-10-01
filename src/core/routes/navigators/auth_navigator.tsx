@@ -1,32 +1,37 @@
-import React from "react"
-import navigationStrings from "../routes";
-import * as Screens from "../routes_barrel";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import React from 'react';
+import navigationStrings from '../routes';
+import * as Screens from '../routes_barrel';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 export default function () {
-    const Stack = createNativeStackNavigator()
-    return (
-        <Stack.Navigator>
-            <Stack.Screen
-                name={navigationStrings.DEMO_SCREEN}
-                component={Screens.DemoScreen}
-                options={{ headerShown: false }}
-            />
-            <Stack.Screen
-                name={navigationStrings.ONBOARDING_SCREEN}
-                component={Screens.OnboardingScreen}
-                options={{ headerShown: false }}
-            />
-            <Stack.Screen
-                name={navigationStrings.AUTH_SCREEN}
-                component={Screens.AuthScreen}
-                options={{ headerShown: false }}
-            />
-            <Stack.Screen
-                name={navigationStrings.DASHBOARD_SCREEN}
-                component={Screens.DashboardScreen}
-                options={{ headerShown: false }}
-            />
-        </Stack.Navigator>
-    );
+  const Stack = createNativeStackNavigator();
+  return (
+    <Stack.Navigator>
+      {/* <Stack.Screen
+        name={navigationStrings.DEMO_SCREEN}
+        component={Screens.DemoScreen}
+        options={{ headerShown: false }}
+      /> */}
+      <Stack.Screen
+        name={navigationStrings.ONBOARDING_SCREEN}
+        component={Screens.OnboardingScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.EMPLOYEE_ID_LOGIN_SCREEN}
+        component={Screens.EmployeeIdLoginScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.AUTH_SCREEN}
+        component={Screens.AuthScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.DASHBOARD_SCREEN}
+        component={Screens.DashboardScreen}
+        options={{ headerShown: false }}
+      />
+    </Stack.Navigator>
+  );
 }

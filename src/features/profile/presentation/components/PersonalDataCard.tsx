@@ -75,7 +75,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
                 color={isDark ? colors.PRIMARY : colors.DEEP_PURPLE}
               />
             </ThemedView>
-            <ThemedText variant="onSurface" style={styles.detailText}>
+            <ThemedText variant="onSurfaceVariant" style={styles.detailText}>
               {t('profile.personalData.personalDetails', 'Personal details')}
             </ThemedText>
           </TouchableOpacity>
@@ -92,7 +92,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
                 color={isDark ? colors.PRIMARY : colors.DEEP_PURPLE}
               />
             </ThemedView>
-            <ThemedText variant="onSurface" style={styles.detailText}>
+            <ThemedText variant="onSurfaceVariant" style={styles.detailText}>
               {t('profile.personalData.healthInsurance', 'Health insurance')}
             </ThemedText>
           </TouchableOpacity>
@@ -110,7 +110,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
               color={isDark ? colors.PRIMARY : colors.DEEP_PURPLE}
             />
           </ThemedView>
-          <ThemedText variant="onSurface" style={styles.detailText}>
+          <ThemedText variant="onSurfaceVariant" style={styles.detailText}>
             {t('profile.personalData.emergencyContact', 'Emergency contact')}
           </ThemedText>
         </TouchableOpacity>
