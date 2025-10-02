@@ -2,13 +2,15 @@ import * as React from 'react';
 import { Text, TextProps, StyleSheet, TextStyle } from 'react-native';
 import { useAppTheme } from '@core/hooks/useAppTheme';
 import { _scaleFontSize } from '@config/ui_config';
-import app_fonts from '@visuals/app_fonts';
+import app_fonts, { ETextVariant, ETextVariantKey } from '@visuals/app_fonts';
+import { FONT, IThemeFonts } from '@visuals/typography';
 
 interface ThemedTextProps extends TextProps {
   variant?: 'onBackground' | 'onSurface' | 'onSurfaceVariant' | 'onPrimary' | 'onSecondary';
   children?: React.ReactNode;
   overrideTheme?: boolean;
   customColor?: string;
+  size?: ETextVariantKey
 }
 
 /**
@@ -17,6 +19,7 @@ interface ThemedTextProps extends TextProps {
  */
 export const ThemedText: React.FC<ThemedTextProps> = ({
   variant = 'onBackground',
+  size=ETextVariant.Size_02_Weight_400,
   style,
   overrideTheme = false,
   customColor,
@@ -50,6 +53,7 @@ export const ThemedText: React.FC<ThemedTextProps> = ({
       style={[
         styles.text,
         !overrideTheme && { color: getTextColor() },
+        FONT[size] as TextStyle,
         style,
       ]}
       {...props}
