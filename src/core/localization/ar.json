@@ -36,6 +36,7 @@
     "subtitle": "أرسلنا كلمة مرور لمرة واحدة (OTP) إلى رقمك المسجل {{phoneMasked}}.\n\nيرجى إدخالها للمتابعة:",
     "resendCountdown": "لم تستلم الرمز؟ أعد الإرسال خلال {{seconds}} ثانية...",
     "resend": "إعادة إرسال الرمز",
+    "sending": "جاري الإرسال...",
     "continue": "متابعة",
     "error": {
       "title": "رمز غير صالح. لإعادة إرسال رمز OTP، اضغط هنا",
@@ -48,13 +49,31 @@
       "close": "إغلاق"
     }
   },
-  "permissions": {
-    "title": "نحتاج منك تفعيل إشعارات الدفع",
-    "subtitle": "هذا الإجراء ضروري لأن الإشعارات أساسية لعمل التطبيق بشكل صحيح.",
-    "cta": "تفعيل إشعارات الدفع",
+  "notificationPermissions": {
+    "title": "نحتاج منك تفعيل الإشعارات",
+    "subtitle": "هذا الإجراء إلزامي، لأن الإشعارات ضرورية لعمل التطبيق بشكل صحيح.",
+    "cta": "تفعيل الإشعارات",
     "requiredTitle": "الإشعارات مطلوبة",
-    "requiredBody": "إشعارات الدفع ضرورية لعمل التطبيق. يرجى تفعيلها من الإعدادات.",
+    "requiredBody": "الإشعارات إلزامية لعمل التطبيق بشكل صحيح. يرجى تفعيلها من الإعدادات.",
     "openSettings": "فتح الإعدادات"
+  },
+  "permissions": {
+    "title": "استفد من تجربتك لأقصى حد",
+    "location": {
+      "title": "السماح بإذن الموقع",
+      "subtitle": "يساعدنا ذلك على عرض مهام مناسبة وتيسير يوم عملك.",
+      "errorTitle": "خطأ في الموقع",
+      "errorDescription": "غير قادر على طلب إذن الموقع."
+    },
+    "biometric": {
+      "title": "تفعيل الدخول بالبصمة",
+      "subtitle": "لتسجّل الدخول بسرعة وبأمان إلى حسابك.",
+      "notAvailableTitle": "البصمة غير متاحة",
+      "notAvailableDescription": "جهازك لا يدعم المصادقة البيومترية.",
+      "errorTitle": "خطأ",
+      "errorDescription": "فشل في التحقق من توفر البصمة."
+    },
+    "continue": "متابعة"
   },
   "permissionsIntro": {
     "title": "استفد من تجربتك لأقصى حد",
@@ -133,7 +152,7 @@
       "emergencyContact": "جهة الاتصال في حالات الطوارئ",
       "emergencyContactSubtitle": "جهة اتصال الطوارئ المحلية والدولية"
     },
-  "personalData": {
+    "personalData": {
       "title": "البيانات الشخصية",
       "name": "سالم حداد",
       "role": "فني",
@@ -201,5 +220,13 @@
     "passportNumberValue": "F123456789",
     "dateOfBirthValue": "12/03/1989",
     "requestCorrection": "طلب تصحيح"
+  },
+  "salaryCertificate": {
+    "title": "شهادة الراتب",
+    "emptyState": "لم يتم إنشاء شهادة راتب",
+    "generateButton": "إنشاء المستند",
+    "generating": "جاري الإنشاء...",
+    "generatedSuccessfully": "تم إنشاء شهادة الراتب بنجاح",
+    "generationFailed": "فشل في إنشاء شهادة الراتب"
   }
 }

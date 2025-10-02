@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { ThemedView, ThemedButton } from '@core/components';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { createProfileScreenStyles } from '../styles/ProfileScreenStyles';
@@ -13,6 +13,8 @@ import {
   FloatingActionButton,
 } from '../components';
 import { LogoutIcon } from '@assets/svgs';
+import { navigate } from '@routes/navigation_handler';
+import routes from '@routes/routes';
 
 const ProfileScreen: React.FC = () => {
   const { colors } = useAppTheme();
@@ -44,7 +46,7 @@ const ProfileScreen: React.FC = () => {
   };
 
   const handleDocumentsPress = () => {
-    console.log('Documents pressed');
+    navigate(routes.DOCUMENT_SCREEN);
   };
 
   const handleRosterPress = () => {

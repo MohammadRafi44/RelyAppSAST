@@ -18,7 +18,10 @@ export const SuccessScreen: React.FC = () => {
 
   return (
     <ScreenWrapper>
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView
+        contentContainerStyle={styles.container}
+        showsVerticalScrollIndicator={false}
+      >
         <ThemedView style={styles.header}>
           <SuccessIcon />
           <ThemedText style={styles.title}>{t('success.title')}</ThemedText>

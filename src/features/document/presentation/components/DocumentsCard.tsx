@@ -45,14 +45,10 @@ export const DocumentsCard: React.FC<DocumentsCardProps> = ({
 }) => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
-  const styles = createDocumentsCardStyles(colors, isRTL);
+  const styles = createDocumentStyles(colors, isRTL);
 
   return (
-    <TouchableOpacity
-      style={styles.card}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
+    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.7}>
       {/* Card Header */}
       <View style={styles.cardHeader}>
         <ThemedText variant="onSurface" style={styles.cardTitle}>

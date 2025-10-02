@@ -17,26 +17,33 @@ import LogoutIcon from '../svgs/LogoutIcon.svg';
 import FaqIcon from '../svgs/FaqIcon.svg';
 import MultiUserIcon from '../svgs/MultiUserIcon.svg';
 import EditIcon from '../svgs/EditIcon.svg';
+import BiometricIcon from '../svgs/BiometricIcon.svg';
+import LocationIcon from '../svgs/LocationIcon.svg';
+import DownloadIcon from '../svgs/documentsIcons/DownloadIcon.svg';
+import VisaIconDocument from '../svgs/documentsIcons/VisaIcon.svg';
 
 export {
-    AddIconCircle,
-    SplashLogo,
-    BellIcon,
-    UserIcon,
-    HealthIcon,
-    EmergencyIcon,
-    RedirectIcon,
-    LogoIcon,
-    PayslipIcon,
-    WorkIcon,
-    CertificateIcon,
-    DriverIcon,
-    PassportIcon,
-    VisaIcon,
-    BriefCaseIcon,
-    LogoutIcon,
-    FaqIcon,
-    MultiUserIcon,
-    EditIcon
+  AddIconCircle,
+  SplashLogo,
+  BellIcon,
+  UserIcon,
+  HealthIcon,
+  EmergencyIcon,
+  RedirectIcon,
+  LogoIcon,
+  PayslipIcon,
+  WorkIcon,
+  CertificateIcon,
+  DriverIcon,
+  PassportIcon,
+  VisaIcon,
+  BriefCaseIcon,
+  LogoutIcon,
+  FaqIcon,
+  MultiUserIcon,
+  EditIcon,
+  LocationIcon,
+  BiometricIcon,
+  DownloadIcon,
+  VisaIconDocument,
 };
-

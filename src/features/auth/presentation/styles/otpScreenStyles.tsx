@@ -15,11 +15,11 @@ export const createOtpScreenStyles = (
   StyleSheet.create({
     flex1: {
       flex: 1,
-      backgroundColor: colors.BACKGROUND,
+      backgroundColor: colors.SURFACE_VARIANT,
     },
     container: {
       flex: 1,
-      backgroundColor: colors.BACKGROUND,
+      backgroundColor: colors.SURFACE_VARIANT,
     },
     scrollContent: {
       flexGrow: 1,
@@ -28,7 +28,7 @@ export const createOtpScreenStyles = (
       flex: 1,
       paddingHorizontal: _scaleWidth(6),
       justifyContent: 'space-between',
-      backgroundColor: colors.BACKGROUND,
+      backgroundColor: colors.SURFACE_VARIANT,
     },
     title: {
       marginTop: _scaleHeight(2),
@@ -58,14 +58,14 @@ export const createOtpScreenStyles = (
     },
     otpDigitBox: {
       width: _scaleWidth(12),
-      height: _scaleHeight(6),
       borderRadius: _scaleBorderRadius(1.25),
-      backgroundColor: colors.SURFACE,
+      backgroundColor: colors.WHITE,
       alignItems: 'center',
       justifyContent: 'center',
       marginHorizontal: _scaleWidth(1.5),
       borderWidth: _scaleWidth(0.4),
       borderColor: colors.OUTLINE,
+      textAlign: 'center',
     },
     otpDigitBoxError: {
       borderColor: colors.ERROR0,
@@ -73,8 +73,10 @@ export const createOtpScreenStyles = (
     otpDigitText: {
       fontSize: _scaleFontSize(3.5),
       fontFamily: app_fonts.medium,
-      color: colors.ON_SURFACE,
+      // color: colors.ON_SURFACE,
+      color: colors.BLACK,
       textAlign: 'center',
+      margin: _scaleHeight(0),
     },
     otpDigitTextError: {
       color: colors.ERROR0,

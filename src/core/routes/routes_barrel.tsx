@@ -12,3 +12,7 @@ export { NotificationPermissionsScreen } from '../../features/auth';
 export { PermissionsScreen } from '../../features/auth';
 export { SuccessScreen } from '../../features/auth';
 export { DocumentScreen } from '../../features/document';
+export {
+  DocumentDetailsScreen,
+  SalaryCertificateScreen,
+} from '../../features/document';

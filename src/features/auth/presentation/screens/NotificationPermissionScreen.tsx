@@ -26,10 +26,10 @@ export const NotificationPermissionsScreen: React.FC = () => {
       <ThemedView style={styles.content}>
         <>
           <NotificationIcon width={IconSize} height={IconSize} />
-          <ThemedText style={styles.title}>
+          <ThemedText variant="onSurface" style={styles.title}>
             {t('notificationPermissions.title')}
           </ThemedText>
-          <ThemedText style={styles.subtitle}>
+          <ThemedText variant="onSurfaceVariant" style={styles.subtitle}>
             {t('notificationPermissions.subtitle')}
           </ThemedText>
         </>

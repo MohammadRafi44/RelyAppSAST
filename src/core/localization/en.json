@@ -37,6 +37,7 @@
     "subtitle": "We just sent a One Time Password (OTP) to your registered number {{phoneMasked}}.\n\nPlease type it in here to continue:",
     "resendCountdown": "Didn't receive the code? Send another one in {{seconds}} seconds...",
     "resend": "Resend code",
+    "sending": "Sending...",
     "continue": "Continue",
     "error": {
       "title": "Invalid code. To resend the OTP code, tap here",
@@ -62,11 +63,17 @@
     "title": "Make the most of your experience",
     "location": {
       "title": "Allow location permissions",
-      "subtitle": "This help us show you relevant tasks and streamline your workday."
+      "subtitle": "This help us show you relevant tasks and streamline your workday.",
+      "errorTitle": "Location Error",
+      "errorDescription": "Unable to request location permission."
     },
     "biometric": {
       "title": "Enable biometric access",
-      "subtitle": "So you can log in instantly and securely to your account."
+      "subtitle": "So you can log in instantly and securely to your account.",
+      "notAvailableTitle": "Biometric Not Available",
+      "notAvailableDescription": "Your device does not support biometric authentication.",
+      "errorTitle": "Error",
+      "errorDescription": "Failed to check biometric availability."
     },
     "continue": "Continue"
   },
@@ -135,7 +142,7 @@
       "emergencyContact": "Emergency contact",
       "emergencyContactSubtitle": "UAE and international emergency contact"
     },
-  "personalData": {
+    "personalData": {
       "title": "Personal data",
       "name": "Salem Haddad",
       "role": "Technician",
@@ -146,7 +153,7 @@
       "title": "Leaves",
       "daysApproved": "Days approved",
       "daysPending": "Days pending",
-      "youHave":"You have",
+      "youHave": "You have",
       "daysOff": "{{count}} days off",
       "leftToEnjoy": "left to enjoy this year"
     },
@@ -203,5 +210,13 @@
     "passportNumberValue": "F123456789",
     "dateOfBirthValue": "12/03/1989",
     "requestCorrection": "Request correction"
+  },
+  "salaryCertificate": {
+    "title": "Salary certificate",
+    "emptyState": "No salary certificate has been generated",
+    "generateButton": "Generate document",
+    "generating": "Generating...",
+    "generatedSuccessfully": "Salary certificate generated successfully",
+    "generationFailed": "Failed to generate salary certificate"
   }
 }

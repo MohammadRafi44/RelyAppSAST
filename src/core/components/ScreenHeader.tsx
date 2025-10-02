@@ -23,7 +23,7 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   const styles = createScreenHeaderStyles(colors, isRTL);
 
   return (
-    <ThemedView>
+    <ThemedView style={styles.outerContainer}>
       <ThemedView style={styles.container} overrideTheme>
         <TouchableOpacity style={styles.backButton} onPress={onBackPress}>
           <Icon
@@ -48,11 +48,13 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
 
 const createScreenHeaderStyles = (colors: ColorScheme, isRTL: boolean) => {
   return StyleSheet.create({
+    outerContainer: {
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
     container: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      paddingHorizontal: _scaleWidth(4),
     },
 
     backButton: {
@@ -79,6 +81,7 @@ const createScreenHeaderStyles = (colors: ColorScheme, isRTL: boolean) => {
     },
     titleStyle: {
       fontSize: _scaleFontSize(3),
+      lineHeight: _scaleFontSize(8),
     },
   });
 };
