@@ -1,0 +1,1 @@
+export { default as HealthInsuranceScreen } from './presentation/screens/HealthInsuranceScreen';

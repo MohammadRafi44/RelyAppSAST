@@ -18,6 +18,21 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.PROFILE_EDIT_SCREEN}
+        component={Screens.ProfileEditScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.PERSONAL_DETAILS_SCREEN}
+        component={Screens.PersonalDetailsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.HEALTH_INSURANCE_SCREEN}
+        component={Screens.HealthInsuranceScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.DASHBOARD_SCREEN}
         component={Screens.DashboardScreen}
         options={{ headerShown: false }}

@@ -6,6 +6,7 @@ export { default as ImageWrapper } from './ImageWrapper';
 export { ThemedView } from './ThemedView';
 export { ThemedText } from './ThemedText';
 export { ThemedButton } from './ThemedButton';
+export { ScreenHeader } from './ScreenHeader';
 export { ThemeToggle } from './ThemeToggle';
 export { LanguageToggle } from './LanguageToggle';
 

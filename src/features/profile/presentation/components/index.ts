@@ -7,3 +7,7 @@ export { RosterCard } from './RosterCard';
 export { JobPortalCard } from './JobPortalCard';
 export { FloatingActionButton } from './FloatingActionButton';
 export { ProfileAvatar } from './ProfileAvatar';
+
+// Profile Edit components
+export { ProfileInfoCard } from './ProfileInfoCard';
+export { ProfileDataItem } from './ProfileDataItem';

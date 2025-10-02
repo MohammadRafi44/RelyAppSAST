@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { ColorScheme } from '@core/visuals/colors';
+import app_fonts from '@visuals/app_fonts';
 
 export const createProfileAvatarStyles = (colors: ColorScheme) => StyleSheet.create({
   avatarContainer: {
@@ -7,7 +8,7 @@ export const createProfileAvatarStyles = (colors: ColorScheme) => StyleSheet.cre
     alignItems: 'center',
   },
   avatarText: {
-    fontWeight: 'bold',
+    fontFamily: app_fonts.medium,
     textAlign: 'center',
     textAlignVertical: 'center',
     includeFontPadding: false,

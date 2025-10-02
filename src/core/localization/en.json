@@ -123,12 +123,23 @@
   },
   "profile": {
     "title": "My profile",
-    "personalData": {
+    "edit": {
+      "title": "Profile Edit",
+      "idAndContact": "ID and contact information",
+      "myData": "My data",
+      "emiratesId": "Emirates ID",
+      "employeeId": "Employee ID",
+      "mobileNumber": "Mobile number",
+      "personalDetails": "Personal details",
+      "personalDetailsSubtitle": "Date of birth, country, blood group, passport number...",
+      "emergencyContact": "Emergency contact",
+      "emergencyContactSubtitle": "UAE and international emergency contact"
+    },
+  "personalData": {
       "title": "Personal data",
       "name": "Salem Haddad",
       "role": "Technician",
       "personalDetails": "Personal details",
-      "healthInsurance": "Health insurance",
       "emergencyContact": "Emergency contact"
     },
     "leaves": {
@@ -160,5 +171,37 @@
       "jobId": "Job ID {{id}}"
     },
     "logout": "Logout"
+  },
+  "healthInsurance": {
+    "title": "Health insurance",
+    "subtitle": "Here is a breakdown of all your insurance data",
+    "providerName": "Insurance provider name",
+    "cardNumber": "Insurance card number",
+    "category": "Category",
+    "providerValue": "Health perfect 6",
+    "cardValue": "054456794",
+    "categoryValue": "Health insurance",
+    "requestCorrection": "Request correction"
+  },
+  "personalDetails": {
+    "title": "Personal details",
+    "subtitle": "Here is a breakdown of all your personal data",
+    "titleLabel": "Title",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "bloodGroup": "Blood group",
+    "country": "Country",
+    "dateOfJoining": "Date of joining",
+    "passportNumber": "Passport number",
+    "dateOfBirth": "Date of birth",
+    "titleValue": "Mr",
+    "firstNameValue": "Salem",
+    "lastNameValue": "Haddad",
+    "bloodGroupValue": "O+",
+    "countryValue": "Pakistan",
+    "dateOfJoiningValue": "12/12/2024",
+    "passportNumberValue": "F123456789",
+    "dateOfBirthValue": "12/03/1989",
+    "requestCorrection": "Request correction"
   }
 }

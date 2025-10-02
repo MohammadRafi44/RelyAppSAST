@@ -55,7 +55,7 @@ export const ThemedView: React.FC<ThemedViewProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    // flex: 1,
   },
 });
 

@@ -121,12 +121,23 @@
   },
   "profile": {
     "title": "ملفي الشخصي",
-    "personalData": {
+    "edit": {
+      "title": "تعديل الملف الشخصي",
+      "idAndContact": "معلومات الهوية والاتصال",
+      "myData": "بياناتي",
+      "emiratesId": "هوية الإمارات",
+      "employeeId": "رقم الموظف",
+      "mobileNumber": "رقم الجوال",
+      "personalDetails": "التفاصيل الشخصية",
+      "personalDetailsSubtitle": "تاريخ الميلاد، البلد، فصيلة الدم، رقم جواز السفر...",
+      "emergencyContact": "جهة الاتصال في حالات الطوارئ",
+      "emergencyContactSubtitle": "جهة اتصال الطوارئ المحلية والدولية"
+    },
+  "personalData": {
       "title": "البيانات الشخصية",
       "name": "سالم حداد",
       "role": "فني",
       "personalDetails": "التفاصيل الشخصية",
-      "healthInsurance": "التأمين الصحي",
       "emergencyContact": "جهة الاتصال في حالات الطوارئ"
     },
     "leaves": {
@@ -158,5 +169,37 @@
       "jobId": "رقم الوظيفة {{id}}"
     },
     "logout": "تسجيل الخروج"
+  },
+  "healthInsurance": {
+    "title": "التأمين الصحي",
+    "subtitle": "إليك تفصيل لجميع بيانات التأمين الخاصة بك",
+    "providerName": "اسم مزود التأمين",
+    "cardNumber": "رقم بطاقة التأمين",
+    "category": "الفئة",
+    "providerValue": "هيلث بيرفكت 6",
+    "cardValue": "054456794",
+    "categoryValue": "التأمين الصحي",
+    "requestCorrection": "طلب تصحيح"
+  },
+  "personalDetails": {
+    "title": "التفاصيل الشخصية",
+    "subtitle": "إليك تفصيل لجميع بياناتك الشخصية",
+    "titleLabel": "اللقب",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "bloodGroup": "فصيلة الدم",
+    "country": "البلد",
+    "dateOfJoining": "تاريخ الانضمام",
+    "passportNumber": "رقم جواز السفر",
+    "dateOfBirth": "تاريخ الميلاد",
+    "titleValue": "السيد",
+    "firstNameValue": "سالم",
+    "lastNameValue": "حداد",
+    "bloodGroupValue": "O+",
+    "countryValue": "باكستان",
+    "dateOfJoiningValue": "12/12/2024",
+    "passportNumberValue": "F123456789",
+    "dateOfBirthValue": "12/03/1989",
+    "requestCorrection": "طلب تصحيح"
   }
 }

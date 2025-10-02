@@ -14,6 +14,9 @@ import VisaIcon from '../svgs/VisaIcon.svg';
 import BriefCaseIcon from '../svgs/BriefCaseIcon.svg';
 import AddIconCircle from '../svgs/AddIconCircle.svg';
 import LogoutIcon from '../svgs/LogoutIcon.svg';
+import FaqIcon from '../svgs/FaqIcon.svg';
+import MultiUserIcon from '../svgs/MultiUserIcon.svg';
+import EditIcon from '../svgs/EditIcon.svg';
 
 export {
     AddIconCircle,
@@ -31,6 +34,9 @@ export {
     PassportIcon,
     VisaIcon,
     BriefCaseIcon,
-    LogoutIcon
+    LogoutIcon,
+    FaqIcon,
+    MultiUserIcon,
+    EditIcon
 };
 
