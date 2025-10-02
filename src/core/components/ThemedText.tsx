@@ -24,7 +24,7 @@ interface ThemedTextProps extends TextProps {
  */
 export const ThemedText: React.FC<ThemedTextProps> = ({
   variant = 'onBackground',
-  size = ETextVariant.Size_02_Weight_400,
+  size=ETextVariant.Size_03_Weight_400,
   style,
   overrideTheme = false,
   customColor,
@@ -70,7 +70,6 @@ export const ThemedText: React.FC<ThemedTextProps> = ({
 
 const styles = StyleSheet.create({
   text: {
-    fontSize: _scaleFontSize(2), // 2% of screen width
     fontFamily: app_fonts.regular,
     includeFontPadding: false,
   },
