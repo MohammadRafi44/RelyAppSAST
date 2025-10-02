@@ -6,11 +6,11 @@ import { useDispatch } from 'react-redux';
 import { updatePermissions } from '../state/auth_slice';
 import { AppDispatch } from '@core/state/store';
 import routes from '@routes/routes';
+import { useAppLocalization } from '@core/hooks';
 
 // Import icons
-import LocationIcon from '@assets/svgs/LocationIcon.svg';
-import BiometricIcon from '@assets/svgs/BiometricIcon.svg';
 import { navigate } from '@routes/navigation_handler';
+import { BiometricIcon, LocationIcon } from '@assets/svgs';
 
 export type PermissionsItem = {
   id: string;
@@ -21,6 +21,7 @@ export type PermissionsItem = {
 
 export const usePermissionsScreenLogic = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const { t } = useAppLocalization();
 
   const [location, setLocation] = useState(false);
   const [biometric, setBiometric] = useState(false);
@@ -83,13 +84,13 @@ export const usePermissionsScreenLogic = () => {
       return false;
     } catch (error) {
       setDialogContent({
-        title: 'Location Error',
-        description: 'Unable to request location permission.',
+        title: t('permissions.location.errorTitle'),
+        description: t('permissions.location.errorDescription'),
       });
       setShowErrorDialog(true);
       return false;
     }
-  }, [dispatch]);
+  }, [dispatch, t]);
 
   /**
    * Handle Biometric Permission
@@ -107,21 +108,21 @@ export const usePermissionsScreenLogic = () => {
       }
 
       setDialogContent({
-        title: 'Biometric Not Available',
-        description: 'Your device does not support biometric authentication.',
+        title: t('permissions.biometric.notAvailableTitle'),
+        description: t('permissions.biometric.notAvailableDescription'),
       });
       setShowBiometricDialog(true);
 
       return false;
     } catch (error) {
       setDialogContent({
-        title: 'Error',
-        description: 'Failed to check biometric availability.',
+        title: t('permissions.biometric.errorTitle'),
+        description: t('permissions.biometric.errorDescription'),
       });
       setShowErrorDialog(true);
       return false;
     }
-  }, [dispatch]);
+  }, [dispatch, t]);
 
   /**
    * Handle Continue → check permissions then navigate

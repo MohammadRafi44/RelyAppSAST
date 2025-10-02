@@ -48,10 +48,11 @@ export const OTPScreen: React.FC = () => {
         <ScrollView
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
           <ThemedView style={styles.inner} overrideTheme>
             {/* Header */}
-            <ThemedView>
+            <ThemedView style={styles.container}>
               <ArrowBack />
 
               <ThemedText style={styles.title}>{t('otp.title')}</ThemedText>
@@ -74,6 +75,9 @@ export const OTPScreen: React.FC = () => {
                     pinCodeTextStyle: {
                       ...styles.otpDigitText,
                       ...(error ? styles.otpDigitTextError : {}),
+                    },
+                    focusStickStyle: {
+                      backgroundColor: colors.PRIMARY,
                     },
                   }}
                   autoFocus
@@ -110,7 +114,7 @@ export const OTPScreen: React.FC = () => {
                     disabled={isResending}
                   >
                     <ThemedText style={styles.resendButtonText}>
-                      {isResending ? 'Sending...' : t('otp.resendButton')}
+                      {isResending ? t('otp.sending') : t('otp.resendButton')}
                     </ThemedText>
                   </TouchableOpacity>
                 )}

@@ -33,6 +33,21 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.DOCUMENT_SCREEN}
+        component={Screens.DocumentScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.DOCUMENT_DETAILS_SCREEN}
+        component={Screens.DocumentDetailsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.SALARY_CERTIFICATE_SCREEN}
+        component={Screens.SalaryCertificateScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.DASHBOARD_SCREEN}
         component={Screens.DashboardScreen}
         options={{ headerShown: false }}

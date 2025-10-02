@@ -12,4 +12,7 @@ export default {
   NOTIFICATION_PERMISSION_SCREEN: 'NotificationPermissionScreen',
   PERMISSIONS_SCREEN: 'PermissionsScreen',
   SUCCESS_SCREEN: 'SuccessScreen',
+  DOCUMENT_SCREEN: 'documentScreen',
+  DOCUMENT_DETAILS_SCREEN: 'documentDetailsScreen',
+  SALARY_CERTIFICATE_SCREEN: 'salaryCertificateScreen',
 };

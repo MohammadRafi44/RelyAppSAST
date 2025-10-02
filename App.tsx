@@ -1,4 +1,5 @@
 import React from 'react';
+import { StatusBar } from 'react-native';
 import Navigation from './src/core/routes/navigators/app_navigator';
 import { Provider } from 'react-redux';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -6,6 +7,7 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { persistor, store } from '@core/state/store';
 import { AppContextProvider } from './src/core/contexts/AppContext';
 import './src/core/localization'; // Initialize i18n
+import lightColors from '@visuals/colors';
 
 const App = () => {
   return (
@@ -13,6 +15,12 @@ const App = () => {
       <GestureHandlerRootView>
         <PersistGate loading={null} persistor={persistor}>
           <AppContextProvider>
+            {/* Global Status Bar Configuration */}
+            <StatusBar
+              barStyle="dark-content"
+              backgroundColor={lightColors.BLACK}
+              translucent={false}
+            />
             <Navigation />
           </AppContextProvider>
         </PersistGate>

@@ -19,6 +19,7 @@ export const createNotificationPermissionsScreenStyles = (
     styles: StyleSheet.create({
       container: {
         flex: 1,
+        backgroundColor: colors.BACKGROUND,
         paddingHorizontal: _scaleWidth(6),
         paddingVertical: _scaleHeight(3),
         justifyContent: 'space-between',
@@ -27,21 +28,20 @@ export const createNotificationPermissionsScreenStyles = (
         marginVertical: _scaleHeight(2),
       },
       content: {
+        // backgroundColor: colors.SURFACE_VARIANT,
         justifyContent: 'center',
         alignItems: 'center',
       },
       title: {
         fontFamily: app_fonts.bold,
         fontSize: _scaleFontSize(3.8),
-        color: colors.BLACK,
-        textAlign: isRTL ? 'right' : 'center',
-        marginBottom: _scaleHeight(1),
+        textAlign: 'center',
+        marginVertical: _scaleHeight(1),
       },
       subtitle: {
         fontFamily: app_fonts.regular,
         fontSize: _scaleFontSize(2),
-        color: colors.GRAY,
-        textAlign: isRTL ? 'right' : 'center',
+        textAlign: 'center',
       },
       bottomButton: {
         marginHorizontal: _scaleWidth(1),

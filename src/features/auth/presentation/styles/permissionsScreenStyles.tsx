@@ -11,6 +11,7 @@ import app_fonts from '@visuals/app_fonts';
 export const createPermissionsScreenStyles = (
   colors: ColorScheme,
   isRTL: boolean = I18nManager.isRTL,
+  isDark: boolean = false,
 ) => {
   const IconSize = _scaleWidth(8); // ~42px
 
@@ -18,13 +19,12 @@ export const createPermissionsScreenStyles = (
     container: {
       flex: 1,
       padding: _scaleWidth(6),
-      backgroundColor: colors.SURFACE,
+      backgroundColor: colors.BACKGROUND,
     },
 
     headerTitle: {
       fontFamily: app_fonts.bold,
       fontSize: _scaleFontSize(3.8), // ~22
-      color: colors.ON_SURFACE,
       textAlign: isRTL ? 'right' : 'left',
       marginTop: _scaleHeight(1.5),
       marginBottom: _scaleHeight(3),
@@ -35,7 +35,7 @@ export const createPermissionsScreenStyles = (
       borderRadius: _scaleBorderRadius(2),
       borderWidth: 1,
       borderColor: colors.OUTLINE,
-      backgroundColor: colors.SURFACE,
+      backgroundColor: colors.SURFACE_VARIANT,
     },
 
     listItem: {
@@ -51,31 +51,33 @@ export const createPermissionsScreenStyles = (
     },
 
     iconBg: {
-      width: _scaleHeight(6),
-      height: _scaleHeight(6),
+      width: _scaleHeight(5),
+      height: _scaleHeight(5),
       borderRadius: _scaleBorderRadius(5),
-      backgroundColor: colors.SURFACE_CONTAINER,
+      backgroundColor: isDark ? colors.ON_BACKGROUND : colors.SURFACE_CONTAINER,
       alignItems: 'center',
       justifyContent: 'center',
-      marginRight: isRTL ? 0 : _scaleWidth(3),
+      marginRight: isRTL ? 0 : _scaleWidth(2),
       marginLeft: isRTL ? _scaleWidth(2) : 0,
     },
 
     texts: {
       flex: 1,
+      alignItems: isRTL ? 'flex-end' : 'flex-start',
+      backgroundColor: 'transparent',
     },
 
     itemTitle: {
       fontFamily: app_fonts.medium,
       fontSize: _scaleFontSize(2.2), // ~16
-      color: colors.ON_SURFACE,
       marginBottom: _scaleHeight(0.5),
+      textAlign: isRTL ? 'right' : 'left',
     },
 
     itemSubtitle: {
       fontFamily: app_fonts.regular,
       fontSize: _scaleFontSize(1.7), // ~14
-      color: colors.ON_SURFACE_VARIANT,
+      textAlign: isRTL ? 'right' : 'left',
     },
 
     bottomButton: {

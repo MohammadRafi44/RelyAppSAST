@@ -1,0 +1,118 @@
+import { StyleSheet } from 'react-native';
+import { ColorScheme } from '@core/visuals/colors';
+import {
+  _scaleWidth,
+  _scaleHeight,
+  _scaleFontSize,
+  _scaleBorderRadius,
+} from '@core/config/ui_config';
+import app_fonts from '@core/visuals/app_fonts';
+
+export const createDocumentDetailsStyles = (
+  colors: ColorScheme,
+  isRTL: boolean = false,
+  isDark: boolean = false,
+) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+
+    content: {
+      paddingHorizontal: _scaleWidth(4),
+      paddingTop: _scaleHeight(2),
+    },
+    filesSection: {
+      marginTop: _scaleHeight(3),
+    },
+    fileItem: {
+      flexDirection: isRTL ? 'row-reverse' : 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: colors.SURFACE,
+      borderRadius: _scaleBorderRadius(1.5),
+      paddingHorizontal: _scaleWidth(4),
+      paddingVertical: _scaleHeight(2),
+      marginBottom: _scaleHeight(1.5),
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
+    fileInfo: {
+      flexDirection: isRTL ? 'row-reverse' : 'row',
+      backgroundColor: isDark ? colors.ON_BACKGROUND : 'transparent',
+      alignItems: 'center',
+      flex: 1,
+    },
+    fileIcon: {
+      width: _scaleWidth(10),
+      height: _scaleWidth(10),
+      borderRadius: _scaleWidth(5),
+      backgroundColor: isDark ? colors.WHITE : colors.SURFACE_CONTAINER,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: isRTL ? 0 : _scaleWidth(3),
+      marginLeft: isRTL ? _scaleWidth(3) : 0,
+    },
+    fileIconSize: {
+      width: _scaleWidth(5),
+      height: _scaleWidth(5),
+    },
+    fileName: {
+      fontSize: _scaleFontSize(2),
+      fontFamily: app_fonts.medium,
+      flex: 1,
+      backgroundColor: 'transparent',
+      textAlign: isRTL ? 'right' : 'left',
+    },
+    downloadButton: {
+      padding: _scaleWidth(2),
+    },
+    downloadIcon: {
+      width: _scaleWidth(5),
+      height: _scaleWidth(5),
+      color: colors.PRIMARY,
+    },
+    detailsSection: {
+      marginTop: _scaleHeight(4),
+    },
+    collectButtonSection: {
+      marginTop: _scaleHeight(3),
+      marginBottom: _scaleHeight(2),
+    },
+    sectionTitle: {
+      fontSize: _scaleFontSize(2.2),
+      fontFamily: app_fonts.medium,
+      marginBottom: _scaleHeight(2),
+      color: colors.ON_SURFACE_VARIANT,
+    },
+    detailsCard: {
+      backgroundColor: colors.SURFACE,
+      borderRadius: _scaleBorderRadius(2),
+      paddingHorizontal: _scaleWidth(4),
+      paddingVertical: _scaleHeight(2),
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
+    detailRow: {
+      flexDirection: isRTL ? 'row-reverse' : 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      paddingVertical: _scaleHeight(1.5),
+      borderBottomWidth: 1,
+      borderBottomColor: colors.OUTLINE_VARIANT,
+    },
+    lastDetailRow: {
+      borderBottomWidth: 0,
+    },
+    detailLabel: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.regular,
+      flex: 1,
+    },
+    detailValue: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.medium,
+      textAlign: isRTL ? 'left' : 'right',
+      flex: 1,
+    },
+  });
