@@ -37,6 +37,11 @@ export default function () {
         component={Screens.DashboardScreen}
         options={{ headerShown: false }}
       />
+      <Stack.Screen
+        name={navigationStrings.DOCUMENT_SCREEN}
+        component={Screens.DashboardScreen}
+        options={{ headerShown: false }}
+      />
     </Stack.Navigator>
   );
 }

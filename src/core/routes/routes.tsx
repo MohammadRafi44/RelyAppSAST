@@ -12,4 +12,5 @@ export default {
   NOTIFICATION_PERMISSION_SCREEN: 'NotificationPermissionScreen',
   PERMISSIONS_SCREEN: 'PermissionsScreen',
   SUCCESS_SCREEN: 'SuccessScreen',
+  DOCUMENT_SCREEN:'documentScreen',
 };
