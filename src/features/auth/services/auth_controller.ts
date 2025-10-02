@@ -1,8 +1,8 @@
-import { Api } from "@core/config/api_config";
+import { AGFS_COMMUNICATION_API ,COMMUNICATION_OTP_API} from "@core/config/api_config";
 import { endPoints } from "@core/config/endpoints";
 
 
-const extendedApi = Api.injectEndpoints({
+const extendedApi = AGFS_COMMUNICATION_API.injectEndpoints({
   endpoints: (builder) => ({
     login: builder.mutation({
       query: (body) => ({
@@ -19,5 +19,5 @@ const extendedApi = Api.injectEndpoints({
 });
 
 export const { 
-  useLoginMutation,
+  useLoginMutation
 } = extendedApi;
