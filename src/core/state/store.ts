@@ -3,7 +3,7 @@ import rootReducer from './root_reducer';
 import FileSystemStorage from 'redux-persist-filesystem-storage';
 import {setupListeners} from '@reduxjs/toolkit/query';
 import {persistReducer, persistStore} from 'redux-persist';
-import {Api} from '@core/config/api_config';
+import {AGFS_COMMUNICATION_API, COMMUNICATION_OTP_API} from '@core/config/api_config';
 import {useSelector, useDispatch} from 'react-redux';
 import {RootState} from './root_reducer';
 
@@ -21,7 +21,7 @@ export const store = configureStore({
     getDefaultMiddleware({
       serializableCheck: false,
       immutableCheck: false,
-    }).concat(Api.middleware),
+    }).concat(AGFS_COMMUNICATION_API.middleware, COMMUNICATION_OTP_API.middleware),
 });
 
 setupListeners(store.dispatch);

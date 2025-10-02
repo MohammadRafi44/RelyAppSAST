@@ -124,7 +124,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
               text={
                 isLoading ? t('employeeId.sending') : t('employeeId.continue')
               }
-              disabled={employeeId.trim() || isLoading}
+              disabled={!employeeId.trim() || isLoading}
             />
 
             <InfoBottomSheet
