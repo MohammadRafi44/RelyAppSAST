@@ -218,5 +218,48 @@
     "generating": "Generating...",
     "generatedSuccessfully": "Salary certificate generated successfully",
     "generationFailed": "Failed to generate salary certificate"
+  },
+  "myDocuments": {
+    "title": "My documents",
+    "sections": {
+      "documents": "Documents",
+      "certificates": "Certificates",
+      "warnings": "Warnings"
+    },
+    "documents": {
+      "passport": {
+        "title": "Passport",
+        "subtitle": "12 months to expire"
+      },
+      "emiratesId": {
+        "title": "Emirates ID",
+        "subtitle": "8 months to expire"
+      },
+      "visa": {
+        "title": "Visa",
+        "subtitle": "16 months to expire"
+      },
+      "driversLicense": {
+        "title": "Driver’s license",
+        "subtitle": "16 months to expire"
+      }
+    },
+    "certificates": {
+      "salaryCertificate": {
+        "title": "Salary certificate",
+        "subtitle": "Last: May 2025"
+      },
+      "iloe": {
+        "title": "ILOE",
+        "subtitle": "Updated"
+      },
+      "workPermit": {
+        "title": "Work permit",
+        "subtitle": "2014"
+      }
+    },
+    "warnings": {
+      "noWarning": "You don’t have any warning letter"
+    }
   }
 }

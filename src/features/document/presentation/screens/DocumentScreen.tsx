@@ -1,41 +1,22 @@
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
 
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { createDocumentStyles } from '../styles';
-import WrapperScreen from '@component/WrapperScreen';
 import { ScreenHeader } from '@component/ScreenHeader';
+import { ThemedText } from '@component/ThemedText';
+import { ThemedView } from '@component/ThemedView';
+import WrapperScreen from '@component/WrapperScreen';
+import { WPX } from '@config/ui_config';
 import { goBack, navigate } from '@routes/navigation_handler';
-
-const documents = [
-  { id: 1, title: 'Passport', subtitle: '12 months to expire', icon: '🛂' },
-  { id: 2, title: 'Emirates ID', subtitle: '8 months to expire', icon: '🪪' },
-  { id: 3, title: 'Visa', subtitle: '16 months to expire', icon: '📄' },
-  {
-    id: 4,
-    title: "Driver's license",
-    subtitle: '16 months to expire',
-    icon: '🚗',
-  },
-];
-
-const certificates = [
-  {
-    id: 1,
-    title: 'Salary certificate',
-    subtitle: 'Last: May 2025',
-    icon: '📷',
-  },
-  { id: 2, title: 'ILOE', subtitle: 'Updated', icon: '🧾' },
-  { id: 2, title: 'Education certificate', subtitle: 'Updated', icon: '🧾' },
-
-  { id: 3, title: 'Work permit', subtitle: '2014', icon: '✉️' },
-];
+import { FlatList, View } from 'react-native';
+import { SectionListBlock } from '../components';
+import { getSections } from '../components/sectionsData';
+import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 
 export const DocumentScreen: React.FC = () => {
   const { colors } = useAppTheme();
-  const { isRTL } = useAppLocalization();
-  const styles = createDocumentStyles(colors, isRTL);
+  const { t } = useAppLocalization();
+  const styles = createDocumentStyles(colors);
+  const sections = getSections(t);
 
   const handleDocumentPress = (documentTitle: string) => {
     console.log(`Navigate to ${documentTitle}`);
@@ -65,59 +46,38 @@ export const DocumentScreen: React.FC = () => {
 
   return (
     <WrapperScreen>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* <Text style={styles.header}>My documents</Text> */}
-        <ScreenHeader
-          onBackPress={handleBackPress}
-          onHelpPress={handleHelpPress}
-          title="My documents"
+      <ScreenHeader
+        title={t('myDocuments.title')}
+        onBackPress={handleBackPress}
+        onHelpPress={handleHelpPress}
+      />
+      <ThemedView style={styles.container} overrideTheme>
+        <FlatList
+          data={sections}
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <SectionListBlock title={item.title} data={item.data} />
+          )}
+          ItemSeparatorComponent={() => <View style={styles.separator} />}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          ListFooterComponent={
+            <View style={{ marginTop: WPX(2) }}>
+              <ThemedText style={styles.sectionTitle}>
+                {t('profile.sections.warnings', 'Warnings')}
+              </ThemedText>
+              <View style={styles.warningBox}>
+                <ThemedText style={styles.warningText}>
+                  {t(
+                    'profile.warnings.none',
+                    'You don’t have any warning letter',
+                  )}
+                </ThemedText>
+              </View>
+            </View>
+          }
         />
-        {/* Documents Section */}
-        {/* <Text style={styles.sectionTitle}>Documents</Text> */}
-        <View style={styles.grid}>
-          {documents.map(item => (
-            <TouchableOpacity
-              key={item.id}
-              style={styles.card}
-              onPress={() => handleDocumentPress(item.title)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.icon}>{item.icon}</Text>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.subtitle}>{item.subtitle}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Certificates Section */}
-        <Text style={styles.sectionTitle}>Certificates</Text>
-        <View style={styles.grid}>
-          {certificates.map(item => (
-            <TouchableOpacity
-              key={item.id}
-              style={styles.card}
-              onPress={() => handleDocumentPress(item.title)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.icon}>{item.icon}</Text>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.subtitle}>{item.subtitle}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Warnings Section */}
-        <Text style={styles.sectionTitle}>Warnings</Text>
-        <View style={styles.warningBox}>
-          <Text style={styles.warningText}>
-            You don’t have any warning letter
-          </Text>
-        </View>
-      </ScrollView>
+      </ThemedView>
     </WrapperScreen>
   );
 };

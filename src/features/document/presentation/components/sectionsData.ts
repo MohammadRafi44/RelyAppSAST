@@ -1,0 +1,72 @@
+import {
+  DocPassportIcon,
+  DocIdIcons,
+  DocVisaIcon,
+  DocLicenseIcon,
+  DocCertificateIcon,
+  DocSupportIcon,
+  DocWorkPermitIcon,
+} from '@assets/svgs';
+
+export const getSections = t => [
+  {
+    id: '1',
+    title: t('myDocuments.sections.documents'),
+    data: [
+      {
+        id: 'd1',
+        title: t('myDocuments.documents.passport.title'),
+        subtitle: t('myDocuments.documents.passport.subtitle', { months: 12 }),
+        icon: DocPassportIcon,
+      },
+      {
+        id: 'd2',
+        title: t('myDocuments.documents.emiratesId.title'),
+        subtitle: t('myDocuments.documents.emiratesId.subtitle', { months: 8 }),
+        icon: DocIdIcons,
+      },
+      {
+        id: 'd3',
+        title: t('myDocuments.documents.visa.title'),
+        subtitle: t('myDocuments.documents.visa.subtitle', { months: 16 }),
+        icon: DocVisaIcon,
+      },
+      {
+        id: 'd4',
+        title: t('myDocuments.documents.driversLicense.title'),
+        subtitle: t('myDocuments.documents.driversLicense.subtitle', {
+          months: 16,
+        }),
+        icon: DocLicenseIcon,
+      },
+    ],
+  },
+  {
+    id: '2',
+    title: t('myDocuments.sections.certificates'),
+    data: [
+      {
+        id: 'c1',
+        title: t('myDocuments.certificates.salaryCertificate.title'),
+        subtitle: t('myDocuments.certificates.salaryCertificate.subtitle', {
+          date: 'May 2025',
+        }),
+        icon: DocCertificateIcon,
+      },
+      {
+        id: 'c2',
+        title: t('myDocuments.certificates.iloe.title'),
+        subtitle: t('myDocuments.certificates.iloe.subtitle'),
+        icon: DocSupportIcon,
+      },
+      {
+        id: 'c3',
+        title: t('myDocuments.certificates.workPermit.title'),
+        subtitle: t('myDocuments.certificates.workPermit.subtitle', {
+          year: '2014',
+        }),
+        icon: DocWorkPermitIcon,
+      },
+    ],
+  },
+];

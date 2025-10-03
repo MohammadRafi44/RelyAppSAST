@@ -1,7 +1,11 @@
 import React from 'react';
 import { View, ViewProps, StyleSheet, ViewStyle } from 'react-native';
 import { useAppTheme } from '@core/hooks/useAppTheme';
-import { _scaleWidth, _scaleHeight, _scaleBorderRadius } from '@config/ui_config';
+import {
+  _scaleWidth,
+  _scaleHeight,
+  _scaleBorderRadius,
+} from '@config/ui_config';
 
 interface ThemedViewProps extends ViewProps {
   variant?: 'background' | 'surface' | 'surfaceVariant' | 'surfaceContainer';
@@ -24,7 +28,7 @@ export const ThemedView: React.FC<ThemedViewProps> = ({
 
   const getBackgroundColor = () => {
     if (overrideTheme) return undefined;
-    
+
     switch (variant) {
       case 'background':
         return colors.BACKGROUND;
@@ -58,4 +62,3 @@ const styles = StyleSheet.create({
     // flex: 1,
   },
 });
-
