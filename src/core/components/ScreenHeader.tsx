@@ -1,8 +1,9 @@
 import { FaqIcon } from '@assets/svgs';
 import { ThemedText, ThemedView } from '@core/components';
-import { _scaleFontSize, _scaleWidth } from '@core/config/ui_config';
+import { _scaleFontSize, _scaleWidth, HPX, WPX } from '@core/config/ui_config';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import { ColorScheme } from '@core/visuals/colors';
+import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -41,7 +42,12 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
           />
         </TouchableOpacity>
       </ThemedView>
-      <ThemedText style={styles.titleStyle}>{title}</ThemedText>
+      <ThemedText
+        size={ETextVariant.Size_07_Weight_500}
+        style={styles.titleStyle}
+      >
+        {title}
+      </ThemedText>
     </ThemedView>
   );
 };
@@ -80,8 +86,8 @@ const createScreenHeaderStyles = (colors: ColorScheme, isRTL: boolean) => {
       color: colors.ON_BACKGROUND,
     },
     titleStyle: {
-      fontSize: _scaleFontSize(3),
-      lineHeight: _scaleFontSize(8),
+      marginTop: HPX(20),
+      marginLeft: WPX(16),
     },
   });
 };

@@ -13,8 +13,8 @@ export default function () {
         options={{ headerShown: false }}
       /> */}
       <Stack.Screen
-        name={navigationStrings.ONBOARDING_SCREEN}
-        component={Screens.OnboardingScreen}
+        name={navigationStrings.DOCUMENT_SCREEN}
+        component={Screens.DocumentScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen
