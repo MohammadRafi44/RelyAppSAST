@@ -21,6 +21,13 @@ import BiometricIcon from '../svgs/BiometricIcon.svg';
 import LocationIcon from '../svgs/LocationIcon.svg';
 import DownloadIcon from '../svgs/documentsIcons/DownloadIcon.svg';
 import VisaIconDocument from '../svgs/documentsIcons/VisaIcon.svg';
+import DocCertificateIcon from '../svgs/DocCertificateIcon.svg';
+import DocIdIcons from '../svgs/DocIdIcons.svg';
+import DocLicenseIcon from '../svgs/DocLicenseIcon.svg';
+import DocPassportIcon from '../svgs/DocPassportIcon.svg';
+import DocSupportIcon from '../svgs/DocSupportIcon.svg';
+import DocVisaIcon from '../svgs/DocVisaIcon.svg';
+import DocWorkPermitIcon from '../svgs/DocWorkPermitIcon.svg';
 
 export {
   AddIconCircle,
@@ -46,4 +53,11 @@ export {
   BiometricIcon,
   DownloadIcon,
   VisaIconDocument,
+  DocSupportIcon,
+  DocVisaIcon,
+  DocWorkPermitIcon,
+  DocPassportIcon,
+  DocLicenseIcon,
+  DocCertificateIcon,
+  DocIdIcons,
 };

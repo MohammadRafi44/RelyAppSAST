@@ -1,123 +1,144 @@
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
 
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { createDocumentStyles } from '../styles';
-import WrapperScreen from '@component/WrapperScreen';
+import { BottomSheetModal } from '@component/BottomSheetModal';
 import { ScreenHeader } from '@component/ScreenHeader';
-import { goBack, navigate } from '@routes/navigation_handler';
-
-const documents = [
-  { id: 1, title: 'Passport', subtitle: '12 months to expire', icon: '🛂' },
-  { id: 2, title: 'Emirates ID', subtitle: '8 months to expire', icon: '🪪' },
-  { id: 3, title: 'Visa', subtitle: '16 months to expire', icon: '📄' },
-  {
-    id: 4,
-    title: "Driver's license",
-    subtitle: '16 months to expire',
-    icon: '🚗',
-  },
-];
-
-const certificates = [
-  {
-    id: 1,
-    title: 'Salary certificate',
-    subtitle: 'Last: May 2025',
-    icon: '📷',
-  },
-  { id: 2, title: 'ILOE', subtitle: 'Updated', icon: '🧾' },
-  { id: 2, title: 'Education certificate', subtitle: 'Updated', icon: '🧾' },
-
-  { id: 3, title: 'Work permit', subtitle: '2014', icon: '✉️' },
-];
+import { ThemedText } from '@component/ThemedText';
+import { ThemedView } from '@component/ThemedView';
+import WrapperScreen from '@component/WrapperScreen';
+import { ETextVariant } from '@visuals/app_fonts';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import Pdf from 'react-native-pdf';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Fontisto from 'react-native-vector-icons/Fontisto';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
+import { SectionListBlock } from '../components';
+import { getSections } from '../components/sectionsData';
+import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 
 export const DocumentScreen: React.FC = () => {
   const { colors } = useAppTheme();
-  const { isRTL } = useAppLocalization();
-  const styles = createDocumentStyles(colors, isRTL);
+  const { t } = useAppLocalization();
+  const styles = createDocumentStyles(colors);
+  const sections = getSections(t);
+  const {
+    warningSheetRef,
+    openWarningSheet,
+    handleDownload,
+    handleHelpPress,
+    handleBackPress,
+    handleCloseWarningSheet,
+  } = useDocumentScreenLogic();
 
-  const handleDocumentPress = (documentTitle: string) => {
-    console.log(`Navigate to ${documentTitle}`);
-
-    // Special handling for salary certificate
-    if (documentTitle === 'Salary certificate') {
-      navigate('salaryCertificateScreen', {
-        documentType: documentTitle,
-      });
-      return;
-    }
-
-    // Navigate to the dynamic document details screen for other documents
-    navigate('documentDetailsScreen', {
-      documentType: documentTitle,
-    });
-  };
-
-  const handleBackPress = () => {
-    console.log('Back pressed');
-    goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
-  };
+  const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
 
   return (
     <WrapperScreen>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* <Text style={styles.header}>My documents</Text> */}
-        <ScreenHeader
-          onBackPress={handleBackPress}
-          onHelpPress={handleHelpPress}
-          title="My documents"
+      <ScreenHeader
+        title={t('myDocuments.title')}
+        onBackPress={handleBackPress}
+        onHelpPress={handleHelpPress}
+      />
+      <ThemedView style={styles.container} overrideTheme>
+        <ThemedView
+          style={[styles.warningBox2, styles.warningBox3]}
+          overrideTheme
+        >
+          <ThemedView style={styles.iconConatiner} overrideTheme>
+            <Ionicons
+              name="warning-outline"
+              size={24}
+              style={styles.iconStyle}
+            />
+            <ThemedView overrideTheme>
+              <ThemedText size={ETextVariant.Size_04_Weight_500}>
+                {t('myDocuments.warnings.passport.title')}
+              </ThemedText>
+              <ThemedText
+                style={styles.description}
+                size={ETextVariant.Size_02_Weight_400}
+              >
+                {t('myDocuments.warnings.passport.subtitle')}
+              </ThemedText>
+            </ThemedView>
+          </ThemedView>
+          <Ionicons name="chevron-forward" size={24} />
+        </ThemedView>
+        <FlatList
+          data={sections}
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <SectionListBlock title={item.title} data={item.data} />
+          )}
+          ItemSeparatorComponent={() => <View style={styles.separator} />}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+          ListFooterComponent={
+            <TouchableOpacity onPress={openWarningSheet}>
+              <ThemedText
+                size={ETextVariant.Size_04_Weight_500}
+                style={styles.sectionTitle}
+              >
+                {t('profile.sections.warnings', 'Warnings')}
+              </ThemedText>
+              <ThemedView style={styles.warningBox2}>
+                <ThemedView style={styles.iconConatiner}>
+                  <ThemedView style={styles.iconBg} overrideTheme>
+                    <Ionicons name="warning-outline" size={24} />
+                  </ThemedView>
+                  <ThemedView>
+                    <ThemedText size={ETextVariant.Size_01_Weight_400}>
+                      19/08/2025
+                    </ThemedText>
+                    <ThemedText size={ETextVariant.Size_04_Weight_500}>
+                      Warning.pdf
+                    </ThemedText>
+                  </ThemedView>
+                </ThemedView>
+                <Ionicons name="chevron-forward" size={24} />
+              </ThemedView>
+              {/* <View style={styles.warningBox}>
+                <ThemedText style={styles.warningText}>
+                  {t(
+                    'profile.warnings.none',
+                    'You don’t have any warning letter',
+                  )}
+                </ThemedText>
+              </View> */}
+            </TouchableOpacity>
+          }
         />
-        {/* Documents Section */}
-        {/* <Text style={styles.sectionTitle}>Documents</Text> */}
-        <View style={styles.grid}>
-          {documents.map(item => (
-            <TouchableOpacity
-              key={item.id}
-              style={styles.card}
-              onPress={() => handleDocumentPress(item.title)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.icon}>{item.icon}</Text>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.subtitle}>{item.subtitle}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+      </ThemedView>
+      <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
+        <ThemedView style={styles.warningHeader} overrideTheme>
+          <Fontisto
+            name={'close'}
+            onPress={handleCloseWarningSheet}
+            size={24}
+          />
+          <ThemedText size={ETextVariant.Size_04_Weight_400}>
+            Warning.pdf
+          </ThemedText>
 
-        {/* Certificates Section */}
-        <Text style={styles.sectionTitle}>Certificates</Text>
-        <View style={styles.grid}>
-          {certificates.map(item => (
-            <TouchableOpacity
-              key={item.id}
-              style={styles.card}
-              onPress={() => handleDocumentPress(item.title)}
-              activeOpacity={0.7}
-            >
-              <Text style={styles.icon}>{item.icon}</Text>
-              <Text style={styles.title}>{item.title}</Text>
-              <Text style={styles.subtitle}>{item.subtitle}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {/* Warnings Section */}
-        <Text style={styles.sectionTitle}>Warnings</Text>
-        <View style={styles.warningBox}>
-          <Text style={styles.warningText}>
-            You don’t have any warning letter
-          </Text>
-        </View>
-      </ScrollView>
+          <AntDesign
+            name={'download'}
+            size={24}
+            onPress={() => handleDownload(pdfUrl)}
+          />
+        </ThemedView>
+        <ThemedView style={styles.pdfStyle} overrideTheme>
+          <Pdf
+            trustAllCerts={false}
+            source={{
+              uri: pdfUrl,
+              cache: true,
+            }}
+            style={styles.pdf}
+            onError={err => console.log('PDF error:', err)}
+          />
+        </ThemedView>
+      </BottomSheetModal>
     </WrapperScreen>
   );
 };

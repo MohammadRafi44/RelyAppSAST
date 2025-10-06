@@ -1,3 +1,2 @@
 // document components exports
-export { DocumentsCard } from './DocumentsCard';
-
+export { SectionListBlock } from './SectionListBlock';
