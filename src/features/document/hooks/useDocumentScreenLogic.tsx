@@ -1,20 +1,15 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { useRoute } from '@react-navigation/native';
-import { goBack } from '@routes/navigation_handler';
-import { useCallback, useRef } from 'react';
+import { goBack, navigate } from '@routes/navigation_handler';
+import { FC, useCallback, useRef } from 'react';
 import ReactNativeBlobUtil from 'react-native-blob-util';
+import routes from '@routes/routes';
+import { SvgProps } from 'react-native-svg';
 
 export const useDocumentScreenLogic = () => {
-  const route = useRoute<any>();
   const warningSheetRef = useRef<BottomSheetModal>(null);
 
   const handleBackPress = () => {
-    console.log('Back pressed');
     goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
   };
 
   const openWarningSheet = useCallback(() => {
@@ -25,24 +20,30 @@ export const useDocumentScreenLogic = () => {
     warningSheetRef.current?.close();
   }, []);
 
-  const handleDocumentPress = (documentTitle: string) => {
-    // console.log(`Navigate to ${documentTitle}`);
-    // // Special handling for salary certificate
-    // if (documentTitle === 'Salary certificate') {
-    //   navigate('salaryCertificateScreen', {
-    //     documentType: documentTitle,
-    //   });
-    //   return;
-    // }
-    // navigate('documentDetailsScreen', {
-    //   documentType: documentTitle,
-    // });
+  // ✅ Using the utility function from DocumentType enum
+
+  const handleDocumentPress = (documentTitle: string, icon: FC<SvgProps>) => {
+    // Special handling for salary certificate
+    if (documentTitle === 'Salary Certificate') {
+      navigate(routes.SALARY_CERTIFICATE_SCREEN, {
+        documentType: documentTitle,
+        icon: icon,
+      });
+      return;
+    }
+
+    // Navigate to DocumentDetailsScreen with document type
+    navigate(routes.DOCUMENT_DETAILS_SCREEN, {
+      documentType: documentTitle,
+      icon: icon,
+    });
   };
+
   const handleDownload = async (pdfUrl: string) => {
     try {
       const path = `/storage/emulated/0/Download/Warning.pdf`;
 
-      const res = await ReactNativeBlobUtil.config({
+      await ReactNativeBlobUtil.config({
         fileCache: true,
         addAndroidDownloads: {
           useDownloadManager: true,
@@ -57,7 +58,6 @@ export const useDocumentScreenLogic = () => {
     }
   };
   return {
-    handleHelpPress,
     handleBackPress,
     handleCloseWarningSheet,
     openWarningSheet,

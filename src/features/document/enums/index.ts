@@ -1,9 +1,3 @@
-/**
- * Document Enums
- *
- * Centralized exports for all document-related enums.
- */
-
 export {
   DocumentType,
   DOCUMENT_TYPE_VALUES,
@@ -11,4 +5,5 @@ export {
   DOCUMENT_TYPE_KEYS,
   isValidDocumentType,
   getDocumentTypeLabel,
+  getDocumentTypeFromTitle,
 } from './DocumentType';

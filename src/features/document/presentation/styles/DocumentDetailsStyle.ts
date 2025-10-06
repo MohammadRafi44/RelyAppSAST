@@ -17,13 +17,17 @@ export const createDocumentDetailsStyles = (
     container: {
       flex: 1,
     },
-
+    skeletonContainer: {
+      flex: 1,
+      paddingHorizontal: _scaleWidth(4),
+      marginTop: _scaleHeight(1),
+    },
     content: {
       paddingHorizontal: _scaleWidth(4),
       paddingTop: _scaleHeight(2),
     },
     filesSection: {
-      marginTop: _scaleHeight(1),
+      marginTop: _scaleHeight(2),
     },
     fileItem: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
@@ -176,5 +180,15 @@ export const createDocumentDetailsStyles = (
       fontFamily: app_fonts.regular,
       textAlign: 'center',
       opacity: 0.7,
+    },
+    updateButtonContainer: {
+      paddingHorizontal: _scaleWidth(4),
+      paddingVertical: _scaleHeight(3),
+      backgroundColor: colors.SURFACE_VARIANT,
+      borderTopWidth: 1,
+      borderTopColor: colors.OUTLINE,
+    },
+    updateButton: {
+      width: '100%',
     },
   });

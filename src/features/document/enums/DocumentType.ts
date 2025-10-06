@@ -61,3 +61,22 @@ export const isValidDocumentType = (value: string): value is DocumentType => {
 export const getDocumentTypeLabel = (type: DocumentType): string => {
   return DOCUMENT_TYPE_LABELS[type];
 };
+
+/**
+ * Get document type from string title
+ */
+export const getDocumentTypeFromTitle = (title: string): DocumentType => {
+  console.log('🚀 ~ getDocumentTypeFromTitle ~ title:', title);
+  const titleMap: Record<string, DocumentType> = {
+    Passport: DocumentType.PASSPORT,
+    'Emirates ID': DocumentType.EMIRATES_ID,
+    Visa: DocumentType.RESIDENCE_VISA,
+    'Drivers License': DocumentType.DRIVERS_LICENSE,
+    'Salary Certificate': DocumentType.SALARY_CERTIFICATE,
+    ILOE: DocumentType.HEALTH_INSURANCE,
+    'Work Permit': DocumentType.WORK_PERMIT,
+    'Disciplinary - Final Warning Letter':
+      DocumentType.DISCIPLINARY_FINAL_WARNING_LETTER,
+  };
+  return titleMap[title] || DocumentType.WORK_PERMIT; // Default fallback
+};

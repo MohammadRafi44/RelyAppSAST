@@ -16,18 +16,19 @@ import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
 import { SectionListBlock } from '../components';
 import { getSections } from '../components/sectionsData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
+import { TFunction } from 'i18next';
 
 export const DocumentScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useAppLocalization();
   const styles = createDocumentStyles(colors);
-  const sections = getSections(t);
+  const sections = getSections(t as TFunction<'translation'>);
   const {
     warningSheetRef,
     openWarningSheet,
     handleDownload,
-    handleHelpPress,
     handleBackPress,
+    handleDocumentPress,
     handleCloseWarningSheet,
   } = useDocumentScreenLogic();
 
@@ -35,12 +36,11 @@ export const DocumentScreen: React.FC = () => {
 
   return (
     <WrapperScreen>
-      <ScreenHeader
-        title={t('myDocuments.title')}
-        onBackPress={handleBackPress}
-        onHelpPress={handleHelpPress}
-      />
       <ThemedView style={styles.container} overrideTheme>
+        <ScreenHeader
+          title={t('myDocuments.title')}
+          onBackPress={handleBackPress}
+        />
         <ThemedView
           style={[styles.warningBox2, styles.warningBox3]}
           overrideTheme
@@ -69,7 +69,11 @@ export const DocumentScreen: React.FC = () => {
           data={sections}
           keyExtractor={item => item.id}
           renderItem={({ item }) => (
-            <SectionListBlock title={item.title} data={item.data} />
+            <SectionListBlock
+              title={item.title}
+              data={item.data}
+              handleDocumentPress={handleDocumentPress}
+            />
           )}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           contentContainerStyle={styles.content}
@@ -109,36 +113,36 @@ export const DocumentScreen: React.FC = () => {
             </TouchableOpacity>
           }
         />
-      </ThemedView>
-      <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
-        <ThemedView style={styles.warningHeader} overrideTheme>
-          <Fontisto
-            name={'close'}
-            onPress={handleCloseWarningSheet}
-            size={24}
-          />
-          <ThemedText size={ETextVariant.Size_04_Weight_400}>
-            Warning.pdf
-          </ThemedText>
+        <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
+          <ThemedView style={styles.warningHeader} overrideTheme>
+            <Fontisto
+              name={'close'}
+              onPress={handleCloseWarningSheet}
+              size={24}
+            />
+            <ThemedText size={ETextVariant.Size_04_Weight_400}>
+              Warning.pdf
+            </ThemedText>
 
-          <AntDesign
-            name={'download'}
-            size={24}
-            onPress={() => handleDownload(pdfUrl)}
-          />
-        </ThemedView>
-        <ThemedView style={styles.pdfStyle} overrideTheme>
-          <Pdf
-            trustAllCerts={false}
-            source={{
-              uri: pdfUrl,
-              cache: true,
-            }}
-            style={styles.pdf}
-            onError={err => console.log('PDF error:', err)}
-          />
-        </ThemedView>
-      </BottomSheetModal>
+            <AntDesign
+              name={'download'}
+              size={24}
+              onPress={() => handleDownload(pdfUrl)}
+            />
+          </ThemedView>
+          <ThemedView style={styles.pdfStyle} overrideTheme>
+            <Pdf
+              trustAllCerts={false}
+              source={{
+                uri: pdfUrl,
+                cache: true,
+              }}
+              style={styles.pdf}
+              onError={err => console.log('PDF error:', err)}
+            />
+          </ThemedView>
+        </BottomSheetModal>
+      </ThemedView>
     </WrapperScreen>
   );
 };

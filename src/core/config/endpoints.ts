@@ -8,5 +8,5 @@ export const endPoints = {
   RETRIEVE_EMPLOYEE_RECORD: (employeeNumber: string, recordType: string) =>
     `/${employeeNumber}/documents/${recordType}`,
   DOWNLOAD_DOCUMENT: (documentId: string, attachmentId: string) =>
-    `/documents/${documentId}/download/${attachmentId}[?isForPreview]`,
+    `/documents/${documentId}/download/${attachmentId}[?isForPreview=false]`,
 };

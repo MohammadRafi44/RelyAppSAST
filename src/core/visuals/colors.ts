@@ -153,6 +153,7 @@ export const lightColors = {
   // Border colors
   OUTLINE: '#E0E0E0',
   OUTLINE_VARIANT: '#F0F0F0',
+  BORDER_OUTLINE: '#F0EBF5',
 
   // Shadow colors
   SHADOW: 'rgba(0, 0, 0, 0.1)',

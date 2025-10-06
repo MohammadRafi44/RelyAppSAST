@@ -1,23 +1,55 @@
 import React from 'react';
-import {
-  ScrollView,
-  TouchableOpacity,
-  ActivityIndicator,
-  View,
-} from 'react-native';
+import { ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { ScreenHeader } from '@core/components/ScreenHeader';
-import { ThemedText, ThemedOutlineButton, ThemedView } from '@core/components';
+import {
+  ThemedText,
+  ThemedOutlineButton,
+  ThemedView,
+  ThemedButton,
+} from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
-import { DownloadIcon, VisaIconDocument } from '@assets/svgs';
+import {
+  DownloadIcon,
+  DocPassportIcon,
+  DocIdIcons,
+  DocVisaIcon,
+  DocLicenseIcon,
+  DocWorkPermitIcon,
+  HealthIcon,
+} from '@assets/svgs';
 import { useDocumentDetailsScreenLogic } from '../../hooks';
 
 interface DocumentDetailsScreenProps {
   route?: {
     params?: {
       documentType?: string;
+      icon?: React.ComponentType<any>;
     };
   };
 }
+
+// Helper function to get the appropriate icon
+const getDocumentIcon = (
+  documentType: string,
+  icon?: React.ComponentType<any>,
+): React.ComponentType<any> => {
+  // If icon is passed as parameter, use it
+  if (icon) {
+    return icon;
+  }
+
+  // Otherwise, map document type to icon
+  const iconMap: Record<string, React.ComponentType<any>> = {
+    Passport: DocPassportIcon,
+    'Emirates ID': DocIdIcons,
+    Visa: DocVisaIcon,
+    'Drivers License': DocLicenseIcon,
+    'Work Permit': DocWorkPermitIcon,
+    'Health Insurance': HealthIcon,
+  };
+
+  return iconMap[documentType] || DownloadIcon;
+};
 
 export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
   route,
@@ -28,26 +60,30 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
     colors,
     handleBackPress,
     handleCollectButton,
+    handleUpdateDocument,
     isDocumentNotFound,
     collectButton,
     employeeRecord,
-    documentIds,
     downloadDocument,
     isDownloading,
     isApiLoading,
     apiError,
   } = useDocumentDetailsScreenLogic({ route });
-  console.log('🚀 ~ DocumentDetailsScreen ~ documentIds:', documentIds);
+  // Get the appropriate icon for this document type
+  const DocumentIcon = getDocumentIcon(
+    documentData?.title || 'Work Permit',
+    route?.params?.icon,
+  );
 
   // Handle loading state with activity loader
   if (isApiLoading) {
     return (
-      <WrapperScreen>
+      <WrapperScreen style={styles.skeletonContainer}>
         <ScreenHeader
           onBackPress={handleBackPress}
-          title={documentData?.title || 'Loading...'}
+          title={route?.params?.documentType}
         />
-        <View style={styles.loadingContainer}>
+        <ThemedView style={styles.loadingContainer} overrideTheme>
           <ActivityIndicator
             size="large"
             color={colors.PRIMARY}
@@ -59,7 +95,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
           <ThemedText variant="onSurfaceVariant" style={styles.loadingSubtitle}>
             Please wait while we fetch your documents
           </ThemedText>
-        </View>
+        </ThemedView>
       </WrapperScreen>
     );
   }
@@ -67,13 +103,13 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
   // Handle API error state
   if (apiError) {
     return (
-      <WrapperScreen>
+      <WrapperScreen style={styles.skeletonContainer}>
         <ScreenHeader
           onBackPress={handleBackPress}
-          title={documentData?.title || 'Error'}
+          title={route?.params?.documentType}
         />
-        <ThemedView style={styles.container} overrideTheme>
-          <ThemedText variant="onSurface" style={styles.sectionTitle}>
+        <ThemedView style={styles.loadingContainer} overrideTheme>
+          <ThemedText variant="onSurface" style={styles.loadingTitle}>
             Failed to load document details
           </ThemedText>
           <ThemedText variant="onSurfaceVariant" style={styles.errorText}>
@@ -87,13 +123,13 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
   // Handle document not found case
   if (isDocumentNotFound) {
     return (
-      <WrapperScreen>
+      <WrapperScreen style={styles.skeletonContainer}>
         <ScreenHeader
           onBackPress={handleBackPress}
-          title="Document not found"
+          title={route?.params?.documentType}
         />
-        <ThemedView style={styles.container} overrideTheme>
-          <ThemedText variant="onSurface" style={styles.sectionTitle}>
+        <ThemedView style={styles.loadingContainer} overrideTheme>
+          <ThemedText variant="onSurface" style={styles.loadingTitle}>
             Document data not available
           </ThemedText>
         </ThemedView>
@@ -107,13 +143,13 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
     employeeRecord.Data.Records.length === 0
   ) {
     return (
-      <WrapperScreen>
+      <WrapperScreen style={styles.skeletonContainer}>
         <ScreenHeader
           onBackPress={handleBackPress}
-          title={documentData?.title || 'No Documents'}
+          title={route?.params?.documentType}
         />
-        <ThemedView style={styles.container} overrideTheme>
-          <ThemedText variant="onSurface" style={styles.sectionTitle}>
+        <ThemedView style={styles.loadingContainer} overrideTheme>
+          <ThemedText variant="onSurface" style={styles.loadingTitle}>
             No documents found
           </ThemedText>
           <ThemedText variant="onSurfaceVariant" style={styles.emptyText}>
@@ -153,7 +189,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                       onPress={() =>
                         downloadDocument(
                           record.RecordId,
-                          attachment.AttachmentId,
+                          attachment.UniqueAttchmentId,
                         )
                       }
                       activeOpacity={0.7}
@@ -161,7 +197,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                     >
                       <ThemedView style={styles.fileInfo}>
                         <ThemedView style={styles.fileIcon}>
-                          <VisaIconDocument color={colors.ON_SURFACE_VARIANT} />
+                          <DocumentIcon color={colors.ON_SURFACE_VARIANT} />
                         </ThemedView>
                         <ThemedText variant="onSurface" style={styles.fileName}>
                           {attachment.Name || `Document ${attachmentIndex + 1}`}
@@ -180,7 +216,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                         onPress={() =>
                           downloadDocument(
                             record.RecordId,
-                            attachment.AttachmentId,
+                            attachment.UniqueAttchmentId,
                           )
                         }
                         activeOpacity={0.7}
@@ -324,6 +360,15 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
           )}
         </ThemedView>
       </ScrollView>
+
+      {/* Update Document Button - Fixed at Bottom */}
+      <ThemedView style={styles.updateButtonContainer} overrideTheme>
+        <ThemedButton
+          text="Update Document"
+          onPress={handleUpdateDocument}
+          style={styles.updateButton}
+        />
+      </ThemedView>
     </WrapperScreen>
   );
 };
