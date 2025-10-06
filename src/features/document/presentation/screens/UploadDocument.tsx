@@ -21,7 +21,8 @@ export const UploadDocument: React.FC = () => {
 
   const tips = getUploadTips(t as TFunction<'translation'>);
 
-  const { handleHelpPress, handleBackPress } = useDocumentScreenLogic();
+  const { handleHelpPress, handleBackPress, handleForm } =
+    useDocumentScreenLogic();
 
   return (
     <WrapperScreen>
@@ -52,7 +53,7 @@ export const UploadDocument: React.FC = () => {
           ))}
         </ThemedView>
       </ThemedView>
-      <ThemedButton style={styles.button}>
+      <ThemedButton onPress={handleForm} style={styles.button}>
         {t('uploadDocument.button')}
       </ThemedButton>
     </WrapperScreen>

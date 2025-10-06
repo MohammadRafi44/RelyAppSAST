@@ -275,5 +275,32 @@
       "tip3": "Ensure the entire document is visible and in focus for a clear image"
     },
     "button": "Upload Document"
+  },
+  "uploadForm": {
+    "title": "Please complete your data",
+    "subtitle": "Fill in the form with the data that is displayed on your passport.",
+    "fields": {
+      "passportNumber": {
+        "label": "Passport Number",
+        "placeholder": "Enter your passport number"
+      },
+      "country": {
+        "label": "Country",
+        "placeholder": "Enter your country"
+      },
+      "placeOfBirth": {
+        "label": "Place of birth",
+        "placeholder": "Enter your place of birth"
+      },
+      "issueDate": {
+        "label": "Issue Date",
+        "placeholder": "DD/MM/YYYY"
+      },
+      "expirationDate": {
+        "label": "Expiration date",
+        "placeholder": "DD/MM/YYYY"
+      }
+    },
+    "button": "Submit for review"
   }
 }

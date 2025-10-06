@@ -12,3 +12,4 @@ export { ScreenHeader } from './ScreenHeader';
 export { ThemeToggle } from './ThemeToggle';
 export { LanguageToggle } from './LanguageToggle';
 export { BottomSheetModal } from './BottomSheetModal';
+export { ThemeInput } from './ThemInput';

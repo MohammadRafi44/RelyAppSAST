@@ -45,30 +45,6 @@ export const DocumentScreen: React.FC = () => {
         onHelpPress={handleHelpPress}
       />
       <ThemedView style={styles.container} overrideTheme>
-        <TouchableOpacity
-          onPress={handleUploadDoc}
-          style={[styles.warningBox2, styles.warningBox3]}
-        >
-          <ThemedView style={styles.iconConatiner} overrideTheme>
-            <Ionicons
-              name="warning-outline"
-              size={24}
-              style={styles.iconStyle}
-            />
-            <ThemedView overrideTheme>
-              <ThemedText size={ETextVariant.Size_04_Weight_500}>
-                {t('myDocuments.warnings.passport.title')}
-              </ThemedText>
-              <ThemedText
-                style={styles.description}
-                size={ETextVariant.Size_02_Weight_400}
-              >
-                {t('myDocuments.warnings.passport.subtitle')}
-              </ThemedText>
-            </ThemedView>
-          </ThemedView>
-          <Ionicons name="chevron-forward" size={24} />
-        </TouchableOpacity>
         <FlatList
           data={sections}
           keyExtractor={item => item.id}
@@ -78,6 +54,32 @@ export const DocumentScreen: React.FC = () => {
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
+          ListHeaderComponent={
+            <TouchableOpacity
+              onPress={handleUploadDoc}
+              style={[styles.warningBox2, styles.warningBox3]}
+            >
+              <ThemedView style={styles.iconConatiner} overrideTheme>
+                <Ionicons
+                  name="warning-outline"
+                  size={24}
+                  style={styles.iconStyle}
+                />
+                <ThemedView overrideTheme>
+                  <ThemedText size={ETextVariant.Size_04_Weight_500}>
+                    {t('myDocuments.warnings.passport.title')}
+                  </ThemedText>
+                  <ThemedText
+                    style={styles.description}
+                    size={ETextVariant.Size_02_Weight_400}
+                  >
+                    {t('myDocuments.warnings.passport.subtitle')}
+                  </ThemedText>
+                </ThemedView>
+              </ThemedView>
+              <Ionicons name="chevron-forward" size={24} />
+            </TouchableOpacity>
+          }
           ListFooterComponent={
             <TouchableOpacity onPress={openWarningSheet}>
               <ThemedText
