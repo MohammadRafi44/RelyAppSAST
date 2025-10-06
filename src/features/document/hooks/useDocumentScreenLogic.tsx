@@ -3,6 +3,9 @@ import { useRoute } from '@react-navigation/native';
 import { goBack } from '@routes/navigation_handler';
 import { useCallback, useRef } from 'react';
 import ReactNativeBlobUtil from 'react-native-blob-util';
+import { navigate } from '@routes/navigation_handler';
+import { Screen } from 'react-native-screens';
+import navigationStrings from '@routes/routes';
 
 export const useDocumentScreenLogic = () => {
   const route = useRoute<any>();
@@ -56,6 +59,10 @@ export const useDocumentScreenLogic = () => {
       console.log('Download error:', err);
     }
   };
+
+  const handleUploadDoc = () => {
+    navigate(navigationStrings.UPLOAD_DOCUMENT);
+  };
   return {
     handleHelpPress,
     handleBackPress,
@@ -64,5 +71,6 @@ export const useDocumentScreenLogic = () => {
     warningSheetRef,
     handleDocumentPress,
     handleDownload,
+    handleUploadDoc,
   };
 };

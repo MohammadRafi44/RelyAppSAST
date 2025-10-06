@@ -52,6 +52,16 @@ export default function () {
         component={Screens.DashboardScreen}
         options={{ headerShown: false }}
       />
+      <Stack.Screen
+        name={navigationStrings.UPLOAD_DOCUMENT}
+        component={Screens.UploadDocument}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.DOCUMENT_FORM}
+        component={Screens.DocumentForm}
+        options={{ headerShown: false }}
+      />
     </Stack.Navigator>
   );
 }

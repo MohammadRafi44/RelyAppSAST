@@ -1,11 +1,13 @@
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
 
-import { BottomSheetModal } from '@component/BottomSheetModal';
-import { ScreenHeader } from '@component/ScreenHeader';
-import { ThemedText } from '@component/ThemedText';
-import { ThemedView } from '@component/ThemedView';
-import WrapperScreen from '@component/WrapperScreen';
+import {
+  ThemedText,
+  ThemedView,
+  ScreenHeader,
+  BottomSheetModal,
+  WrapperScreen,
+} from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import Pdf from 'react-native-pdf';
@@ -14,14 +16,15 @@ import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
 import { SectionListBlock } from '../components';
-import { getSections } from '../components/sectionsData';
+import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
+import { TFunction } from 'i18next';
 
 export const DocumentScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useAppLocalization();
   const styles = createDocumentStyles(colors);
-  const sections = getSections(t);
+  const sections = getSections(t as TFunction<'translation'>);
   const {
     warningSheetRef,
     openWarningSheet,
@@ -29,6 +32,7 @@ export const DocumentScreen: React.FC = () => {
     handleHelpPress,
     handleBackPress,
     handleCloseWarningSheet,
+    handleUploadDoc,
   } = useDocumentScreenLogic();
 
   const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
@@ -41,9 +45,9 @@ export const DocumentScreen: React.FC = () => {
         onHelpPress={handleHelpPress}
       />
       <ThemedView style={styles.container} overrideTheme>
-        <ThemedView
+        <TouchableOpacity
+          onPress={handleUploadDoc}
           style={[styles.warningBox2, styles.warningBox3]}
-          overrideTheme
         >
           <ThemedView style={styles.iconConatiner} overrideTheme>
             <Ionicons
@@ -64,7 +68,7 @@ export const DocumentScreen: React.FC = () => {
             </ThemedView>
           </ThemedView>
           <Ionicons name="chevron-forward" size={24} />
-        </ThemedView>
+        </TouchableOpacity>
         <FlatList
           data={sections}
           keyExtractor={item => item.id}
