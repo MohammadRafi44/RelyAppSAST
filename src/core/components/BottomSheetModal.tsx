@@ -35,6 +35,7 @@ export const BottomSheetModal: React.FC<Props> = ({
       ref={bottomSheetRef}
       backdropComponent={renderBackdrop}
       enablePanDownToClose
+      index={-1}
       snapPoints={['90%']}
       enableDynamicSizing={true}
       backgroundStyle={styles.bottomSheetBackgroundStyle}
