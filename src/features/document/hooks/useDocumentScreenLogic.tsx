@@ -1,0 +1,68 @@
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useRoute } from '@react-navigation/native';
+import { goBack } from '@routes/navigation_handler';
+import { useCallback, useRef } from 'react';
+import ReactNativeBlobUtil from 'react-native-blob-util';
+
+export const useDocumentScreenLogic = () => {
+  const route = useRoute<any>();
+  const warningSheetRef = useRef<BottomSheetModal>(null);
+
+  const handleBackPress = () => {
+    console.log('Back pressed');
+    goBack();
+  };
+
+  const handleHelpPress = () => {
+    console.log('Help pressed');
+  };
+
+  const openWarningSheet = useCallback(() => {
+    warningSheetRef.current?.present();
+  }, []);
+
+  const handleCloseWarningSheet = useCallback(() => {
+    warningSheetRef.current?.close();
+  }, []);
+
+  const handleDocumentPress = (documentTitle: string) => {
+    // console.log(`Navigate to ${documentTitle}`);
+    // // Special handling for salary certificate
+    // if (documentTitle === 'Salary certificate') {
+    //   navigate('salaryCertificateScreen', {
+    //     documentType: documentTitle,
+    //   });
+    //   return;
+    // }
+    // navigate('documentDetailsScreen', {
+    //   documentType: documentTitle,
+    // });
+  };
+  const handleDownload = async (pdfUrl: string) => {
+    try {
+      const path = `/storage/emulated/0/Download/Warning.pdf`;
+
+      const res = await ReactNativeBlobUtil.config({
+        fileCache: true,
+        addAndroidDownloads: {
+          useDownloadManager: true,
+          notification: true,
+          path,
+          description: 'Downloading PDF file',
+          mime: 'application/pdf',
+        },
+      }).fetch('GET', pdfUrl);
+    } catch (err) {
+      console.log('Download error:', err);
+    }
+  };
+  return {
+    handleHelpPress,
+    handleBackPress,
+    handleCloseWarningSheet,
+    openWarningSheet,
+    warningSheetRef,
+    handleDocumentPress,
+    handleDownload,
+  };
+};

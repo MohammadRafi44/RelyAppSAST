@@ -132,6 +132,9 @@ export const lightColors = {
   ON_PRIMARY: '#FFFFFF',
   ON_SECONDARY: '#FFFFFF',
   GRAY: '#625B68',
+  GRAY_MODAL: '#EFEDF2',
+  WARNING_BORDER: '#FDCB7F',
+  WARNING_BG: '#FFF6D7',
 
   // Neutral colors for light theme
   NEUTRAL0: '#151631',
