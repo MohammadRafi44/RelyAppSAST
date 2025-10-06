@@ -19,7 +19,7 @@ export const createPermissionsScreenStyles = (
     container: {
       flex: 1,
       padding: _scaleWidth(6),
-      backgroundColor: colors.BACKGROUND,
+      backgroundColor: colors.SURFACE_VARIANT,
     },
 
     headerTitle: {
@@ -35,19 +35,19 @@ export const createPermissionsScreenStyles = (
       borderRadius: _scaleBorderRadius(2),
       borderWidth: 1,
       borderColor: colors.OUTLINE,
-      backgroundColor: colors.SURFACE_VARIANT,
+      backgroundColor: colors.BACKGROUND,
     },
 
     listItem: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
       alignItems: 'center',
       padding: _scaleWidth(5), // ~16
-      backgroundColor: colors.SURFACE,
+      backgroundColor: colors.BACKGROUND,
     },
 
     listItemBorder: {
       borderBottomWidth: 1,
-      borderBottomColor: colors.OUTLINE_VARIANT,
+      borderBottomColor: colors.BORDER_OUTLINE,
     },
 
     iconBg: {
