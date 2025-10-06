@@ -15,4 +15,6 @@ export default {
   DOCUMENT_SCREEN: 'documentScreen',
   DOCUMENT_DETAILS_SCREEN: 'documentDetailsScreen',
   SALARY_CERTIFICATE_SCREEN: 'salaryCertificateScreen',
+  UPLOAD_DOCUMENT: 'UploadDocument',
+  DOCUMENT_FORM: 'DocumentForm',
 };

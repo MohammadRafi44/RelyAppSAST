@@ -265,5 +265,42 @@
         "subtitle": "Please upload a high-quality image of your passport."
       }
     }
+  },
+  "uploadDocument": {
+    "title": "Please upload your document",
+    "tipsTitle": "Some tips",
+    "tips": {
+      "tip1": "Take a photo of the document in a well-lit area ideally using natural light",
+      "tip2": "Place the document flat against a neutral background to avoid shadows or reflections",
+      "tip3": "Ensure the entire document is visible and in focus for a clear image"
+    },
+    "button": "Upload Document"
+  },
+  "uploadForm": {
+    "title": "Please complete your data",
+    "subtitle": "Fill in the form with the data that is displayed on your passport.",
+    "fields": {
+      "passportNumber": {
+        "label": "Passport Number",
+        "placeholder": "Enter your passport number"
+      },
+      "country": {
+        "label": "Country",
+        "placeholder": "Enter your country"
+      },
+      "placeOfBirth": {
+        "label": "Place of birth",
+        "placeholder": "Enter your place of birth"
+      },
+      "issueDate": {
+        "label": "Issue Date",
+        "placeholder": "DD/MM/YYYY"
+      },
+      "expirationDate": {
+        "label": "Expiration date",
+        "placeholder": "DD/MM/YYYY"
+      }
+    },
+    "button": "Submit for review"
   }
 }

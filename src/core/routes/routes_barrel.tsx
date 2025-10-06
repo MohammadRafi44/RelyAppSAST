@@ -11,8 +11,10 @@ export { OTPScreen } from '../../features/auth';
 export { NotificationPermissionsScreen } from '../../features/auth';
 export { PermissionsScreen } from '../../features/auth';
 export { SuccessScreen } from '../../features/auth';
-export { DocumentScreen } from '../../features/document';
 export {
+  DocumentScreen,
   DocumentDetailsScreen,
   SalaryCertificateScreen,
+  DocumentForm,
+  UploadDocument,
 } from '../../features/document';

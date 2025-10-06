@@ -1,15 +1,16 @@
 import { ThemedText, ThemedView } from '@core/components';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import { ETextVariant } from '@visuals/app_fonts';
-import React from 'react';
+import React, { FC } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { createSectionListBlockStyles } from '../styles/SectionListBlockStyles';
+import { SvgProps } from 'react-native-svg';
 
 export interface DocumentItem {
   id: string;
   title: string;
   subtitle: string;
-  icon: string;
+  icon: FC<SvgProps>;
 }
 
 export interface Section {
