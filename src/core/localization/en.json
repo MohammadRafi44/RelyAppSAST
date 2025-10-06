@@ -259,7 +259,11 @@
       }
     },
     "warnings": {
-      "noWarning": "You don’t have any warning letter"
+      "noWarning": "You don’t have any warning letter",
+      "passport": {
+        "title": "Passport upload required",
+        "subtitle": "Please upload a high-quality image of your passport."
+      }
     }
   }
 }
