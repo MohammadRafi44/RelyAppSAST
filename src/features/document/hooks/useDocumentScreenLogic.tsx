@@ -18,7 +18,7 @@ export const useDocumentScreenLogic = () => {
   };
 
   const openWarningSheet = useCallback(() => {
-    warningSheetRef.current?.present();
+    warningSheetRef.current?.expand();
   }, []);
 
   const handleCloseWarningSheet = useCallback(() => {
