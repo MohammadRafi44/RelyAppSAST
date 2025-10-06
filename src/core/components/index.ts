@@ -1,6 +1,7 @@
 // Core components
 export { default as ScreenWrapper } from './ScreenWrapper';
 export { default as ImageWrapper } from './ImageWrapper';
+export { default as WrapperScreen } from './WrapperScreen';
 
 // Theme-aware components (Recommended)
 export { ThemedView } from './ThemedView';
@@ -12,3 +13,4 @@ export { ThemeToggle } from './ThemeToggle';
 export { LanguageToggle } from './LanguageToggle';
 export { ThemedIconButton } from './ThemedIconButton';
 export { BottomSheetModal } from './BottomSheetModal';
+export { ThemeInput } from './ThemInput';

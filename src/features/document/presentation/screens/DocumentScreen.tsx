@@ -1,20 +1,22 @@
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
 
-import { BottomSheetModal } from '@component/BottomSheetModal';
-import { ScreenHeader } from '@component/ScreenHeader';
-import { ThemedText } from '@component/ThemedText';
-import { ThemedView } from '@component/ThemedView';
-import WrapperScreen from '@component/WrapperScreen';
+import {
+  ThemedText,
+  ThemedView,
+  ScreenHeader,
+  BottomSheetModal,
+  WrapperScreen,
+} from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity } from 'react-native';
 import Pdf from 'react-native-pdf';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
 import { SectionListBlock } from '../components';
-import { getSections } from '../components/sectionsData';
+import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
 
@@ -30,6 +32,7 @@ export const DocumentScreen: React.FC = () => {
     handleBackPress,
     handleDocumentPress,
     handleCloseWarningSheet,
+    handleUploadDoc,
   } = useDocumentScreenLogic();
 
   const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
@@ -41,30 +44,6 @@ export const DocumentScreen: React.FC = () => {
           title={t('myDocuments.title')}
           onBackPress={handleBackPress}
         />
-        <ThemedView
-          style={[styles.warningBox2, styles.warningBox3]}
-          overrideTheme
-        >
-          <ThemedView style={styles.iconConatiner} overrideTheme>
-            <Ionicons
-              name="warning-outline"
-              size={24}
-              style={styles.iconStyle}
-            />
-            <ThemedView overrideTheme>
-              <ThemedText size={ETextVariant.Size_04_Weight_500}>
-                {t('myDocuments.warnings.passport.title')}
-              </ThemedText>
-              <ThemedText
-                style={styles.description}
-                size={ETextVariant.Size_02_Weight_400}
-              >
-                {t('myDocuments.warnings.passport.subtitle')}
-              </ThemedText>
-            </ThemedView>
-          </ThemedView>
-          <Ionicons name="chevron-forward" size={24} />
-        </ThemedView>
         <FlatList
           data={sections}
           keyExtractor={item => item.id}
@@ -75,9 +54,37 @@ export const DocumentScreen: React.FC = () => {
               handleDocumentPress={handleDocumentPress}
             />
           )}
-          ItemSeparatorComponent={() => <View style={styles.separator} />}
+          ItemSeparatorComponent={() => (
+            <ThemedView style={styles.separator} overrideTheme />
+          )}
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
+          ListHeaderComponent={
+            <TouchableOpacity
+              onPress={handleUploadDoc}
+              style={[styles.warningBox2, styles.warningBox3]}
+            >
+              <ThemedView style={styles.iconConatiner} overrideTheme>
+                <Ionicons
+                  name="warning-outline"
+                  size={24}
+                  style={styles.iconStyle}
+                />
+                <ThemedView overrideTheme>
+                  <ThemedText size={ETextVariant.Size_04_Weight_500}>
+                    {t('myDocuments.warnings.passport.title')}
+                  </ThemedText>
+                  <ThemedText
+                    style={styles.description}
+                    size={ETextVariant.Size_02_Weight_400}
+                  >
+                    {t('myDocuments.warnings.passport.subtitle')}
+                  </ThemedText>
+                </ThemedView>
+              </ThemedView>
+              <Ionicons name="chevron-forward" size={24} />
+            </TouchableOpacity>
+          }
           ListFooterComponent={
             <TouchableOpacity onPress={openWarningSheet}>
               <ThemedText

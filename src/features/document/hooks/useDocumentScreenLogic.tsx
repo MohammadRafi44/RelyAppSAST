@@ -1,12 +1,20 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { goBack, navigate } from '@routes/navigation_handler';
-import { FC, useCallback, useRef } from 'react';
+import { FC, useCallback, useRef, useState } from 'react';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import routes from '@routes/routes';
 import { SvgProps } from 'react-native-svg';
+import navigationStrings from '@routes/routes';
 
 export const useDocumentScreenLogic = () => {
   const warningSheetRef = useRef<BottomSheetModal>(null);
+  const [form, setForm] = useState({
+    passportNumber: '',
+    country: '',
+    placeOfBirth: '',
+    issueDate: '',
+    expirationDate: '',
+  });
 
   const handleBackPress = () => {
     goBack();
@@ -57,12 +65,28 @@ export const useDocumentScreenLogic = () => {
       console.log('Download error:', err);
     }
   };
+
+  const handleUploadDoc = () => {
+    navigate(navigationStrings.UPLOAD_DOCUMENT);
+  };
+
+  const handleForm = () => {
+    navigate(navigationStrings.DOCUMENT_FORM);
+  };
+
+  const handleChange = (name: string, value: string) => {
+    setForm(prev => ({ ...prev, [name]: value }));
+  };
   return {
+    form,
     handleBackPress,
     handleCloseWarningSheet,
     openWarningSheet,
     warningSheetRef,
     handleDocumentPress,
     handleDownload,
+    handleUploadDoc,
+    handleForm,
+    handleChange,
   };
 };
