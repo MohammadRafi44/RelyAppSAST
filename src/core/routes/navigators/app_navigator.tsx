@@ -15,7 +15,7 @@ const Navigation: React.FC = () => {
       ref={navigationRef}
       onReady={() => BootSplash.hide({ fade: true })}
     >
-      {isLoggedIn ? <MainNavigator /> : <AuthNavigator />}
+      {!isLoggedIn ? <MainNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 };

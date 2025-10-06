@@ -1,11 +1,15 @@
 import React from 'react';
-import { ScrollView, View, TouchableOpacity } from 'react-native';
+import {
+  ScrollView,
+  TouchableOpacity,
+  ActivityIndicator,
+  View,
+} from 'react-native';
 import { ScreenHeader } from '@core/components/ScreenHeader';
 import { ThemedText, ThemedOutlineButton, ThemedView } from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
 import { DownloadIcon, VisaIconDocument } from '@assets/svgs';
 import { useDocumentDetailsScreenLogic } from '../../hooks';
-import { DocumentFile, DocumentDetail } from '../../data/documentData';
 
 interface DocumentDetailsScreenProps {
   route?: {
@@ -23,12 +27,62 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
     styles,
     colors,
     handleBackPress,
-    handleHelpPress,
-    handleDownload,
     handleCollectButton,
     isDocumentNotFound,
     collectButton,
+    employeeRecord,
+    documentIds,
+    downloadDocument,
+    isDownloading,
+    isApiLoading,
+    apiError,
   } = useDocumentDetailsScreenLogic({ route });
+  console.log('🚀 ~ DocumentDetailsScreen ~ documentIds:', documentIds);
+
+  // Handle loading state with activity loader
+  if (isApiLoading) {
+    return (
+      <WrapperScreen>
+        <ScreenHeader
+          onBackPress={handleBackPress}
+          title={documentData?.title || 'Loading...'}
+        />
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator
+            size="large"
+            color={colors.PRIMARY}
+            style={styles.loadingIndicator}
+          />
+          <ThemedText variant="onSurface" style={styles.loadingTitle}>
+            Loading document details...
+          </ThemedText>
+          <ThemedText variant="onSurfaceVariant" style={styles.loadingSubtitle}>
+            Please wait while we fetch your documents
+          </ThemedText>
+        </View>
+      </WrapperScreen>
+    );
+  }
+
+  // Handle API error state
+  if (apiError) {
+    return (
+      <WrapperScreen>
+        <ScreenHeader
+          onBackPress={handleBackPress}
+          title={documentData?.title || 'Error'}
+        />
+        <ThemedView style={styles.container} overrideTheme>
+          <ThemedText variant="onSurface" style={styles.sectionTitle}>
+            Failed to load document details
+          </ThemedText>
+          <ThemedText variant="onSurfaceVariant" style={styles.errorText}>
+            Please try again later
+          </ThemedText>
+        </ThemedView>
+      </WrapperScreen>
+    );
+  }
 
   // Handle document not found case
   if (isDocumentNotFound) {
@@ -36,14 +90,36 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
       <WrapperScreen>
         <ScreenHeader
           onBackPress={handleBackPress}
-          onHelpPress={handleHelpPress}
           title="Document not found"
         />
-        <View style={styles.container}>
+        <ThemedView style={styles.container} overrideTheme>
           <ThemedText variant="onSurface" style={styles.sectionTitle}>
             Document data not available
           </ThemedText>
-        </View>
+        </ThemedView>
+      </WrapperScreen>
+    );
+  }
+
+  // Handle no records case
+  if (
+    !employeeRecord?.Data?.Records ||
+    employeeRecord.Data.Records.length === 0
+  ) {
+    return (
+      <WrapperScreen>
+        <ScreenHeader
+          onBackPress={handleBackPress}
+          title={documentData?.title || 'No Documents'}
+        />
+        <ThemedView style={styles.container} overrideTheme>
+          <ThemedText variant="onSurface" style={styles.sectionTitle}>
+            No documents found
+          </ThemedText>
+          <ThemedText variant="onSurfaceVariant" style={styles.emptyText}>
+            No documents are available for this record type
+          </ThemedText>
+        </ThemedView>
       </WrapperScreen>
     );
   }
@@ -57,81 +133,196 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
       >
         <ScreenHeader
           onBackPress={handleBackPress}
-          onHelpPress={handleHelpPress}
           title={documentData!.title}
         />
 
-        {/* Document Files Section */}
-        <View style={styles.filesSection}>
-          {documentData!.files.map((file: DocumentFile, index: number) => (
-            <TouchableOpacity
-              key={index}
-              style={styles.fileItem}
-              onPress={() => handleDownload(file.name)}
-              activeOpacity={0.7}
-            >
-              <ThemedView style={styles.fileInfo}>
-                <ThemedView style={styles.fileIcon}>
-                  <VisaIconDocument color={colors.ON_SURFACE_VARIANT} />
-                </ThemedView>
-                <ThemedText variant="onSurface" style={styles.fileName}>
-                  {file.name}
-                </ThemedText>
-              </ThemedView>
-              <TouchableOpacity
-                style={styles.downloadButton}
-                onPress={() => handleDownload(file.name)}
-                activeOpacity={0.7}
+        {/* Document Files Section - Render real API data */}
+        <ThemedView style={styles.filesSection} overrideTheme>
+          {employeeRecord?.Data?.Records?.map(
+            (record: any, recordIndex: number) => (
+              <ThemedView
+                key={recordIndex}
+                style={styles.recordSection}
+                overrideTheme
               >
-                <DownloadIcon color={colors.PRIMARY} />
-              </TouchableOpacity>
-            </TouchableOpacity>
-          ))}
-        </View>
+                {record.Attachments?.map(
+                  (attachment: any, attachmentIndex: number) => (
+                    <TouchableOpacity
+                      key={`${recordIndex}-${attachmentIndex}`}
+                      style={styles.fileItem}
+                      onPress={() =>
+                        downloadDocument(
+                          record.RecordId,
+                          attachment.AttachmentId,
+                        )
+                      }
+                      activeOpacity={0.7}
+                      disabled={isDownloading}
+                    >
+                      <ThemedView style={styles.fileInfo}>
+                        <ThemedView style={styles.fileIcon}>
+                          <VisaIconDocument color={colors.ON_SURFACE_VARIANT} />
+                        </ThemedView>
+                        <ThemedText variant="onSurface" style={styles.fileName}>
+                          {attachment.Name || `Document ${attachmentIndex + 1}`}
+                        </ThemedText>
+                        {attachment.Description && (
+                          <ThemedText
+                            variant="onSurfaceVariant"
+                            style={styles.fileDescription}
+                          >
+                            {attachment.Description}
+                          </ThemedText>
+                        )}
+                      </ThemedView>
+                      <TouchableOpacity
+                        style={styles.downloadButton}
+                        onPress={() =>
+                          downloadDocument(
+                            record.RecordId,
+                            attachment.AttachmentId,
+                          )
+                        }
+                        activeOpacity={0.7}
+                        disabled={isDownloading}
+                      >
+                        {isDownloading ? (
+                          <ActivityIndicator
+                            size="small"
+                            color={colors.PRIMARY}
+                          />
+                        ) : (
+                          <DownloadIcon color={colors.PRIMARY} />
+                        )}
+                      </TouchableOpacity>
+                    </TouchableOpacity>
+                  ),
+                )}
+              </ThemedView>
+            ),
+          )}
+        </ThemedView>
 
         {/* Collect Button Section - Only show if collectButton exists and is visible */}
         {collectButton && collectButton.isVisible && (
-          <View style={styles.collectButtonSection}>
+          <ThemedView style={styles.collectButtonSection} overrideTheme>
             <ThemedOutlineButton
               text={collectButton.text}
               variant="primary"
               size="small"
               onPress={handleCollectButton}
             />
-          </View>
+          </ThemedView>
         )}
 
-        {/* Document Details Section */}
-        <View style={styles.detailsSection}>
+        {/* Document Details Section - Render real API data */}
+        <ThemedView style={styles.detailsSection} overrideTheme>
           <ThemedText variant="onSurface" style={styles.sectionTitle}>
             {documentData!.title} details
           </ThemedText>
 
-          <View style={styles.detailsCard}>
-            {documentData!.details.map(
-              (detail: DocumentDetail, index: number) => (
-                <View
-                  key={index}
-                  style={[
-                    styles.detailRow,
-                    index === documentData!.details.length - 1 &&
-                      styles.lastDetailRow,
-                  ]}
+          {employeeRecord?.Data?.Records?.map(
+            (record: any, recordIndex: number) => (
+              <ThemedView
+                key={recordIndex}
+                style={styles.detailsCard}
+                overrideTheme
+              >
+                <ThemedView
+                  style={[styles.detailRow, styles.lastDetailRow]}
+                  overrideTheme
                 >
                   <ThemedText
                     variant="onSurfaceVariant"
                     style={styles.detailLabel}
                   >
-                    {detail.label}
+                    Full Name
                   </ThemedText>
                   <ThemedText variant="onSurface" style={styles.detailValue}>
-                    {detail.value}
+                    {record.FullName}
                   </ThemedText>
-                </View>
-              ),
-            )}
-          </View>
-        </View>
+                </ThemedView>
+
+                <ThemedView
+                  style={[styles.detailRow, styles.lastDetailRow]}
+                  overrideTheme
+                >
+                  <ThemedText
+                    variant="onSurfaceVariant"
+                    style={styles.detailLabel}
+                  >
+                    Valid From
+                  </ThemedText>
+                  <ThemedText variant="onSurface" style={styles.detailValue}>
+                    {record.ValidFrom}
+                  </ThemedText>
+                </ThemedView>
+
+                <ThemedView
+                  style={[styles.detailRow, styles.lastDetailRow]}
+                  overrideTheme
+                >
+                  <ThemedText
+                    variant="onSurfaceVariant"
+                    style={styles.detailLabel}
+                  >
+                    Valid To
+                  </ThemedText>
+                  <ThemedText variant="onSurface" style={styles.detailValue}>
+                    {record.ValidTo}
+                  </ThemedText>
+                </ThemedView>
+
+                <ThemedView
+                  style={[styles.detailRow, styles.lastDetailRow]}
+                  overrideTheme
+                >
+                  <ThemedText
+                    variant="onSurfaceVariant"
+                    style={styles.detailLabel}
+                  >
+                    Issuing Country
+                  </ThemedText>
+                  <ThemedText variant="onSurface" style={styles.detailValue}>
+                    {record.IssuingCountryName}
+                  </ThemedText>
+                </ThemedView>
+
+                {record.PlaceOfBirth && (
+                  <ThemedView
+                    style={[styles.detailRow, styles.lastDetailRow]}
+                    overrideTheme
+                  >
+                    <ThemedText
+                      variant="onSurfaceVariant"
+                      style={styles.detailLabel}
+                    >
+                      Place of Birth
+                    </ThemedText>
+                    <ThemedText variant="onSurface" style={styles.detailValue}>
+                      {record.PlaceOfBirth}
+                    </ThemedText>
+                  </ThemedView>
+                )}
+
+                <ThemedView
+                  style={[styles.detailRow, styles.lastDetailRow]}
+                  overrideTheme
+                >
+                  <ThemedText
+                    variant="onSurfaceVariant"
+                    style={styles.detailLabel}
+                  >
+                    Updated Date
+                  </ThemedText>
+                  <ThemedText variant="onSurface" style={styles.detailValue}>
+                    {new Date(record.UpdatedDate).toLocaleDateString()}
+                  </ThemedText>
+                </ThemedView>
+              </ThemedView>
+            ),
+          )}
+        </ThemedView>
       </ScrollView>
     </WrapperScreen>
   );

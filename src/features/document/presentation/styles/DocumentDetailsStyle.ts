@@ -23,7 +23,7 @@ export const createDocumentDetailsStyles = (
       paddingTop: _scaleHeight(2),
     },
     filesSection: {
-      marginTop: _scaleHeight(3),
+      marginTop: _scaleHeight(1),
     },
     fileItem: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
@@ -32,7 +32,7 @@ export const createDocumentDetailsStyles = (
       backgroundColor: colors.SURFACE,
       borderRadius: _scaleBorderRadius(1.5),
       paddingHorizontal: _scaleWidth(4),
-      paddingVertical: _scaleHeight(2),
+      paddingVertical: _scaleHeight(1),
       marginBottom: _scaleHeight(1.5),
       borderWidth: 1,
       borderColor: colors.OUTLINE,
@@ -61,7 +61,6 @@ export const createDocumentDetailsStyles = (
       fontSize: _scaleFontSize(2),
       fontFamily: app_fonts.medium,
       flex: 1,
-      backgroundColor: 'transparent',
       textAlign: isRTL ? 'right' : 'left',
     },
     downloadButton: {
@@ -114,5 +113,68 @@ export const createDocumentDetailsStyles = (
       fontFamily: app_fonts.medium,
       textAlign: isRTL ? 'left' : 'right',
       flex: 1,
+    },
+    // ✅ New styles for real API data
+    recordSection: {
+      marginBottom: _scaleHeight(2),
+      paddingBottom: _scaleHeight(2),
+      borderBottomWidth: 1,
+      borderBottomColor: colors.OUTLINE_VARIANT,
+    },
+    recordTitle: {
+      fontSize: _scaleFontSize(2.2),
+      fontFamily: app_fonts.medium,
+      marginBottom: _scaleHeight(1.5),
+      color: colors.PRIMARY,
+    },
+    recordHeader: {
+      fontSize: _scaleFontSize(2.4),
+      fontFamily: app_fonts.bold,
+      marginBottom: _scaleHeight(2),
+      color: colors.PRIMARY,
+      textAlign: 'center',
+    },
+    fileDescription: {
+      fontSize: _scaleFontSize(1.6),
+      fontFamily: app_fonts.regular,
+      marginTop: _scaleHeight(0.5),
+      opacity: 0.7,
+    },
+    // ✅ Error and empty state styles
+    errorText: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.regular,
+      marginTop: _scaleHeight(1),
+      textAlign: 'center',
+    },
+    emptyText: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.regular,
+      marginTop: _scaleHeight(1),
+      textAlign: 'center',
+      opacity: 0.7,
+    },
+    // ✅ Loading screen styles
+    loadingContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: _scaleWidth(6),
+      paddingVertical: _scaleHeight(8),
+    },
+    loadingIndicator: {
+      marginBottom: _scaleHeight(3),
+    },
+    loadingTitle: {
+      fontSize: _scaleFontSize(2.4),
+      fontFamily: app_fonts.medium,
+      textAlign: 'center',
+      marginBottom: _scaleHeight(1),
+    },
+    loadingSubtitle: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.regular,
+      textAlign: 'center',
+      opacity: 0.7,
     },
   });

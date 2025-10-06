@@ -13,10 +13,13 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
     container: {
       flex: 1,
     },
+    scrollContainer: {
+      flex: 1,
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
     content: {
       paddingHorizontal: _scaleWidth(4),
       paddingTop: _scaleHeight(2),
-      flex: 1,
     },
     emptyStateContainer: {
       paddingVertical: _scaleHeight(5),
@@ -31,7 +34,12 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       textAlign: 'center',
       lineHeight: _scaleFontSize(3),
     },
-    generateButtonContainer: {
-      marginBottom: _scaleHeight(4),
+    bottomButtonContainer: {
+      paddingHorizontal: _scaleWidth(4),
+      paddingVertical: _scaleHeight(3),
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
+    generateButton: {
+      width: '100%',
     },
   });

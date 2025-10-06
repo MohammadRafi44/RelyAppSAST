@@ -1,4 +1,3 @@
-import { FaqIcon } from '@assets/svgs';
 import { ThemedText, ThemedView } from '@core/components';
 import { _scaleFontSize, _scaleWidth } from '@core/config/ui_config';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
@@ -9,13 +8,11 @@ import Icon from 'react-native-vector-icons/Ionicons';
 
 interface ScreenHeaderProps {
   onBackPress: () => void;
-  onHelpPress: () => void;
   title?: string;
 }
 
 export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   onBackPress,
-  onHelpPress,
   title,
 }) => {
   const { colors } = useAppTheme();
@@ -30,14 +27,6 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
             name={isRTL ? 'arrow-forward' : 'arrow-back'}
             size={styles.backIcon.fontSize}
             color={colors.ON_BACKGROUND}
-          />
-        </TouchableOpacity>
-
-        <TouchableOpacity style={styles.helpButton} onPress={onHelpPress}>
-          <FaqIcon
-            color={styles.helpIcon.color}
-            width={styles.helpIcon.fontSize}
-            height={styles.helpIcon.fontSize}
           />
         </TouchableOpacity>
       </ThemedView>
