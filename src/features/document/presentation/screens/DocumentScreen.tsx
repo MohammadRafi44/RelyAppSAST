@@ -1,13 +1,18 @@
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
 
+import { BottomSheetModal } from '@component/BottomSheetModal';
 import { ScreenHeader } from '@component/ScreenHeader';
 import { ThemedText } from '@component/ThemedText';
 import { ThemedView } from '@component/ThemedView';
 import WrapperScreen from '@component/WrapperScreen';
-import { WPX } from '@config/ui_config';
-import { goBack, navigate } from '@routes/navigation_handler';
-import { FlatList, View } from 'react-native';
+import { ETextVariant } from '@visuals/app_fonts';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import Pdf from 'react-native-pdf';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import Fontisto from 'react-native-vector-icons/Fontisto';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
 import { SectionListBlock } from '../components';
 import { getSections } from '../components/sectionsData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
@@ -17,32 +22,16 @@ export const DocumentScreen: React.FC = () => {
   const { t } = useAppLocalization();
   const styles = createDocumentStyles(colors);
   const sections = getSections(t);
+  const {
+    warningSheetRef,
+    openWarningSheet,
+    handleDownload,
+    handleHelpPress,
+    handleBackPress,
+    handleCloseWarningSheet,
+  } = useDocumentScreenLogic();
 
-  const handleDocumentPress = (documentTitle: string) => {
-    console.log(`Navigate to ${documentTitle}`);
-
-    // Special handling for salary certificate
-    if (documentTitle === 'Salary certificate') {
-      navigate('salaryCertificateScreen', {
-        documentType: documentTitle,
-      });
-      return;
-    }
-
-    // Navigate to the dynamic document details screen for other documents
-    navigate('documentDetailsScreen', {
-      documentType: documentTitle,
-    });
-  };
-
-  const handleBackPress = () => {
-    console.log('Back pressed');
-    goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
-  };
+  const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
 
   return (
     <WrapperScreen>
@@ -52,6 +41,30 @@ export const DocumentScreen: React.FC = () => {
         onHelpPress={handleHelpPress}
       />
       <ThemedView style={styles.container} overrideTheme>
+        <ThemedView
+          style={[styles.warningBox2, styles.warningBox3]}
+          overrideTheme
+        >
+          <ThemedView style={styles.iconConatiner} overrideTheme>
+            <Ionicons
+              name="warning-outline"
+              size={24}
+              style={styles.iconStyle}
+            />
+            <ThemedView overrideTheme>
+              <ThemedText size={ETextVariant.Size_04_Weight_500}>
+                {t('myDocuments.warnings.passport.title')}
+              </ThemedText>
+              <ThemedText
+                style={styles.description}
+                size={ETextVariant.Size_02_Weight_400}
+              >
+                {t('myDocuments.warnings.passport.subtitle')}
+              </ThemedText>
+            </ThemedView>
+          </ThemedView>
+          <Ionicons name="chevron-forward" size={24} />
+        </ThemedView>
         <FlatList
           data={sections}
           keyExtractor={item => item.id}
@@ -62,22 +75,70 @@ export const DocumentScreen: React.FC = () => {
           contentContainerStyle={styles.content}
           showsVerticalScrollIndicator={false}
           ListFooterComponent={
-            <View style={{ marginTop: WPX(2) }}>
-              <ThemedText style={styles.sectionTitle}>
+            <TouchableOpacity onPress={openWarningSheet}>
+              <ThemedText
+                size={ETextVariant.Size_04_Weight_500}
+                style={styles.sectionTitle}
+              >
                 {t('profile.sections.warnings', 'Warnings')}
               </ThemedText>
-              <View style={styles.warningBox}>
+              <ThemedView style={styles.warningBox2}>
+                <ThemedView style={styles.iconConatiner}>
+                  <ThemedView style={styles.iconBg} overrideTheme>
+                    <Ionicons name="warning-outline" size={24} />
+                  </ThemedView>
+                  <ThemedView>
+                    <ThemedText size={ETextVariant.Size_01_Weight_400}>
+                      19/08/2025
+                    </ThemedText>
+                    <ThemedText size={ETextVariant.Size_04_Weight_500}>
+                      Warning.pdf
+                    </ThemedText>
+                  </ThemedView>
+                </ThemedView>
+                <Ionicons name="chevron-forward" size={24} />
+              </ThemedView>
+              {/* <View style={styles.warningBox}>
                 <ThemedText style={styles.warningText}>
                   {t(
                     'profile.warnings.none',
                     'You don’t have any warning letter',
                   )}
                 </ThemedText>
-              </View>
-            </View>
+              </View> */}
+            </TouchableOpacity>
           }
         />
       </ThemedView>
+      <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
+        <ThemedView style={styles.warningHeader} overrideTheme>
+          <Fontisto
+            name={'close'}
+            onPress={handleCloseWarningSheet}
+            size={24}
+          />
+          <ThemedText size={ETextVariant.Size_04_Weight_400}>
+            Warning.pdf
+          </ThemedText>
+
+          <AntDesign
+            name={'download'}
+            size={24}
+            onPress={() => handleDownload(pdfUrl)}
+          />
+        </ThemedView>
+        <ThemedView style={styles.pdfStyle} overrideTheme>
+          <Pdf
+            trustAllCerts={false}
+            source={{
+              uri: pdfUrl,
+              cache: true,
+            }}
+            style={styles.pdf}
+            onError={err => console.log('PDF error:', err)}
+          />
+        </ThemedView>
+      </BottomSheetModal>
     </WrapperScreen>
   );
 };
