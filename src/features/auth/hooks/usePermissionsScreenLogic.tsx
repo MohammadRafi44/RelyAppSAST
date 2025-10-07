@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Platform } from 'react-native';
+import { Platform, Linking } from 'react-native';
 import ReactNativeBiometrics from 'react-native-biometrics';
-import { PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { PERMISSIONS, request, check, RESULTS } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
 import { updatePermissions } from '../state/auth_slice';
 import { AppDispatch } from '@core/state/store';
@@ -27,7 +27,7 @@ export const usePermissionsScreenLogic = () => {
   const [biometric, setBiometric] = useState(false);
 
   // Dialog states
-  const [showGoToSettingPopup, setShowGoToSettingPopup] = useState(false);
+  const [showLocationSettingsDialog, setShowLocationSettingsDialog] = useState(false);
   const [showBiometricDialog, setShowBiometricDialog] = useState(false);
   const [showErrorDialog, setShowErrorDialog] = useState(false);
 
@@ -67,6 +67,24 @@ export const usePermissionsScreenLogic = () => {
           ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
           : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
 
+      // First check current permission status
+      const currentStatus = await check(permission);
+      
+      if (currentStatus === RESULTS.GRANTED) {
+        setLocation(true);
+        dispatch(updatePermissions({ location: true }));
+        return true;
+      }
+
+      // If already blocked, show settings dialog immediately
+      if (currentStatus === RESULTS.BLOCKED) {
+        setLocation(false);
+        dispatch(updatePermissions({ location: false }));
+        setShowLocationSettingsDialog(true);
+        return false;
+      }
+
+      // Request permission
       const result = await request(permission);
 
       if (result === RESULTS.GRANTED) {
@@ -75,10 +93,11 @@ export const usePermissionsScreenLogic = () => {
         return true;
       }
 
-      if (result === RESULTS.BLOCKED) {
+      // If denied or blocked, show settings dialog
+      if (result === RESULTS.DENIED || result === RESULTS.BLOCKED) {
         setLocation(false);
         dispatch(updatePermissions({ location: false }));
-        setShowGoToSettingPopup(true);
+        setShowLocationSettingsDialog(true);
       }
 
       return false;
@@ -129,9 +148,10 @@ export const usePermissionsScreenLogic = () => {
    */
   const handleContinue = useCallback(async () => {
     const locationGranted = await handleLocationPermission();
+    // Biometric is optional, so we don't block navigation if it fails
     await handleBiometricPermission();
 
-    // ✅ Proceed if at least location is granted
+    // ✅ Proceed if at least location is granted (biometric is optional)
     if (locationGranted) {
       setTimeout(() => {
         navigate(routes.SUCCESS_SCREEN);
@@ -139,18 +159,35 @@ export const usePermissionsScreenLogic = () => {
     }
   }, [handleLocationPermission, handleBiometricPermission]);
 
+  /**
+   * Handle opening device settings
+   */
+  const handleOpenSettings = useCallback(() => {
+    setShowLocationSettingsDialog(false);
+    Linking.openSettings();
+  }, []);
+
+  /**
+   * Handle canceling settings dialog
+   */
+  const handleCancelSettings = useCallback(() => {
+    setShowLocationSettingsDialog(false);
+  }, []);
+
   return {
     items,
     handleContinue,
     location,
     biometric,
-    showGoToSettingPopup,
+    showLocationSettingsDialog,
     showBiometricDialog,
     showErrorDialog,
     dialogContent,
     handleLocationPermission,
     handleBiometricPermission,
-    setShowGoToSettingPopup,
+    handleOpenSettings,
+    handleCancelSettings,
+    setShowLocationSettingsDialog,
     setShowBiometricDialog,
     setShowErrorDialog,
   };

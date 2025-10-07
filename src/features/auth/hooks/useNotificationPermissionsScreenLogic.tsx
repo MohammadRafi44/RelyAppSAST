@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Alert, Linking } from 'react-native';
+import { Linking } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { requestNotifications } from 'react-native-permissions';
 import { AppDispatch } from '@core/state/store';
@@ -13,6 +13,7 @@ export const useNotificationPermissionsScreenLogic = () => {
   const { t } = useAppLocalization();
 
   const [notifications, setNotifications] = useState(false);
+  const [showSettingsDialog, setShowSettingsDialog] = useState(false);
 
   const handleNotificationPermission = useCallback(async () => {
     const result = await requestNotifications(['alert', 'badge', 'sound']);
@@ -22,23 +23,25 @@ export const useNotificationPermissionsScreenLogic = () => {
       dispatch(updatePermissions({ notifications: true }));
       navigate(routes.PERMISSIONS_SCREEN);
     } else {
-      Alert.alert(
-        t('notificationPermissions.requiredTitle'),
-        t('notificationPermissions.requiredBody'),
-        [
-          { text: t('common.cancel'), style: 'cancel' },
-          {
-            text: t('notificationPermissions.openSettings'),
-            onPress: () => Linking.openSettings(),
-          },
-        ],
-      );
+      setShowSettingsDialog(true);
     }
   }, [t, dispatch]);
+
+  const handleOpenSettings = useCallback(() => {
+    setShowSettingsDialog(false);
+    Linking.openSettings();
+  }, []);
+
+  const handleCancelSettings = useCallback(() => {
+    setShowSettingsDialog(false);
+  }, []);
 
   return {
     t,
     notifications,
+    showSettingsDialog,
     handleNotificationPermission,
+    handleOpenSettings,
+    handleCancelSettings,
   };
 };
