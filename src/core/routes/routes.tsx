@@ -15,4 +15,5 @@ export default {
   DOCUMENT_SCREEN: 'documentScreen',
   DOCUMENT_DETAILS_SCREEN: 'documentDetailsScreen',
   SALARY_CERTIFICATE_SCREEN: 'salaryCertificateScreen',
+  EMERGENCY_CONTACTS_SCREEN: 'emergencyContactsScreen',
 };

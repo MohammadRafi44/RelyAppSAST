@@ -75,6 +75,15 @@
       "errorTitle": "Error",
       "errorDescription": "Failed to check biometric availability."
     },
+    "camera": {
+      "title": "Camera Permission Required",
+      "message": "Please enable camera permission in settings to take photos."
+    },
+    "photoLibrary": {
+      "title": "Photo Library Permission Required",
+      "message": "Please enable photo library permission in settings to select images."
+    },
+    "openSettings": "Open Settings",
     "continue": "Continue"
   },
   "pinLogin": {
@@ -95,7 +104,9 @@
   "common": {
     "cancel": "Cancel",
     "close": "Close",
-    "tapHere": "tap here"
+    "tapHere": "tap here",
+    "ok": "OK",
+    "error": "Error"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -140,7 +151,20 @@
       "personalDetails": "Personal details",
       "personalDetailsSubtitle": "Date of birth, country, blood group, passport number...",
       "emergencyContact": "Emergency contact",
-      "emergencyContactSubtitle": "UAE and international emergency contact"
+      "emergencyContactSubtitle": "UAE and international emergency contact",
+      "healthInsurance": "Health insurance",
+      "healthInsuranceSubtitle": "Provider name and card number"
+    },
+    "profilePicture": {
+      "camera": "Camera",
+      "gallery": "Gallery",
+      "files": "Files",
+      "drive": "Drive",
+      "driveNotImplemented": "Cloud storage functionality will be implemented with Google Drive API integration",
+      "cameraError": "Failed to take photo. Please try again.",
+      "galleryError": "Failed to select image from gallery. Please try again.",
+      "filesError": "Failed to select file. Please try again.",
+      "driveError": "Failed to select image from cloud storage. Please try again."
     },
     "personalData": {
       "title": "Personal data",
@@ -264,6 +288,48 @@
         "title": "Passport upload required",
         "subtitle": "Please upload a high-quality image of your passport."
       }
+    }
+  },
+    "emergencyContacts": {
+      "title": "Emergency contacts",
+      "subtitle": "Here is a breakdown of all your emergency contacts",
+      "uaeContact": "UAE emergency contact",
+      "internationalContact": "International emergency contact",
+      "ratingText": "Please tap on the stars to rate the process of handling your issue:",
+    "noUaeContact": "You don't have a UAE emergency contact",
+    "noInternationalContact": "You don't have an international emergency contact",
+    "addContact": "Add emergency contact",
+    "editDetails": "Edit details",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "country": "Country",
+    "prefix": "Prefix",
+    "mobileNumber": "Mobile number",
+    "relationshipStatus": "Relationship status",
+    "addNewContact": "Add new contact",
+    "save": "Save",
+    "close": "Close",
+    "searchCountries":"Search countries...",
+    "success": {
+      "uaeAdded": "Your UAE emergency contact has been added",
+      "uaeUpdated": "Your UAE emergency contact has been changed",
+      "internationalAdded": "Your international emergency contact has been added",
+      "internationalUpdated": "Your international emergency contact has been changed",
+      "subtitle": "Changes will be updated automatically."
+    },
+    "error": {
+      "uaeFailed": "Your UAE emergency contact couldn't be saved",
+      "internationalFailed": "Your international emergency contact couldn't be saved",
+      "subtitle": "The changes could not be applied. Please try again later."
+    },
+    "validation": {
+      "firstNameRequired": "First name is required",
+      "lastNameRequired": "Last name is required",
+      "countryRequired": "Country is required",
+      "prefixRequired": "Prefix is required",
+      "mobileNumberRequired": "Mobile number is required",
+      "mobileNumberInvalid": "Invalid number. Please enter a valid number.",
+      "relationshipRequired": "Relationship status is required"
     }
   }
 }

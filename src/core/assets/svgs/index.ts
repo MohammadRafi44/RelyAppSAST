@@ -28,8 +28,18 @@ import DocPassportIcon from '../svgs/DocPassportIcon.svg';
 import DocSupportIcon from '../svgs/DocSupportIcon.svg';
 import DocVisaIcon from '../svgs/DocVisaIcon.svg';
 import DocWorkPermitIcon from '../svgs/DocWorkPermitIcon.svg';
+import CloseIcon from '../svgs/CloseIcon.svg';
+import CheckIcon from '../svgs/CheckIcon.svg';
+import GalleryIcon from '../svgs/GalleryIcon.svg';
+import CameraIcon from '../svgs/CameraIcon.svg';
+import PaperClipIcon from '../svgs/PaperClipIcon.svg';
+import DriveIcon from '../svgs/DriveIcon.svg';
 
 export {
+  GalleryIcon,
+  CameraIcon,
+  PaperClipIcon,
+  DriveIcon,
   AddIconCircle,
   SplashLogo,
   BellIcon,
@@ -49,6 +59,7 @@ export {
   FaqIcon,
   MultiUserIcon,
   EditIcon,
+  CloseIcon,
   LocationIcon,
   BiometricIcon,
   DownloadIcon,
@@ -60,4 +71,5 @@ export {
   DocLicenseIcon,
   DocCertificateIcon,
   DocIdIcons,
+  CheckIcon,
 };

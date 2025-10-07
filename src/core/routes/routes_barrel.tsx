@@ -16,3 +16,4 @@ export {
   DocumentDetailsScreen,
   SalaryCertificateScreen,
 } from '../../features/document';
+export { EmergencyContactsScreen } from '../../features/emergencyContacts';
