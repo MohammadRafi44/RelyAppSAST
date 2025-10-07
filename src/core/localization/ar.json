@@ -249,9 +249,16 @@
     "title": "شهادة الراتب",
     "emptyState": "لم يتم إنشاء شهادة راتب",
     "generateButton": "إنشاء المستند",
+    "generateNewCertificate": "إنشاء شهادة جديدة",
     "generating": "جاري الإنشاء...",
     "generatedSuccessfully": "تم إنشاء شهادة الراتب بنجاح",
-    "generationFailed": "فشل في إنشاء شهادة الراتب"
+    "generationFailed": "فشل في إنشاء شهادة الراتب",
+    "bottomSheet": {
+      "title": "أدخل اسم الشركة لإنشاء شهادتك",
+      "companyNameLabel": "اسم الشركة",
+      "companyNamePlaceholder": "أدخل اسم الشركة المستلمة",
+      "generateButton": "إنشاء الشهادة"
+    }
   },
   "emergencyContacts": {
     "title": "جهات الاتصال في حالات الطوارئ",
