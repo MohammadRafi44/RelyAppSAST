@@ -19,6 +19,7 @@ import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
+import { navigate } from '@routes/navigation_handler';
 
 export const DocumentScreen: React.FC = () => {
   const { colors } = useAppTheme();
@@ -49,7 +50,7 @@ export const DocumentScreen: React.FC = () => {
           data={sections}
           keyExtractor={item => item.id}
           renderItem={({ item }) => (
-            <SectionListBlock title={item.title} data={item.data} />
+            <SectionListBlock title={item.title} data={item.data} onPress={() => {}} />
           )}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
           contentContainerStyle={styles.content}

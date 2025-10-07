@@ -7,6 +7,7 @@ import {
   DocSupportIcon,
   DocWorkPermitIcon,
 } from '@assets/svgs';
+import routes from '@routes/routes';
 import { TFunction } from 'i18next';
 
 export const getSections = (t: TFunction) => [
@@ -53,12 +54,14 @@ export const getSections = (t: TFunction) => [
           date: 'May 2025',
         }),
         icon: DocCertificateIcon,
+        routes: routes.SALARY_CERTIFICATE_SCREEN,
       },
       {
         id: 'c2',
         title: t('myDocuments.certificates.iloe.title'),
         subtitle: t('myDocuments.certificates.iloe.subtitle'),
         icon: DocSupportIcon,
+        routes: routes.SALARY_CERTIFICATE_SCREEN,
       },
       {
         id: 'c3',
@@ -67,6 +70,7 @@ export const getSections = (t: TFunction) => [
           year: '2014',
         }),
         icon: DocWorkPermitIcon,
+        routes: routes.SALARY_CERTIFICATE_SCREEN,
       },
     ],
   },

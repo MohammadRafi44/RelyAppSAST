@@ -5,12 +5,14 @@ import React, { FC } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { createSectionListBlockStyles } from '../styles/SectionListBlockStyles';
 import { SvgProps } from 'react-native-svg';
+import { navigate } from '@routes/navigation_handler';
 
 export interface DocumentItem {
   id: string;
   title: string;
   subtitle: string;
   icon: FC<SvgProps>;
+  routes?: string;
 }
 
 export interface Section {
@@ -21,11 +23,13 @@ export interface Section {
 interface SectionListBlockProps {
   title: string;
   data: DocumentItem[];
+  onPress: () => void;
 }
 
 export const SectionListBlock: React.FC<SectionListBlockProps> = ({
   title,
   data,
+  onPress,
 }) => {
   const { t } = useAppLocalization();
   const { colors } = useAppTheme();
@@ -38,7 +42,14 @@ export const SectionListBlock: React.FC<SectionListBlockProps> = ({
     item: DocumentItem;
     t: (key: string, fallback: string) => string;
   }) => (
-    <TouchableOpacity style={styles.card}>
+    <TouchableOpacity
+      style={styles.card}
+      onPress={() => {
+        if (item.routes) {
+          navigate(item.routes);
+        }
+      }}
+    >
       <ThemedView style={styles.iconBg} overrideTheme>
         <item.icon />
       </ThemedView>

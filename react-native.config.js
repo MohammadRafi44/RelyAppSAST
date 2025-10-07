@@ -3,5 +3,8 @@ module.exports = {
       ios: {},
       android: {},
     },
-    assets: ['./src/core/assets/fonts'],
+    assets: [
+      './src/core/assets/fonts',
+      './node_modules/react-native-vector-icons/Fonts'
+    ],
   };
