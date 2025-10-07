@@ -27,7 +27,12 @@ export interface OtpVerifyRequest {
 
 export interface OtpVerifyResponse {
   Message: string;
-  Data: any | null;
+  Data: {
+    AccessToken: string;
+    TokenType: string;
+    ExpiresAt: number;
+    RefreshToken: string;
+  } | null;
   ErrorDetails: {
     Errors: Array<{
       StepName: string;
