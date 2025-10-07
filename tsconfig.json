@@ -6,13 +6,14 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "paths": {
+      "@component": ["src/core/components/index"],
       "@component/*": ["src/core/components/*"],
       "@utils/*": ["src/core/utils/*"],
       "@visuals/*": ["src/core/visuals/*"],
       "@config/*": ["src/core/config/*"],
       "@assets/*": ["src/core/assets/*"],
       "@routes/*": ["src/core/routes/*"],
-      "@core/*": ["src/core/*"],
+      "@core/*": ["src/core/*"]
     }
   }
 }

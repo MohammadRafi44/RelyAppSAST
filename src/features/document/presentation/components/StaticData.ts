@@ -7,8 +7,9 @@ import {
   DocSupportIcon,
   DocWorkPermitIcon,
 } from '@assets/svgs';
+import { TFunction } from 'i18next';
 
-export const getSections = t => [
+export const getSections = (t: TFunction) => [
   {
     id: '1',
     title: t('myDocuments.sections.documents'),
@@ -68,5 +69,20 @@ export const getSections = t => [
         icon: DocWorkPermitIcon,
       },
     ],
+  },
+];
+
+export const getUploadTips = (t: TFunction) => [
+  {
+    id: 'tip1',
+    text: t('uploadDocument.tips.tip1'),
+  },
+  {
+    id: 'tip2',
+    text: t('uploadDocument.tips.tip2'),
+  },
+  {
+    id: 'tip3',
+    text: t('uploadDocument.tips.tip3'),
   },
 ];
