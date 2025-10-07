@@ -11,7 +11,7 @@ export default function () {
         name={navigationStrings.DEMO_SCREEN}
         component={Screens.DemoScreen}
         options={{ headerShown: false }}
-      /> */}
+        /> */}
       <Stack.Screen
         name={navigationStrings.PROFILE_SCREEN}
         component={Screens.ProfileScreen}
@@ -25,6 +25,11 @@ export default function () {
       <Stack.Screen
         name={navigationStrings.PERSONAL_DETAILS_SCREEN}
         component={Screens.PersonalDetailsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.EMERGENCY_CONTACTS_SCREEN}
+        component={Screens.EmergencyContactsScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

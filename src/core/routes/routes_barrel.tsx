@@ -18,3 +18,4 @@ export {
   DocumentForm,
   UploadDocument,
 } from '../../features/document';
+export { EmergencyContactsScreen } from '../../features/emergencyContacts';

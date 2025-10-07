@@ -73,6 +73,15 @@
       "errorTitle": "خطأ",
       "errorDescription": "فشل في التحقق من توفر البصمة."
     },
+    "camera": {
+      "title": "إذن الكاميرا مطلوب",
+      "message": "يرجى تفعيل إذن الكاميرا في الإعدادات لالتقاط الصور."
+    },
+    "photoLibrary": {
+      "title": "إذن مكتبة الصور مطلوب",
+      "message": "يرجى تفعيل إذن مكتبة الصور في الإعدادات لاختيار الصور."
+    },
+    "openSettings": "فتح الإعدادات",
     "continue": "متابعة"
   },
   "permissionsIntro": {
@@ -105,7 +114,9 @@
   "common": {
     "cancel": "إلغاء",
     "close": "أغلق",
-    "tapHere": "اضغط هنا"
+    "tapHere": "اضغط هنا",
+    "ok": "موافق",
+    "error": "خطأ"
   },
   "dashboard": {
     "title": "لوحة التحكم",
@@ -150,7 +161,20 @@
       "personalDetails": "التفاصيل الشخصية",
       "personalDetailsSubtitle": "تاريخ الميلاد، البلد، فصيلة الدم، رقم جواز السفر...",
       "emergencyContact": "جهة الاتصال في حالات الطوارئ",
-      "emergencyContactSubtitle": "جهة اتصال الطوارئ المحلية والدولية"
+      "emergencyContactSubtitle": "جهة اتصال الطوارئ المحلية والدولية",
+      "healthInsurance": "التأمين الصحي",
+      "healthInsuranceSubtitle": "اسم مزود التأمين ورقم بطاقة التأمين"
+    },
+    "profilePicture": {
+      "camera": "الكاميرا",
+      "gallery": "المعرض",
+      "files": "الملفات",
+      "drive": "التخزين السحابي",
+      "driveNotImplemented": "سيتم تنفيذ وظيفة التخزين السحابي مع تكامل Google Drive API",
+      "cameraError": "فشل في التقاط الصورة. يرجى المحاولة مرة أخرى.",
+      "galleryError": "فشل في اختيار الصورة من المعرض. يرجى المحاولة مرة أخرى.",
+      "filesError": "فشل في اختيار الملف. يرجى المحاولة مرة أخرى.",
+      "driveError": "فشل في اختيار الصورة من التخزين السحابي. يرجى المحاولة مرة أخرى."
     },
     "personalData": {
       "title": "البيانات الشخصية",
@@ -228,5 +252,47 @@
     "generating": "جاري الإنشاء...",
     "generatedSuccessfully": "تم إنشاء شهادة الراتب بنجاح",
     "generationFailed": "فشل في إنشاء شهادة الراتب"
+  },
+  "emergencyContacts": {
+    "title": "جهات الاتصال في حالات الطوارئ",
+    "subtitle": "إليك تفصيل لجميع جهات الاتصال في حالات الطوارئ",
+    "uaeContact": "جهة اتصال الطوارئ المحلية",
+    "internationalContact": "جهة اتصال الطوارئ الدولية",
+    "ratingText": "يرجى النقر على النجوم لتقييم عملية التعامل مع مشكلتك:",
+    "noUaeContact": "ليس لديك جهة اتصال طوارئ محلية",
+    "noInternationalContact": "ليس لديك جهة اتصال طوارئ دولية",
+    "addContact": "إضافة جهة اتصال طوارئ",
+    "editDetails": "تعديل التفاصيل",
+    "firstName": "الاسم الأول",
+    "lastName": "اسم العائلة",
+    "country": "البلد",
+    "prefix": "رمز الدولة",
+    "mobileNumber": "رقم الجوال",
+    "relationshipStatus": "صلة القرابة",
+    "addNewContact": "إضافة جهة اتصال جديدة",
+    "save": "حفظ",
+    "close": "إغلاق",
+    "searchCountries":"ابحث عن الدول...",
+    "success": {
+      "uaeAdded": "تم إضافة جهة اتصال الطوارئ المحلية",
+      "uaeUpdated": "تم تحديث جهة اتصال الطوارئ المحلية",
+      "internationalAdded": "تم إضافة جهة اتصال الطوارئ الدولية",
+      "internationalUpdated": "تم تحديث جهة اتصال الطوارئ الدولية",
+      "subtitle": "سيتم تحديث التغييرات تلقائياً."
+    },
+    "error": {
+      "uaeFailed": "لم يتم حفظ جهة اتصال الطوارئ المحلية",
+      "internationalFailed": "لم يتم حفظ جهة اتصال الطوارئ الدولية",
+      "subtitle": "لم يتم تطبيق التغييرات. يرجى المحاولة مرة أخرى لاحقاً."
+    },
+    "validation": {
+      "firstNameRequired": "الاسم الأول مطلوب",
+      "lastNameRequired": "اسم العائلة مطلوب",
+      "countryRequired": "البلد مطلوب",
+      "prefixRequired": "رمز الدولة مطلوب",
+      "mobileNumberRequired": "رقم الجوال مطلوب",
+      "mobileNumberInvalid": "رقم غير صالح. يرجى إدخال رقم صحيح.",
+      "relationshipRequired": "صلة القرابة مطلوبة"
+    }
   }
 }

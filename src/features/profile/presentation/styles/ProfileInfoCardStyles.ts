@@ -1,7 +1,7 @@
-import { StyleSheet } from 'react-native';
+import { _scaleBorderRadius, _scaleHeight, _scaleWidth } from '@core/config/ui_config';
 import { ColorScheme } from '@core/visuals/colors';
-import { _scaleWidth, _scaleHeight, _scaleFontSize, _scaleBorderRadius } from '@core/config/ui_config';
-import app_fonts from '@visuals/app_fonts';
+import { SPACE } from '@utils/designConstants';
+import { StyleSheet } from 'react-native';
 
 export const createProfileInfoCardStyles = (colors: ColorScheme, isRTL: boolean) => {
   return StyleSheet.create({
@@ -20,23 +20,19 @@ export const createProfileInfoCardStyles = (colors: ColorScheme, isRTL: boolean)
     },
 
     label: {
-      fontSize: _scaleFontSize(1.8),
-      color: colors.ON_SURFACE,
-      fontFamily: app_fonts.regular,
+      color: colors.ON_SURFACE_VARIANT,
       textAlign: isRTL ? 'right' : 'left',
     },
 
     value: {
-      fontSize: _scaleFontSize(1.8),
       color: colors.ON_SURFACE,
-      fontFamily: app_fonts.medium,
       textAlign: isRTL ? 'right' : 'left',
     },
 
     separator: {
       height: 1,
       backgroundColor: colors.OUTLINE_VARIANT,
-      marginVertical: _scaleHeight(0.5),
+      marginVertical: SPACE.VERTICAL.LIST_SPACING,
     },
   });
 };

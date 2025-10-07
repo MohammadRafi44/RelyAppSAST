@@ -8,6 +8,7 @@ import { persistor, store } from '@core/state/store';
 import { AppContextProvider } from './src/core/contexts/AppContext';
 import './src/core/localization'; // Initialize i18n
 import lightColors from '@visuals/colors';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 const App = () => {
   return (
@@ -16,12 +17,14 @@ const App = () => {
         <PersistGate loading={null} persistor={persistor}>
           <AppContextProvider>
             {/* Global Status Bar Configuration */}
-            <StatusBar
-              barStyle="dark-content"
-              backgroundColor={lightColors.BLACK}
-              translucent={false}
-            />
-            <Navigation />
+            <BottomSheetModalProvider>
+              <StatusBar
+                barStyle="dark-content"
+                backgroundColor={lightColors.BLACK}
+                translucent={false}
+              />
+              <Navigation />
+            </BottomSheetModalProvider>
           </AppContextProvider>
         </PersistGate>
       </GestureHandlerRootView>

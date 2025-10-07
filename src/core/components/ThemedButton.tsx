@@ -1,22 +1,17 @@
-import React from 'react';
-import {
-  TouchableOpacity,
-  TouchableOpacityProps,
-  StyleSheet,
-  ViewStyle,
-  TextStyle,
-  ActivityIndicator,
-  View,
-} from 'react-native';
 import { ThemedText } from '@component/ThemedText';
 import { useAppTheme } from '@core/hooks/useAppTheme';
-import {
-  _scaleWidth,
-  _scaleHeight,
-  _scaleFontSize,
-  _scaleBorderRadius,
-} from '../config/ui_config';
 import app_fonts from '@visuals/app_fonts';
+import React from 'react';
+import {
+  ActivityIndicator,
+  StyleSheet,
+  TextStyle,
+  TouchableOpacity,
+  TouchableOpacityProps,
+  View,
+  ViewStyle,
+} from 'react-native';
+import { _fontPX, HPX, WPX } from '../config/ui_config';
 
 interface ThemedButtonProps extends TouchableOpacityProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -58,7 +53,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
 
   const getButtonStyle = (): ViewStyle => {
     const baseStyle: ViewStyle = {
-      borderRadius: _scaleBorderRadius(10),
+      borderRadius: WPX(60),
       alignItems: 'center',
       justifyContent: 'center',
       flexDirection: 'row',
@@ -66,19 +61,16 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
 
     const sizeStyles: Record<string, ViewStyle> = {
       small: {
-        paddingHorizontal: _scaleWidth(3),
-        paddingVertical: _scaleHeight(1),
-        minHeight: _scaleHeight(4),
+        paddingVertical: HPX(3),
+        minHeight: HPX(21),
       },
       medium: {
-        paddingHorizontal: _scaleWidth(4),
-        paddingVertical: _scaleHeight(1.5),
-        minHeight: _scaleHeight(5.5),
+        paddingVertical: HPX(6),
+        minHeight: HPX(42),
       },
       large: {
-        paddingHorizontal: _scaleWidth(5),
-        paddingVertical: _scaleHeight(2),
-        minHeight: _scaleHeight(6.5),
+        paddingVertical: HPX(9),
+        minHeight: HPX(60),
       },
     };
 
@@ -87,14 +79,18 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
       primary: {
         backgroundColor: overrideTheme
           ? customBackgroundColor
-          : (disabled ? colors.NEUTRAL60 : colors.PRIMARY),
+          : disabled
+          ? colors.NEUTRAL60
+          : colors.PRIMARY,
         borderWidth: 0,
         opacity: disabled ? 0.6 : 1,
       },
       secondary: {
         backgroundColor: overrideTheme
           ? customBackgroundColor
-          : (disabled ? colors.NEUTRAL60 : colors.ACCENT50),
+          : disabled
+          ? colors.NEUTRAL60
+          : colors.ACCENT50,
         borderWidth: 0,
         opacity: disabled ? 0.6 : 1,
       },
@@ -103,7 +99,9 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
         borderWidth: 1,
         borderColor: overrideTheme
           ? customBorderColor
-          : (disabled ? colors.NEUTRAL60 : colors.OUTLINE),
+          : disabled
+          ? colors.NEUTRAL60
+          : colors.OUTLINE,
         opacity: disabled ? 0.6 : 1,
       },
       ghost: {
@@ -124,7 +122,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
     if (overrideTheme && customTextColor) {
       return undefined; // Will use customTextColor
     }
-    
+
     if (disabled) {
       return 'onSurfaceVariant' as const;
     }
@@ -144,38 +142,38 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
   const getTextSize = () => {
     switch (size) {
       case 'small':
-        return _scaleFontSize(1.75); // 1.75% of screen width
+        return _fontPX(12);
       case 'medium':
-        return _scaleFontSize(2); // 2% of screen width
+        return _fontPX(14);
       case 'large':
-        return _scaleFontSize(2.25); // 2.25% of screen width
+        return _fontPX(16);
       default:
-        return _scaleFontSize(2); // 2% of screen width
+        return _fontPX(14);
     }
   };
 
   const getButtonContent = () => {
-    const textColor = overrideTheme && customTextColor ? customTextColor : undefined;
+    const textColor =
+      overrideTheme && customTextColor ? customTextColor : undefined;
 
     if (isLoading) {
       return (
         <>
           <ActivityIndicator
             size="small"
-            color={overrideTheme 
+            color={
+              overrideTheme
                 ? customTextColor
-              : (variant === 'outline' || variant === 'ghost' ? colors.PRIMARY : colors.ON_PRIMARY)
+                : variant === 'outline' || variant === 'ghost'
+                ? colors.PRIMARY
+                : colors.ON_PRIMARY
             }
             style={styles.loadingIndicator}
           />
           <ThemedText
             variant={getTextVariant()}
             customColor={textColor}
-            style={[
-              styles.text,
-              { fontSize: getTextSize() },
-              textStyle,
-            ]}
+            style={[styles.text, { fontSize: getTextSize() }, textStyle]}
           >
             {loadingText || 'Loading...'}
           </ThemedText>
@@ -191,11 +189,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
         <ThemedText
           variant={getTextVariant()}
           customColor={textColor}
-        style={[
-          styles.text,
-          { fontSize: getTextSize() },
-          textStyle,
-        ]}
+          style={[styles.text, { fontSize: getTextSize() }, textStyle]}
         >
           {text || children}
         </ThemedText>
@@ -221,10 +215,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   loadingIndicator: {
-    marginRight: _scaleWidth(2),
+    marginRight: WPX(8),
   },
   leftComponentContainer: {
-    marginRight: _scaleWidth(2), // ✅ spacing between icon and text
+    marginRight: WPX(8),
     justifyContent: 'center',
     alignItems: 'center',
   },
