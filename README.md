@@ -51,11 +51,16 @@ bundle exec pod install
 For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
 
 ```sh
-# Using npm
-npm run ios
+cd ios
+rm -rf Pods Podfile.lock
+pod deintegrate
+pod install
+cd ..
+rm -rf ~/Library/Developer/Xcode/DerivedData
+npx react-native start --reset-cache
+npx react-native run-ios
 
-# OR using Yarn
-yarn ios
+```
 ```
 
 If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
@@ -95,3 +100,6 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+
+
