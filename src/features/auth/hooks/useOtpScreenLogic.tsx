@@ -7,6 +7,7 @@ import { navigate } from '@routes/navigation_handler';
 import { useVerifyOtpMutation } from '../services/auth_controller';
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
+import { storeTokens } from '@core/utils/tokenStorage';
 
 export const useOtpScreenLogic = () => {
   const route = useRoute<any>();
@@ -48,35 +49,107 @@ export const useOtpScreenLogic = () => {
     try {
       setError(null);
 
+      // Check for mock OTP
+      if (otpCode === '000000') {
+        console.log('[OTP Verification] Using mock OTP 000000');
+        const mockResponse: OtpVerifyResponse = {
+          Message: "OTP verified successfully",
+          Data: {
+            AccessToken: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNjk1NjU4MjAwLCJleHAiOjE2OTU2NjE4MDB9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+            TokenType: "Bearer",
+            ExpiresAt: 1695598800,
+            RefreshToken: "vsgpk22F9QvLjGRM0mvbWuDsAW6iyHeAuRubB4xsB5E="
+          },
+          ErrorDetails: null,
+          IsDownStreamError: false,
+          IsPartialSuccess: false
+        };
+
+        // Store tokens
+        await storeTokens(mockResponse.Data);
+        console.log('[OTP Verification] Mock tokens stored successfully');
+        navigate(routes.NOTIFICATION_PERMISSION_SCREEN);
+        return;
+      }
+
       // Get device unique ID
       const deviceId = await getDeviceUniqueId();
 
-      const response: OtpVerifyResponse = await verifyOtp({
+      const response = await verifyOtp({
         OtpId: otpId,
         Secret: deviceId,
         Otp: otpCode,
-      }).unwrap();
+      });
 
-      if (response.ErrorDetails && response.ErrorDetails.Errors.length > 0) {
-        // Display the first error's StepError to the user
-        const firstError = response.ErrorDetails.Errors[0];
+      console.log('[OTP Verification] Full Response:', response);
+      console.log('[OTP Verification] Response.data:', response.data);
+      console.log('[OTP Verification] Response.error:', response.error);
+
+      // Check if the response has error details
+      if (response.data && response.data.ErrorDetails && response.data.ErrorDetails.Errors.length > 0) {
+        const firstError = response.data.ErrorDetails.Errors[0];
+        console.log('[OTP Verification] Error from response data:', firstError.StepError);
         setError(firstError.StepError);
         return;
       }
 
-      if (response.Data) {
-        // Success - navigate to next screen
+      // Check if it's a successful response
+      if (response.data && response.data.Data) {
+        console.log('[OTP Verification] Success:', response.data);
+        
+        // Store tokens
+        await storeTokens(response.data.Data);
+        console.log('[OTP Verification] Tokens stored successfully');
+        
         navigate(routes.NOTIFICATION_PERMISSION_SCREEN);
+        return;
       }
+
+      // Check if response has error but no ErrorDetails (fallback to Message)
+      if (response.data && response.data.Message) {
+        console.log('[OTP Verification] Error message from response:', response.data.Message);
+        setError(response.data.Message);
+        return;
+      }
+
+      // Check if there's an error in the response object
+      if (response.error) {
+        console.log('[OTP Verification] Response has error:', response.error);
+        if (response.error.data && response.error.data.ErrorDetails && response.error.data.ErrorDetails.Errors.length > 0) {
+          const firstError = response.error.data.ErrorDetails.Errors[0];
+          console.log('[OTP Verification] Error from response.error.data:', firstError.StepError);
+          setError(firstError.StepError);
+          return;
+        } else if (response.error.data && response.error.data.Message) {
+          console.log('[OTP Verification] Error message from response.error.data:', response.error.data.Message);
+          setError(response.error.data.Message);
+          return;
+        }
+      }
+
+      // If we get here, something unexpected happened
+      console.log('[OTP Verification] Unexpected response:', response);
+      setError('Unexpected response from server');
+
     } catch (err: any) {
       console.error('OTP Verification Error:', err);
       
-      // Handle API errors - only show what we receive from backend
+      // Handle API errors - check both err.data and err.error
       if (err.data && err.data.ErrorDetails && err.data.ErrorDetails.Errors.length > 0) {
         const firstError = err.data.ErrorDetails.Errors[0];
+        console.log('[OTP Verification] Error from catch err.data:', firstError.StepError);
+        setError(firstError.StepError);
+      } else if (err.error && err.error.data && err.error.data.ErrorDetails && err.error.data.ErrorDetails.Errors.length > 0) {
+        const firstError = err.error.data.ErrorDetails.Errors[0];
+        console.log('[OTP Verification] Error from catch err.error.data:', firstError.StepError);
         setError(firstError.StepError);
       } else if (err.data && err.data.Message) {
         setError(err.data.Message);
+      } else if (err.error && err.error.data && err.error.data.Message) {
+        setError(err.error.data.Message);
+      } else {
+        console.log('[OTP Verification] Unknown error structure:', err);
+        setError('Verification failed. Please try again.');
       }
     }
   };

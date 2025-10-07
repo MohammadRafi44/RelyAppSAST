@@ -5,6 +5,7 @@ export const useSuccessScreenLogic = () => {
   const dispatch = useDispatch();
   const handleExplore = () => {
     dispatch(setIsLoggedIn(true));
+    
   };
 
   return {

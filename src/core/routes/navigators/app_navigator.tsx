@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import MainNavigator from './main_navigator';
 import { navigationRef } from '../navigation_handler';
@@ -6,16 +6,43 @@ import AuthNavigator from './auth_navigator';
 import BootSplash from 'react-native-bootsplash';
 import { useSelector } from 'react-redux';
 import { RootState } from '@core/state/root_reducer';
+import { getTokens } from '@core/utils/tokenStorage';
 
 const Navigation: React.FC = () => {
   const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);
+  const [hasAccessToken, setHasAccessToken] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const checkToken = async () => {
+      try {
+        const tokens = await getTokens();
+        setHasAccessToken(!!tokens?.AccessToken);
+      } catch (error) {
+        console.error('Error checking tokens:', error);
+        setHasAccessToken(false);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    checkToken();
+  }, []);
+
+  // Show loading while checking token
+  if (isLoading) {
+    return null; // Or show a loading screen
+  }
+
+  // Use AccessToken from secure storage as primary check, fallback to Redux state
+  const shouldShowMainNavigator = hasAccessToken || isLoggedIn;
 
   return (
     <NavigationContainer
       ref={navigationRef}
       onReady={() => BootSplash.hide({ fade: true })}
     >
-      {isLoggedIn ? <MainNavigator /> : <AuthNavigator />}
+      {shouldShowMainNavigator ? <MainNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 };

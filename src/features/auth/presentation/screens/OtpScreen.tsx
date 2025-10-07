@@ -38,6 +38,7 @@ export const OTPScreen: React.FC = () => {
     openErrorSheet,
   } = useOtpScreenLogic();
 
+
   return (
     <WrapperScreen>
       <KeyboardAvoidingView
@@ -87,7 +88,7 @@ export const OTPScreen: React.FC = () => {
               {/* Error */}
               {error && (
                 <ThemedText style={styles.errorText} overrideTheme>
-                  {error}{' '}
+                  {error}
                   <ThemedText
                     style={styles.link}
                     onPress={openErrorSheet}

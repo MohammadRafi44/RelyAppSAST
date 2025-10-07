@@ -8,12 +8,18 @@ import { createNotificationPermissionsScreenStyles } from '../styles/notificatio
 import { ThemedView } from '@component/ThemedView';
 import { ThemedButton } from '@component/ThemedButton';
 import { ThemedText } from '@component/ThemedText';
+import Dialog from '@core/components/Dialog';
 
 export const NotificationPermissionsScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { isRTL } = useAppLocalization();
-  const { t, handleNotificationPermission } =
-    useNotificationPermissionsScreenLogic();
+  const { 
+    t, 
+    showSettingsDialog,
+    handleNotificationPermission,
+    handleOpenSettings,
+    handleCancelSettings
+  } = useNotificationPermissionsScreenLogic();
 
   const { IconSize, styles } = createNotificationPermissionsScreenStyles(
     colors,
@@ -38,6 +44,24 @@ export const NotificationPermissionsScreen: React.FC = () => {
         style={styles.bottomButton}
         text={t('notificationPermissions.cta')}
         onPress={handleNotificationPermission}
+      />
+
+      {/* Custom Dialog for Settings */}
+      <Dialog
+        visible={showSettingsDialog}
+        title={t('notificationPermissions.requiredTitle')}
+        description={t('notificationPermissions.requiredBody')}
+        buttons={[
+          // {
+          //   text: t('common.cancel'),
+          //   onPress: handleCancelSettings,
+          // },
+          {
+            text: t('notificationPermissions.openSettings'),
+            onPress: handleOpenSettings,
+          },
+        ]}
+        onBackdropPress={handleCancelSettings}
       />
     </WrapperScreen>
   );
