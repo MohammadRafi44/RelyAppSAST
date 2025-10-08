@@ -4,9 +4,12 @@
  * Centralized configuration for API keys and constants.
  */
 
+// Subscription key for Al Ghurair APIs
+
 
 // Common headers for all API calls
 export const getCommonHeaders = () => ({
+
   'Content-Type': 'application/json',
   Accept: 'application/json',
 });

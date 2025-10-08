@@ -1,7 +1,35 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { API_BASE_URLS, getCommonHeaders } from './api_constants';
+import { navigationRef } from '../routes/navigation_handler';
+import routes from '../routes/routes';
 
-// ✅ Custom base query with retry logic
+// ✅ Global error handler for 500 errors
+const handleGlobalError = (error: any) => {
+  console.log('🔍 Checking for 500 error:', error);
+  
+  // Check for 500 server error
+  if (error?.status === 500 || error?.originalStatus === 500) {
+    console.log('🚨 500 error detected, navigating to GlobalErrors screen');
+    
+    // Navigate to GlobalErrors screen for technical issues
+    (navigationRef.current as any)?.navigate(routes.GLOBAL_ERRORS_SCREEN, {
+      issueType: 'technical',
+      title: 'We are experiencing technical issues',
+      subtitle: 'Apologies for the inconvenience. Please try again after sometime',
+      buttonText: 'Try Again',
+      onButtonPress: () => {
+        // Navigate back to the previous screen or dashboard
+        navigationRef.current?.goBack();
+      },
+    });
+    
+    return true; // Indicate that error was handled globally
+  }
+  
+  return false; // Error was not handled globally
+};
+
+// ✅ Custom base query with retry logic and global error handling
 const createBaseQueryWithRetry = (baseUrl: string) => {
   return fetchBaseQuery({
     baseUrl,
@@ -56,9 +84,31 @@ const createBaseQueryWithRetry = (baseUrl: string) => {
       }
 
       console.log(`❌ All ${maxRetries} attempts failed`);
+      
+      // Check if this is a 500 error and handle it globally
+      if (handleGlobalError(lastError)) {
+        // If handled  , throw a special error that won't be caught by individual hooks
+        throw { ...lastError, handledGlobally: true };
+      }
+      
       throw lastError;
     },
   });
+};
+
+// ✅ Base query wrapper with global error handling
+const baseQueryWithErrorHandling = (baseQuery: any) => {
+  return async (args: any, api: any, extraOptions: any) => {
+    const result = await baseQuery(args, api, extraOptions);
+    
+    // Check for 500 errors in the result
+    if (result.error && handleGlobalError(result.error)) {
+      // Mark as handled globally so individual hooks don't process it
+      return { ...result, error: { ...result.error, handledGlobally: true } };
+    }
+    
+    return result;
+  };
 };
 
 export const AGFS_COMMUNICATION_API_BASE_URL = API_BASE_URLS.AGFS_COMMUNICATION;
@@ -67,21 +117,21 @@ export const HUMAN_RESOURCES_BASE_URL = API_BASE_URLS.HUMAN_RESOURCES;
 
 export const AGFS_COMMUNICATION_API = createApi({
   reducerPath: 'AGFS_COMMUNICATION_API',
-  baseQuery: createBaseQueryWithRetry(AGFS_COMMUNICATION_API_BASE_URL), // ✅ Using retry logic
+  baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(AGFS_COMMUNICATION_API_BASE_URL)), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [''],
 });
 
 export const COMMUNICATION_OTP_API = createApi({
   reducerPath: 'COMMUNICATION_OTP_API',
-  baseQuery: createBaseQueryWithRetry(COMMUNICATION_OTP_BASE_URL), // ✅ Using retry logic
+  baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(COMMUNICATION_OTP_BASE_URL)), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [''],
 });
 
 export const HUMAN_RESOURCES_API = createApi({
   reducerPath: 'HUMAN_RESOURCES_API',
-  baseQuery: createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL), // ✅ Using retry logic
+  baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL)), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [''],
 });

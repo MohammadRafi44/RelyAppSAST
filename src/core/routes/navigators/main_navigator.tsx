@@ -58,6 +58,11 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.GLOBAL_ERRORS_SCREEN}
+        component={Screens.GlobalErrors}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.UPLOAD_DOCUMENT}
         component={Screens.UploadDocument}
         options={{ headerShown: false }}

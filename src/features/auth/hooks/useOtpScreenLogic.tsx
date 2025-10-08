@@ -7,7 +7,7 @@ import { navigate } from '@routes/navigation_handler';
 import { useVerifyOtpMutation } from '../services/auth_controller';
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
-import { storeTokens } from '@core/utils/tokenStorage';
+import { storeTokens, TokenData } from '@core/utils/tokenStorage';
 
 export const useOtpScreenLogic = () => {
   const route = useRoute<any>();
@@ -66,7 +66,7 @@ export const useOtpScreenLogic = () => {
         };
 
         // Store tokens
-        await storeTokens(mockResponse.Data);
+        await storeTokens(mockResponse?.Data as TokenData);
         console.log('[OTP Verification] Mock tokens stored successfully');
         navigate(routes.NOTIFICATION_PERMISSION_SCREEN);
         return;
@@ -134,7 +134,12 @@ export const useOtpScreenLogic = () => {
     } catch (err: any) {
       console.error('OTP Verification Error:', err);
       
-      // Handle API errors - check both err.data and err.error
+      // Skip handling if error was already handled globally
+      if (err.handledGlobally) {
+        return;
+      }
+      
+      // Handle other API errors - check both err.data and err.error
       if (err.data && err.data.ErrorDetails && err.data.ErrorDetails.Errors.length > 0) {
         const firstError = err.data.ErrorDetails.Errors[0];
         console.log('[OTP Verification] Error from catch err.data:', firstError.StepError);
