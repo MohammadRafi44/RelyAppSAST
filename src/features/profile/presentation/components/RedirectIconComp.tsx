@@ -10,7 +10,7 @@ interface RedirectIconProps {
 
 export const RedirectIconComp: React.FC<RedirectIconProps> = ({ onPress }) => {
   const { colors, isDark } = useAppTheme();
-  const { t, isRTL } = useAppLocalization();
+  const { isRTL } = useAppLocalization();
   const styles = createRedirectIconStyles(colors, isRTL);
   return (
     <TouchableOpacity

@@ -32,6 +32,7 @@ export const createDocumentStyles = (colors: ColorScheme) =>
       alignItems: 'center',
       borderRadius: WPX(12),
       paddingVertical: HPX(10),
+      marginVertical: HPX(15),
     },
     warningBox3: {
       borderWidth: 1,

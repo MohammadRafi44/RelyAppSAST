@@ -9,7 +9,7 @@ import {
 } from '@assets/svgs';
 import { TFunction } from 'i18next';
 
-export const getSections = (t: TFunction) => [
+export const getSections = (t: TFunction<'translation'>) => [
   {
     id: '1',
     title: t('myDocuments.sections.documents'),

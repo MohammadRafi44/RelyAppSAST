@@ -1,6 +1,6 @@
 import { HPX, WPX } from '@core/config/ui_config';
 import { ColorScheme } from '@core/visuals/colors';
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const createSectionListBlockStyles = (colors: ColorScheme) =>
   StyleSheet.create({
@@ -31,5 +31,8 @@ export const createSectionListBlockStyles = (colors: ColorScheme) =>
       backgroundColor: colors.WHITE,
       borderRadius: WPX(12),
       alignItems: 'center',
+    },
+    columnWrapper: {
+      justifyContent: 'space-between',
     },
   });

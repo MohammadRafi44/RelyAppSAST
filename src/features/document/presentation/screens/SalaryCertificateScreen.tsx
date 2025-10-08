@@ -1,9 +1,12 @@
 import React from 'react';
 import { ScrollView } from 'react-native';
 import { ScreenHeader } from '@core/components/ScreenHeader';
-import { ThemedText, ThemedButton, ThemedView } from '@core/components';
+import { ThemedText, ThemedView, ThemedIconButton } from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
+import { AddIconCircle } from '@assets/svgs';
 import { useSalaryCertificateScreenLogic } from '../../hooks';
+import { useAppTheme } from '@core/hooks';
+import { _scaleWidth } from '@core/config/ui_config';
 
 interface SalaryCertificateScreenProps {
   route?: {
@@ -16,46 +19,51 @@ interface SalaryCertificateScreenProps {
 export const SalaryCertificateScreen: React.FC<
   SalaryCertificateScreenProps
 > = ({ route }) => {
-  const {
-    styles,
-    handleBackPress,
-    handleHelpPress,
-    handleGenerateDocument,
-    isGenerating,
-    t,
-  } = useSalaryCertificateScreenLogic({ route });
+  const { colors } = useAppTheme();
+  const { styles, handleBackPress, handleGenerateDocument, isGenerating, t } =
+    useSalaryCertificateScreenLogic({ route });
 
   return (
     <WrapperScreen>
-      <ScrollView
-        style={styles.container}
-        contentContainerStyle={styles.content}
-        showsVerticalScrollIndicator={false}
-      >
-        <ScreenHeader
-          onBackPress={handleBackPress}
-          onHelpPress={handleHelpPress}
-          title={t('salaryCertificate.title')}
-        />
+      <ThemedView style={styles.container}>
+        <ScrollView
+          style={styles.scrollContainer}
+          contentContainerStyle={styles.content}
+          showsVerticalScrollIndicator={false}
+        >
+          <ScreenHeader
+            onBackPress={handleBackPress}
+            title={t('salaryCertificate.title')}
+          />
+          {/* Empty State Message */}
+          <ThemedView style={styles.emptyStateContainer}>
+            <ThemedText
+              variant="onSurfaceVariant"
+              style={styles.emptyStateText}
+            >
+              {t('salaryCertificate.emptyState')}
+            </ThemedText>
+          </ThemedView>
+        </ScrollView>
 
-        {/* Empty State Message */}
-        <ThemedView style={styles.emptyStateContainer}>
-          <ThemedText variant="onSurfaceVariant" style={styles.emptyStateText}>
-            {t('salaryCertificate.emptyState')}
-          </ThemedText>
+        {/* Generate Document Button - Fixed at Bottom */}
+        <ThemedView style={styles.bottomButtonContainer}>
+          <ThemedIconButton
+            text={t('salaryCertificate.generateButton')}
+            onPress={handleGenerateDocument}
+            isLoading={isGenerating}
+            loadingText={t('salaryCertificate.generating')}
+            icon={
+              <AddIconCircle
+                width={_scaleWidth(5)}
+                height={_scaleWidth(5)}
+                color={colors.ON_PRIMARY}
+              />
+            }
+            style={styles.generateButton}
+          />
         </ThemedView>
-
-        {/* Generate Document Button */}
-        <ThemedButton
-          text={t('salaryCertificate.generateButton')}
-          variant="primary"
-          size="medium"
-          onPress={handleGenerateDocument}
-          isLoading={isGenerating}
-          loadingText={t('salaryCertificate.generating')}
-          style={styles.generateButtonContainer}
-        />
-      </ScrollView>
+      </ThemedView>
     </WrapperScreen>
   );
 };

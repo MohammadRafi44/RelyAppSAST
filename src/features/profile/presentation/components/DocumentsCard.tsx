@@ -62,7 +62,7 @@ export const DocumentsCard: React.FC<DocumentsCardProps> = ({
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.documents.title', 'Documents')}
         </ThemedText>
-        <RedirectIconComp />
+        <RedirectIconComp onPress={onPress} />
       </ThemedView>
 
       {/* Documents List */}
@@ -74,7 +74,7 @@ export const DocumentsCard: React.FC<DocumentsCardProps> = ({
               styles.documentItem,
               index === documents.length - 1 && styles.lastDocumentItem,
             ]}
-            onPress={document.onPress}
+            onPress={onPress}
             activeOpacity={0.7}
           >
             <ThemedView style={styles.documentIcon} overrideTheme>
