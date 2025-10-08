@@ -9,7 +9,6 @@ export const API_SUBSCRIPTION_KEY = 'a921c07c86994e3c8d904d32f2017ae6';
 
 // Common headers for all API calls
 export const getCommonHeaders = () => ({
-  'Ocp-Apim-Subscription-Key': API_SUBSCRIPTION_KEY,
   'Content-Type': 'application/json',
   Accept: 'application/json',
 });
