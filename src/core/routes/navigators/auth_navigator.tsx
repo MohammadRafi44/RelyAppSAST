@@ -15,8 +15,8 @@ export default function () {
       /> */}
 
       <Stack.Screen
-        name={"TechnicalErrorScreen"}
-        component={GlobalErrors}
+        name={navigationStrings.REAUTH_SCREEN}
+        component={Screens.ReAuthScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

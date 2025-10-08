@@ -8,6 +8,7 @@ export default {
   HEALTH_INSURANCE_SCREEN: 'healthInsuranceScreen',
   PERSONAL_DETAILS_SCREEN: 'personalDetailsScreen',
   EMPLOYEE_ID_LOGIN_SCREEN: 'employeeIdLoginScreen',
+  REAUTH_SCREEN: 'reAuthScreen',
   OTP_SCREEN: 'OtpScreen',
   NOTIFICATION_PERMISSION_SCREEN: 'NotificationPermissionScreen',
   PERMISSIONS_SCREEN: 'PermissionsScreen',

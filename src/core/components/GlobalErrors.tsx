@@ -1,23 +1,23 @@
 
 //GlobalErrorsError
-import {ThemedButton} from '@component/ThemedButton';
-import {ThemedView} from '@component/ThemedView';
+import { ThemedButton } from '@component/ThemedButton';
+import { ThemedView } from '@component/ThemedView';
 import ArrowBack from '@component/ArrowBack';
 import WrapperScreen from '@component/WrapperScreen';
-import  colors from '@visuals/colors';
+import colors from '@visuals/colors';
 
 
-import {TechnicalErrorIcon,NetworkErrorIcon} from '@assets/svgs'
+import { TechnicalErrorIcon, NetworkErrorIcon } from '@assets/svgs'
 
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import {ThemedText} from '@component/ThemedText';
+import { ThemedText } from '@component/ThemedText';
 import { SPACE } from '@utils/designConstants';
 
 
 
 interface GlobalErrorsParams {
-  issueType:'technical' | 'network'
+  issueType: 'technical' | 'network'
   title?: string;
   subtitle?: string;
   buttonText?: string;
@@ -37,15 +37,15 @@ const GlobalErrors: React.FC<GlobalErrorsProps> = ({ route }) => {
     title = 'We are experiencing technical issues',
     subtitle = 'Apologies for the inconvenience. Please try again after sometime',
     buttonText = 'Try Again',
-    onButtonPress = () => {},
+    onButtonPress = () => { },
   } = route?.params || {};
 
-  let ImageComponent = issueType === 'technical'? TechnicalErrorIcon:NetworkErrorIcon; 
+  let ImageComponent = issueType === 'technical' ? TechnicalErrorIcon : NetworkErrorIcon;
   return (
     <WrapperScreen style={styles.container}>
       <ArrowBack />
       <ThemedView style={styles.content}>
-        <ImageComponent/>
+        <ImageComponent />
         <ThemedView style={styles.textBlock}>
           <ThemedText size={"Size_07_Weight_500"} style={styles.title}>{title}</ThemedText>
           <ThemedText size={"Size_03_Weight_400"} style={styles.subtitle}>{subtitle}</ThemedText>
@@ -74,13 +74,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.TRANSPARENT,
   },
   title: {
-  
+
     color: colors.ON_SURFACE,
     textAlign: 'center',
     marginBottom: SPACE.VERTICAL.DEFAULT,
   },
   subtitle: {
- 
+
     color: colors.GRAY,
     textAlign: 'center',
   },

@@ -7,6 +7,7 @@ export { ProfileEditScreen } from '../../features/profile';
 export { HealthInsuranceScreen } from '../../features/healthInsurance';
 export { PersonalDetailsScreen } from '../../features/personalDetails';
 export { EmployeeIdLoginScreen } from '../../features/auth';
+export { ReAuthScreen } from '../../features/auth';
 export { OTPScreen } from '../../features/auth';
 export { NotificationPermissionsScreen } from '../../features/auth';
 export { PermissionsScreen } from '../../features/auth';

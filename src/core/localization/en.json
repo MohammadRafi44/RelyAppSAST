@@ -12,6 +12,7 @@
     "termsAndConditions": "T&Cs",
     "and": "and",
     "privacyPolicy": "Privacy Policy"
+    
   },
   "employeeId": {
     "back": "Back",
@@ -25,7 +26,7 @@
     "continue": "Continue",
     "sending": "Sending OTP...",
     "invalidEmployeeId": "Invalid ID. If you have a problem logging in,",
-    "tapHere": "tap here",
+    "tapHere": "Tap here",
     "employeeIdQuery": "What’s the employee ID and how can I get it?",
     "needInformation": "(Need information for this copy!)",
     "havingProblem": "It seems you are having problems to login",
@@ -104,7 +105,7 @@
   "common": {
     "cancel": "Cancel",
     "close": "Close",
-    "tapHere": "tap here",
+    "tapHere": "Tap here",
     "ok": "OK",
     "error": "Error"
   },
