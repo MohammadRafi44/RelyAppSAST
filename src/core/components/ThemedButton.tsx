@@ -80,7 +80,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
         backgroundColor: overrideTheme
           ? customBackgroundColor
           : disabled
-          ? colors.NEUTRAL60
+          ? colors.PRIMARY
           : colors.PRIMARY,
         borderWidth: 0,
         opacity: disabled ? 0.6 : 1,
@@ -124,7 +124,7 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
     }
 
     if (disabled) {
-      return 'onSurfaceVariant' as const;
+      return undefined; // Will use customColor for white text
     }
 
     switch (variant) {
@@ -153,8 +153,11 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
   };
 
   const getButtonContent = () => {
-    const textColor =
-      overrideTheme && customTextColor ? customTextColor : undefined;
+    const textColor = disabled 
+      ? colors.ON_PRIMARY // White text when disabled
+      : overrideTheme && customTextColor 
+        ? customTextColor 
+        : undefined;
 
     if (isLoading) {
       return (
@@ -162,7 +165,9 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
           <ActivityIndicator
             size="small"
             color={
-              overrideTheme
+              disabled
+                ? colors.ON_PRIMARY
+                : overrideTheme
                 ? customTextColor
                 : variant === 'outline' || variant === 'ghost'
                 ? colors.PRIMARY
