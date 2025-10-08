@@ -42,7 +42,7 @@ const Navigation: React.FC = () => {
       ref={navigationRef}
       onReady={() => BootSplash.hide({ fade: true })}
     >
-      {shouldShowMainNavigator ? <MainNavigator /> : <AuthNavigator />}
+      {false ? <MainNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 };

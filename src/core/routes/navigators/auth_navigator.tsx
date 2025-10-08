@@ -2,6 +2,7 @@ import React from 'react';
 import navigationStrings from '../routes';
 import * as Screens from '../routes_barrel';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import GlobalErrors from '@component/GlobalErrors';
 
 export default function () {
   const Stack = createNativeStackNavigator();
@@ -12,6 +13,12 @@ export default function () {
         component={Screens.DemoScreen}
         options={{ headerShown: false }}
       /> */}
+
+      <Stack.Screen
+        name={"TechnicalErrorScreen"}
+        component={GlobalErrors}
+        options={{ headerShown: false }}
+      />
       <Stack.Screen
         name={navigationStrings.ONBOARDING_SCREEN}
         component={Screens.OnboardingScreen}
