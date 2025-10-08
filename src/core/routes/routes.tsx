@@ -18,4 +18,7 @@ export default {
   EMERGENCY_CONTACTS_SCREEN: 'emergencyContactsScreen',
   UPLOAD_DOCUMENT: 'UploadDocument',
   DOCUMENT_FORM: 'DocumentForm',
+  BOTTOM_NAVIGATOR: 'BottomNavigator',
+  MY_JOB_SCREEN: 'MyJobScreen',
+  SOS_SCREEN: 'SosScreen',
 };

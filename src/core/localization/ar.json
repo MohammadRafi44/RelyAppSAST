@@ -294,5 +294,11 @@
       "mobileNumberInvalid": "رقم غير صالح. يرجى إدخال رقم صحيح.",
       "relationshipRequired": "صلة القرابة مطلوبة"
     }
+  },
+  "bottomNavigation": {
+    "home": "الرئيسية",
+    "myJob": "وظيفتي",
+    "sos": "SOS",
+    "myProfile": "ملفي الشخصي"
   }
 }
