@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, TouchableOpacity } from 'react-native';
+import { ScrollView, TouchableOpacity, Platform } from 'react-native';
 import WrapperScreen from '@component/WrapperScreen';
 import ArrowBack from '@component/ArrowBack';
 import { ThemedText } from '@component/ThemedText';
@@ -15,11 +15,15 @@ export const PermissionsScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
   const {
     items,
+    showLocationSettingsDialog,
     showBiometricDialog,
     showErrorDialog,
     dialogContent,
     handleLocationPermission,
     handleBiometricPermission,
+    handleOpenSettings,
+    handleCancelSettings,
+    setShowLocationSettingsDialog,
     setShowBiometricDialog,
     setShowErrorDialog,
     handleContinue,
@@ -85,6 +89,27 @@ export const PermissionsScreen: React.FC = () => {
         style={styles.bottomButton}
         text={t('permissions.continue')}
         onPress={handleContinue}
+      />
+
+      {/* Location Settings Dialog */}
+      <Dialog
+        visible={showLocationSettingsDialog}
+        title={t('permissions.location.requiredTitle')}
+        description={`${t('permissions.location.requiredDescription')}\n\n${Platform.OS === 'ios' 
+          ? 'Go to Settings > Privacy & Security > Location Services > [App Name] and enable location access.'
+          : 'Go to Settings > Apps > [App Name] > Permissions > Location and enable location access.'
+        }`}
+        buttons={[
+          {
+            text: t('common.cancel'),
+            onPress: handleCancelSettings,
+          },
+          {
+            text: t('permissions.location.openSettings'),
+            onPress: handleOpenSettings,
+          },
+        ]}
+        onBackdropPress={handleCancelSettings}
       />
 
       {/* Biometric Dialog */}

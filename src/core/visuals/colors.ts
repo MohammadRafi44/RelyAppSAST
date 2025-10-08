@@ -30,6 +30,7 @@ export const baseColors = {
   ACCENT100: '#F0F7FF',
 
   // Success
+  SUCCESS: '#009162',
   SUCCESS0: '#07642E',
   SUCCESS10: '#07642E',
   SUCCESS20: '#16A044',
@@ -40,7 +41,7 @@ export const baseColors = {
   SUCCESS70: '#7CDA94',
   SUCCESS80: '#A8E5B8',
   SUCCESS90: '#D4F0DC',
-  SUCCESS95: '#E9FBED',
+  SUCCESS95: '#E5F7EF',
   SUCCESS100: '#F5FFF7',
 
   // Warning
@@ -58,6 +59,7 @@ export const baseColors = {
   WARNING100: '#FFFDF5',
 
   // Error
+  ERROR: '#AA2B12',
   ERROR0: '#8D210B',
   ERROR10: '#8D210B',
   ERROR20: '#E23424',
@@ -68,6 +70,7 @@ export const baseColors = {
   ERROR60: '#F86865',
   ERROR70: '#FA908F',
   ERROR80: '#FBB8B9',
+  ERROR85: '#FFDDDB',
   ERROR90: '#FCE0E0',
   ERROR95: '#FFF0F0',
   ERROR100: '#FFF7F7',

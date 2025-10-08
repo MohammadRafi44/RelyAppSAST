@@ -1,11 +1,6 @@
-import {
-  _scaleFontSize,
-  _scaleHeight,
-  _scaleWidth,
-  isPortrait,
-} from '@core/config/ui_config';
+import { HPX } from '@core/config/ui_config';
 import { ColorScheme } from '@core/visuals/colors';
-import app_fonts from '@visuals/app_fonts';
+import { SPACE } from '@utils/designConstants';
 import { StyleSheet } from 'react-native';
 
 export const createProfileEditStyles = (
@@ -17,6 +12,10 @@ export const createProfileEditStyles = (
       flex: 1,
       backgroundColor: colors.SURFACE_VARIANT,
     },
+    inner: {
+      flex: 1,
+      paddingTop: HPX(16),
+    },
 
     scrollView: {
       flex: 1,
@@ -24,22 +23,22 @@ export const createProfileEditStyles = (
     },
 
     scrollContent: {
-      paddingBottom: _scaleHeight(2),
+      flexGrow: 1,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
 
     profileSection: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
       alignItems: 'center',
-      paddingHorizontal: _scaleWidth(4),
-      paddingVertical: _scaleHeight(2),
-      marginBottom: _scaleHeight(1),
+      paddingVertical: SPACE.VERTICAL.CONTAINER_SPACING,
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
     },
-    profileImage: { width: isPortrait ? _scaleWidth(14) : _scaleWidth(8) },
+    profileImage: { width: HPX(56) },
 
     profileImageContainer: {
       position: 'relative',
-      marginRight: isRTL ? 0 : _scaleWidth(4),
-      marginLeft: isRTL ? _scaleWidth(4) : 0,
+      marginRight: isRTL ? 0 : SPACE.HORIZONTAL.SCREEN_SPACING,
+      marginLeft: isRTL ? SPACE.HORIZONTAL.SCREEN_SPACING : 0,
     },
 
     editImageButton: {
@@ -47,53 +46,39 @@ export const createProfileEditStyles = (
       bottom: -2,
       right: isRTL ? 'auto' : -2,
       left: isRTL ? -2 : 'auto',
-      width: _scaleWidth(6),
-      height: _scaleWidth(6),
-      borderRadius: _scaleWidth(3),
-      backgroundColor: colors.PRIMARY, // Magenta color
+      width: HPX(18),
+      height: HPX(18),
+      borderRadius: HPX(9),
+      backgroundColor: colors.PRIMARY,
       justifyContent: 'center',
       alignItems: 'center',
       borderWidth: 2,
       borderColor: colors.BACKGROUND,
     },
-
-    editImageIcon: {
-      fontSize: _scaleFontSize(1.2),
-    },
-
     profileInfo: {
       flex: 1,
       alignItems: isRTL ? 'flex-end' : 'flex-start',
     },
 
     profileName: {
-      fontSize: _scaleFontSize(2.5),
-      fontFamily: app_fonts.medium,
       color: colors.ON_BACKGROUND,
-      marginBottom: _scaleHeight(0.5),
+      marginBottom: HPX(4),
       textAlign: isRTL ? 'right' : 'left',
     },
-
     profileRole: {
-      fontSize: _scaleFontSize(1.8),
       color: colors.ON_SURFACE_VARIANT,
       textAlign: isRTL ? 'right' : 'left',
     },
-
     sectionContainer: {
-      paddingHorizontal: _scaleWidth(4),
-      marginBottom: _scaleHeight(2),
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
     },
-
     sectionTitle: {
-      fontSize: _scaleFontSize(1.8),
       color: colors.ON_SURFACE_VARIANT,
-      marginBottom: _scaleHeight(1.5),
-      fontFamily: app_fonts.medium,
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
       textAlign: isRTL ? 'right' : 'left',
     },
-    dataCardsIcon:{
-      fontSize:_scaleFontSize(2.5) 
-    }
+    dataCardsIcon: {
+      fontSize: HPX(24),
+    },
   });
 };
