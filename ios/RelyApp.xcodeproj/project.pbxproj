@@ -7,16 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C80B921A6F3F58F76C31292 /* libPods-RelyApp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-RelyApp.a */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		2225BCCC4C2C4DD6D0F6E0C7 /* libPods-RelyApp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 66246D4A0528BFB3F2D33624 /* libPods-RelyApp.a */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		81C64CD294A74F8CAD53D662 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E989DFBBD3D54E6499E83EB5 /* Colors.xcassets */; };
+		85ED65A914F917CF548BA25C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		9F8C865D25B241FD900D82A5 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E0705D63A2954959811103CC /* BootSplash.storyboard */; };
+		BE914A58F877461C880CA0C2 /* SSTArabicMedium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */; };
 		D265A08FEF4E48F9AF824369 /* SSTArabicBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6F295B339CB34DA499C9529D /* SSTArabicBold.ttf */; };
 		D26DD90CF3714FEEAD37D26C /* SSTArabicLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C8B0B54E3EF44862BDEE59FC /* SSTArabicLight.ttf */; };
-		BE914A58F877461C880CA0C2 /* SSTArabicMedium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */; };
 		F84203E64AEB4CF2A79295B0 /* SSTArabicRoman.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A95BC4B17B0D4DCCBD057586 /* SSTArabicRoman.ttf */; };
-		9F8C865D25B241FD900D82A5 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E0705D63A2954959811103CC /* BootSplash.storyboard */; };
-		81C64CD294A74F8CAD53D662 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E989DFBBD3D54E6499E83EB5 /* Colors.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,18 +25,18 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = RelyApp/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = RelyApp/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = RelyApp/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		3B4392A12AC88292D35C810B /* Pods-RelyApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RelyApp.debug.xcconfig"; path = "Target Support Files/Pods-RelyApp/Pods-RelyApp.debug.xcconfig"; sourceTree = "<group>"; };
-		5709B34CF0A7D63546082F79 /* Pods-RelyApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RelyApp.release.xcconfig"; path = "Target Support Files/Pods-RelyApp/Pods-RelyApp.release.xcconfig"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-RelyApp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RelyApp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		66246D4A0528BFB3F2D33624 /* libPods-RelyApp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RelyApp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6F295B339CB34DA499C9529D /* SSTArabicBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicBold.ttf; path = ../src/core/assets/fonts/SSTArabicBold.ttf; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = RelyApp/AppDelegate.swift; sourceTree = "<group>"; };
+		8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicMedium.ttf; path = ../src/core/assets/fonts/SSTArabicMedium.ttf; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = RelyApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		A7B6DADC3F049A8A9DE8E3BB /* Pods-RelyApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RelyApp.release.xcconfig"; path = "Target Support Files/Pods-RelyApp/Pods-RelyApp.release.xcconfig"; sourceTree = "<group>"; };
+		A95BC4B17B0D4DCCBD057586 /* SSTArabicRoman.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicRoman.ttf; path = ../src/core/assets/fonts/SSTArabicRoman.ttf; sourceTree = "<group>"; };
+		C8B0B54E3EF44862BDEE59FC /* SSTArabicLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicLight.ttf; path = ../src/core/assets/fonts/SSTArabicLight.ttf; sourceTree = "<group>"; };
+		E0705D63A2954959811103CC /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = RelyApp/BootSplash.storyboard; sourceTree = "<group>"; };
+		E989DFBBD3D54E6499E83EB5 /* Colors.xcassets */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = folder.assetcatalog; name = Colors.xcassets; path = RelyApp/Colors.xcassets; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		6F295B339CB34DA499C9529D /* SSTArabicBold.ttf */ = {isa = PBXFileReference; name = "SSTArabicBold.ttf"; path = "../src/core/assets/fonts/SSTArabicBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		C8B0B54E3EF44862BDEE59FC /* SSTArabicLight.ttf */ = {isa = PBXFileReference; name = "SSTArabicLight.ttf"; path = "../src/core/assets/fonts/SSTArabicLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */ = {isa = PBXFileReference; name = "SSTArabicMedium.ttf"; path = "../src/core/assets/fonts/SSTArabicMedium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		A95BC4B17B0D4DCCBD057586 /* SSTArabicRoman.ttf */ = {isa = PBXFileReference; name = "SSTArabicRoman.ttf"; path = "../src/core/assets/fonts/SSTArabicRoman.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		E0705D63A2954959811103CC /* BootSplash.storyboard */ = {isa = PBXFileReference; name = "BootSplash.storyboard"; path = "RelyApp/BootSplash.storyboard"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		E989DFBBD3D54E6499E83EB5 /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "RelyApp/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
+		F5AC3846B56DBEE993B8EE89 /* Pods-RelyApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RelyApp.debug.xcconfig"; path = "Target Support Files/Pods-RelyApp/Pods-RelyApp.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,7 +44,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-RelyApp.a in Frameworks */,
+				2225BCCC4C2C4DD6D0F6E0C7 /* libPods-RelyApp.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -68,9 +69,20 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-RelyApp.a */,
+				66246D4A0528BFB3F2D33624 /* libPods-RelyApp.a */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		70902B75FF0C443F84512E39 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				6F295B339CB34DA499C9529D /* SSTArabicBold.ttf */,
+				C8B0B54E3EF44862BDEE59FC /* SSTArabicLight.ttf */,
+				8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */,
+				A95BC4B17B0D4DCCBD057586 /* SSTArabicRoman.ttf */,
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -106,23 +118,11 @@
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				3B4392A12AC88292D35C810B /* Pods-RelyApp.debug.xcconfig */,
-				5709B34CF0A7D63546082F79 /* Pods-RelyApp.release.xcconfig */,
+				F5AC3846B56DBEE993B8EE89 /* Pods-RelyApp.debug.xcconfig */,
+				A7B6DADC3F049A8A9DE8E3BB /* Pods-RelyApp.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		70902B75FF0C443F84512E39 /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				6F295B339CB34DA499C9529D /* SSTArabicBold.ttf */,
-				C8B0B54E3EF44862BDEE59FC /* SSTArabicLight.ttf */,
-				8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */,
-				A95BC4B17B0D4DCCBD057586 /* SSTArabicRoman.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 
@@ -131,13 +131,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "RelyApp" */;
 			buildPhases = (
-				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				6C54064F69AC8A5DE26C44E0 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
-				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				E091DD64778ABDF652970D07 /* [CP] Embed Pods Frameworks */,
+				A080F1616012E0D6A4EA38AA /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -192,6 +192,7 @@
 				F84203E64AEB4CF2A79295B0 /* SSTArabicRoman.ttf in Resources */,
 				9F8C865D25B241FD900D82A5 /* BootSplash.storyboard in Resources */,
 				81C64CD294A74F8CAD53D662 /* Colors.xcassets in Resources */,
+				85ED65A914F917CF548BA25C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,24 +215,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */ = {
+		6C54064F69AC8A5DE26C44E0 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,7 +237,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
+		A080F1616012E0D6A4EA38AA /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -268,6 +252,23 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E091DD64778ABDF652970D07 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -286,7 +287,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-RelyApp.debug.xcconfig */;
+			baseConfigurationReference = F5AC3846B56DBEE993B8EE89 /* Pods-RelyApp.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -298,7 +299,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -314,18 +315,19 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5709B34CF0A7D63546082F79 /* Pods-RelyApp.release.xcconfig */;
+			baseConfigurationReference = A7B6DADC3F049A8A9DE8E3BB /* Pods-RelyApp.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AJ5K87U5FR;
 				INFOPLIST_FILE = RelyApp/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
@@ -407,7 +409,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				USE_HERMES = true;
 			};
 			name = Debug;
 		};
@@ -472,7 +477,9 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

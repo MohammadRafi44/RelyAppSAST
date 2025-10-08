@@ -31,10 +31,14 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
     downloadDocument: builder.mutation<
       any,
-      { documentId: any; attachmentId: any }
+      { documentId: string; attachmentId: string; isForPreview?: boolean }
     >({
-      query: ({ documentId, attachmentId }) => ({
-        url: endPoints.DOWNLOAD_DOCUMENT(documentId, attachmentId),
+      query: ({ documentId, attachmentId, isForPreview = false }) => ({
+        url: endPoints.DOWNLOAD_DOCUMENT(
+          documentId,
+          attachmentId,
+          isForPreview,
+        ),
         method: 'GET',
         headers: {
           'Cache-Control': 'no-cache',

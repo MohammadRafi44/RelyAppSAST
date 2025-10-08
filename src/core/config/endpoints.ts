@@ -7,6 +7,10 @@ export const endPoints = {
   //HUMAN_RESOURCES_API
   RETRIEVE_EMPLOYEE_RECORD: (employeeNumber: string, recordType: string) =>
     `/${employeeNumber}/documents/${recordType}`,
-  DOWNLOAD_DOCUMENT: (documentId: string, attachmentId: string) =>
-    `/documents/${documentId}/download/${attachmentId}[?isForPreview=false]`,
+  DOWNLOAD_DOCUMENT: (
+    documentId: string,
+    attachmentId: string,
+    isForPreview: boolean = false,
+  ) =>
+    `/documents/${documentId}/download/${attachmentId}?isForPreview=${isForPreview}`,
 };

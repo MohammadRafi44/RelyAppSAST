@@ -41,7 +41,11 @@ interface DocumentDetailsScreenLogic {
     employeeNumber: string,
     recordType: DocumentType,
   ) => Promise<any>;
-  downloadDocument: (recordId: string, attachmentId: string) => Promise<any>;
+  downloadDocument: (
+    recordId: string,
+    attachmentId: string,
+    isForPreview: boolean,
+  ) => Promise<any>;
 
   // State
   isDocumentNotFound: boolean;
@@ -150,13 +154,22 @@ export const useDocumentDetailsScreenLogic = ({
   );
 
   const downloadDocument = useCallback(
-    async (recordId: string, attachmentId: string) => {
-      console.log('📥 Downloading document:', { recordId, attachmentId });
+    async (
+      recordId: string,
+      attachmentId: string,
+      isForPreview: boolean = false,
+    ) => {
+      console.log('📥 Downloading document:', {
+        recordId,
+        attachmentId,
+        isForPreview,
+      });
 
       try {
         const result = await downloadDocumentMutation({
           documentId: recordId,
           attachmentId: attachmentId,
+          isForPreview: isForPreview,
         }).unwrap();
 
         console.log('✅ Document downloaded successfully:', result);

@@ -190,6 +190,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                         downloadDocument(
                           record.RecordId,
                           attachment.UniqueAttchmentId,
+                          false, // isForPreview = false for actual download
                         )
                       }
                       activeOpacity={0.7}
@@ -217,6 +218,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                           downloadDocument(
                             record.RecordId,
                             attachment.UniqueAttchmentId,
+                            false, // isForPreview = false for actual download
                           )
                         }
                         activeOpacity={0.7}
