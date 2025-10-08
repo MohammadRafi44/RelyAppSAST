@@ -1,3 +1,12 @@
+import { DocumentType } from '../enums';
+
+/**
+ * Helper function to get document key from DocumentType enum
+ */
+export const getDocumentKey = (documentType: DocumentType): string => {
+  return documentType.toLowerCase().replace(/\s+/g, '');
+};
+
 export interface DocumentDetail {
   label: string;
   value: string;
@@ -23,9 +32,9 @@ export interface DocumentData {
 }
 
 export const documentDetailsData: Record<string, DocumentData> = {
-  passport: {
+  [getDocumentKey(DocumentType.PASSPORT)]: {
     id: 'passport',
-    title: 'My Passport',
+    title: DocumentType.PASSPORT,
     files: [
       { name: 'passport.jpg', type: 'image' },
       { name: 'passport.jpg', type: 'image' },
@@ -44,9 +53,9 @@ export const documentDetailsData: Record<string, DocumentData> = {
       { label: 'Card Version', value: '3.0' },
     ],
   },
-  emiratesId: {
+  [getDocumentKey(DocumentType.EMIRATES_ID)]: {
     id: 'emiratesId',
-    title: 'Emirates ID',
+    title: DocumentType.EMIRATES_ID,
     files: [
       { name: 'emirates_id_front.jpg', type: 'image' },
       { name: 'emirates_id_back.jpg', type: 'image' },
@@ -154,7 +163,7 @@ export const documentDetailsData: Record<string, DocumentData> = {
 };
 
 // Map document titles to their data keys for easy lookup
-export const getDocumentKey = (title: string): string => {
+export const getDocumentKeyFromTitle = (title: string): string => {
   const titleMap: Record<string, string> = {
     Passport: 'passport',
     'Emirates ID': 'emiratesId',

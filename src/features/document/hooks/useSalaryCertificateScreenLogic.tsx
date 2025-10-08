@@ -22,7 +22,6 @@ interface SalaryCertificateScreenLogic {
 
   // Handlers
   handleBackPress: () => void;
-  handleHelpPress: () => void;
   handleGenerateDocument: () => void;
 
   // State
@@ -43,11 +42,6 @@ export const useSalaryCertificateScreenLogic = ({
   const handleBackPress = () => {
     console.log('Back pressed');
     goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
-    // TODO: Implement help functionality
   };
 
   // Document generation handler
@@ -92,7 +86,6 @@ export const useSalaryCertificateScreenLogic = ({
 
     // Handlers
     handleBackPress,
-    handleHelpPress,
     handleGenerateDocument,
 
     // State

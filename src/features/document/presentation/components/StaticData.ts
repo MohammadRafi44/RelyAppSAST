@@ -10,7 +10,7 @@ import {
 import routes from '@routes/routes';
 import { TFunction } from 'i18next';
 
-export const getSections = (t: TFunction) => [
+export const getSections = (t: TFunction<'translation'>) => [
   {
     id: '1',
     title: t('myDocuments.sections.documents'),

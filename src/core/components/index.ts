@@ -11,5 +11,6 @@ export { ThemedOutlineButton } from './ThemedOutlineButton';
 export { ScreenHeader } from './ScreenHeader';
 export { ThemeToggle } from './ThemeToggle';
 export { LanguageToggle } from './LanguageToggle';
+export { ThemedIconButton } from './ThemedIconButton';
 export { BottomSheetModal } from './BottomSheetModal';
 export { ThemeInput } from './ThemInput';

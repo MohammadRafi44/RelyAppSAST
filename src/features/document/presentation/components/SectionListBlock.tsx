@@ -23,13 +23,13 @@ export interface Section {
 interface SectionListBlockProps {
   title: string;
   data: DocumentItem[];
-  onPress: () => void;
+  handleDocumentPress: (documentTitle: string, icon: FC<SvgProps>) => void;
 }
 
 export const SectionListBlock: React.FC<SectionListBlockProps> = ({
   title,
   data,
-  onPress,
+  handleDocumentPress,
 }) => {
   const { t } = useAppLocalization();
   const { colors } = useAppTheme();
@@ -37,18 +37,13 @@ export const SectionListBlock: React.FC<SectionListBlockProps> = ({
 
   const renderCard = ({
     item,
-    t,
   }: {
     item: DocumentItem;
     t: (key: string, fallback: string) => string;
   }) => (
     <TouchableOpacity
+      onPress={() => handleDocumentPress(item.title, item.icon)}
       style={styles.card}
-      onPress={() => {
-        if (item.routes) {
-          navigate(item.routes);
-        }
-      }}
     >
       <ThemedView style={styles.iconBg} overrideTheme>
         <item.icon />

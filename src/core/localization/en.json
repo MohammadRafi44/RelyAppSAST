@@ -271,13 +271,13 @@
         "subtitle": "16 months to expire"
       },
       "driversLicense": {
-        "title": "Driver’s license",
+        "title": "Drivers License",
         "subtitle": "16 months to expire"
       }
     },
     "certificates": {
       "salaryCertificate": {
-        "title": "Salary certificate",
+        "title": "Salary Certificate",
         "subtitle": "Last: May 2025"
       },
       "iloe": {
@@ -285,7 +285,7 @@
         "subtitle": "Updated"
       },
       "workPermit": {
-        "title": "Work permit",
+        "title": "Work Permit",
         "subtitle": "2014"
       }
     },

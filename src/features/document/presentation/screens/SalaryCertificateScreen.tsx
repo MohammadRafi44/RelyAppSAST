@@ -3,10 +3,13 @@ import { ScrollView, View, Text } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ScreenHeader } from '@core/components/ScreenHeader';
-import { ThemedText, ThemedButton, ThemedView } from '@core/components';
+import { ThemedText, ThemedView, ThemedIconButton } from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
+import { AddIconCircle } from '@assets/svgs';
 import { useSalaryCertificateScreenLogic } from '../../hooks';
 import CommonBottomSheet from '@component/CommonBottomSheet';
+import { useAppTheme } from '@core/hooks';
+import { _scaleWidth } from '@core/config/ui_config';
 
 interface SalaryCertificateScreenProps {
   route?: {
@@ -19,18 +22,13 @@ interface SalaryCertificateScreenProps {
 export const SalaryCertificateScreen: React.FC<
   SalaryCertificateScreenProps
 > = ({ route }) => {
-  const {
-    styles,
-    handleBackPress,
-    handleHelpPress,
-    handleGenerateDocument,
-    isGenerating,
-    t,
-  } = useSalaryCertificateScreenLogic({ route });
+  const { colors } = useAppTheme();
+  const { styles, handleBackPress, handleGenerateDocument, isGenerating, t } =
+    useSalaryCertificateScreenLogic({ route });
 
   // Bottom sheet ref
   const bottomSheetRef = useRef<BottomSheetModal>(null!);
-  
+
   // State for company name
   const [companyName, setCompanyName] = useState('');
 
@@ -110,6 +108,24 @@ export const SalaryCertificateScreen: React.FC<
         buttonLabel={t('salaryCertificate.bottomSheet.generateButton')}
         onButtonPress={handleGenerateFromSheet}
       />
+        {/* Generate Document Button - Fixed at Bottom */}
+        <ThemedView style={styles.bottomButtonContainer}>
+          <ThemedIconButton
+            text={t('salaryCertificate.generateButton')}
+            onPress={handleGenerateDocument}
+            isLoading={isGenerating}
+            loadingText={t('salaryCertificate.generating')}
+            icon={
+              <AddIconCircle
+                width={_scaleWidth(5)}
+                height={_scaleWidth(5)}
+                color={colors.ON_PRIMARY}
+              />
+            }
+            style={styles.generateButton}
+          />
+        </ThemedView>
+      </ThemedView>
     </WrapperScreen>
   );
 };
