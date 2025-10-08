@@ -11,6 +11,7 @@ export const baseColors = {
   PRIMARY60: '#FE7758',
   PRIMARY70: '#FE7758',
   PRIMARY80: '#FFB6AB',
+  PRIMARY85: '#FFEEFF',
   PRIMARY90: '#FFDFDB',
   PRIMARY95: '#FFF3F2',
   PRIMARY100: '#FFF3F2',
@@ -127,6 +128,7 @@ export const lightColors = {
   DEEP_PURPLE_MEDIUM: '#30004F',
   DEEP_PURPLE_DARK: '#1F0033',
   SURFACE_CONTAINER_LIGHT: '#F6F0FA',
+  ON_SECONDARY_VARIANT:'#19151A99',
 
   // Text colors
   ON_BACKGROUND: '#1A1A1A',
@@ -209,6 +211,7 @@ export const darkColors = {
   ON_SURFACE_VARIANT: '#B0B0B0',
   ON_PRIMARY: '#FFFFFF',
   ON_SECONDARY: '#FFFFFF',
+  ON_SECONDARY_VARIANT: '#E0E0E0',
 
   // Neutral colors for dark theme
   NEUTRAL0: '#FFFFFF',

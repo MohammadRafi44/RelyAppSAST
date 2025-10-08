@@ -2,6 +2,7 @@ import React from 'react';
 import navigationStrings from '../routes';
 import * as Screens from '../routes_barrel';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import BottomNavigator from './bottom_navigator';
 
 export default function () {
   const Stack = createNativeStackNavigator();
@@ -12,6 +13,11 @@ export default function () {
         component={Screens.DemoScreen}
         options={{ headerShown: false }}
         /> */}
+      <Stack.Screen
+        name={navigationStrings.BOTTOM_NAVIGATOR}
+        component={BottomNavigator}
+        options={{ headerShown: false }}
+      />
       <Stack.Screen
         name={navigationStrings.PROFILE_SCREEN}
         component={Screens.ProfileScreen}

@@ -368,5 +368,11 @@
       },
       "button": "Submit for review"
     }
+  },
+  "bottomNavigation": {
+    "home": "Home",
+    "myJob": "My Job",
+    "sos": "SOS",
+    "myProfile": "My Profile"
   }
 }
