@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 interface UserState {
   employeeId: string | null;
   name: string | null;
-  profileImage: string | null;
+  profileImage: string;
   isLoggedIn: boolean;
   permissions: {
     notifications: boolean;
@@ -14,7 +14,7 @@ interface UserState {
 const initialState = {
   employeeId: null,
   name: null,
-  profileImage: null,
+  profileImage: '',
   isLoggedIn: false,
   permissions: {
     notifications: false,
@@ -36,9 +36,12 @@ const authSlice = createSlice({
     setIsLoggedIn: (state, action: PayloadAction<boolean>) => {
       state.isLoggedIn = action.payload;
     },
+    setProfilePicture: (state, action: PayloadAction<string>) => {
+      state.profileImage = action.payload;
+    },
   },
 });
 
-export const { updatePermissions, setIsLoggedIn } = authSlice.actions;
+export const { updatePermissions, setIsLoggedIn, setProfilePicture } = authSlice.actions;
 
 export default authSlice.reducer;

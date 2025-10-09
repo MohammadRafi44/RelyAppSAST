@@ -21,3 +21,9 @@ export const getDeviceUniqueId = async (): Promise<string> => {
     return `device-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
   }
 };
+
+//convert base64 to data url
+export const convertBase64ToDataUrl = (base64: string): string => {
+  if (!base64) return '';
+  return `data:image/jpeg;base64,${base64}`;
+};

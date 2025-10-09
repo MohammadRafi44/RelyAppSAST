@@ -1,5 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { API_BASE_URLS, getCommonHeaders } from './api_constants';
+import { API_TAGS } from './api_tags';
 
 // ✅ Custom base query with retry logic
 const createBaseQueryWithRetry = (baseUrl: string) => {
@@ -83,5 +84,5 @@ export const HUMAN_RESOURCES_API = createApi({
   reducerPath: 'HUMAN_RESOURCES_API',
   baseQuery: createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL), // ✅ Using retry logic
   endpoints: () => ({}),
-  tagTypes: [''],
+  tagTypes: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE],
 });
