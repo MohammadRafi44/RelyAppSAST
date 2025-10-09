@@ -16,6 +16,7 @@ interface ImageSelectionResult {
   type: string;
   name: string;
   size?: number;
+  base64?: string; // Base64 encoded image data
 }
 
 interface UseImageSelectionReturn {
@@ -197,7 +198,7 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         quality: 0.8 as PhotoQuality,
         maxWidth: 800,
         maxHeight: 800,
-        includeBase64: false,
+        includeBase64: true,
         saveToPhotos: true,
       };
 
@@ -229,6 +230,7 @@ export const useImageSelection = (): UseImageSelectionReturn => {
               type: asset.type || 'image/jpeg',
               name: asset.fileName || 'camera_photo.jpg',
               size: asset.fileSize,
+              base64: asset.base64,
             });
           }
         }
@@ -265,7 +267,7 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         quality: 0.8 as PhotoQuality,
         maxWidth: 800,
         maxHeight: 800,
-        includeBase64: false,
+        includeBase64: true,
         selectionLimit: 1,
       };
 
@@ -302,6 +304,7 @@ export const useImageSelection = (): UseImageSelectionReturn => {
                 type: asset.type || 'image/jpeg',
                 name: asset.fileName || 'gallery_image.jpg',
                 size: asset.fileSize,
+                base64: asset.base64,
               });
             }
           }
@@ -336,18 +339,37 @@ export const useImageSelection = (): UseImageSelectionReturn => {
       const result = await pick(options);
       console.log('Document picker result:', result);
 
-      setIsSelecting(false);
-
       if (result && result.length > 0) {
         const file = result[0];
         console.log('Selected file:', file);
 
-        setSelectedImage({
-          uri: file.uri,
-          type: file.type || 'image/jpeg',
-          name: file.name || 'selected_file.jpg',
-          size: file.size || undefined,
-        });
+        // Convert file to base64
+        try {
+          const response = await fetch(file.uri);
+          const blob = await response.blob();
+          const reader = new FileReader();
+          
+          reader.onloadend = () => {
+            const base64Data = reader.result as string;
+            const base64Content = base64Data.split(',')[1]; // Remove data:image/jpeg;base64, prefix
+            
+            setSelectedImage({
+              uri: file.uri,
+              type: file.type || 'image/jpeg',
+              name: file.name || 'selected_file.jpg',
+              size: file.size || undefined,
+              base64: base64Content,
+            });
+            setIsSelecting(false);
+          };
+          
+          reader.readAsDataURL(blob);
+        } catch (error) {
+          console.error('Error converting file to base64:', error);
+          setIsSelecting(false);
+        }
+      } else {
+        setIsSelecting(false);
       }
     } catch (error: any) {
       console.error('Error selecting from files:', error);

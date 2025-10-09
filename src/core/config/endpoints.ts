@@ -14,5 +14,8 @@ export const endPoints = {
   ) =>
     `/documents/${documentId}/download/${attachmentId}?isForPreview=${isForPreview}`,
     CREATE_EMPLOYEE_RECORD: (employeeNumber: string) =>`/${employeeNumber}/documents`,
-
+  GET_PROFILE_PICTURE: (employeeNumber: string) =>
+    `/${employeeNumber}/profile-picture`,
+  UPDATE_PROFILE_PICTURE: (employeeNumber: string, photoId: string) =>
+    `/${employeeNumber}/profile-picture/${photoId}`,
 };

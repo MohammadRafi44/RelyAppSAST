@@ -1,11 +1,14 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
 import { navigate } from "@routes/navigation_handler";
 import routes from "@routes/routes";
 import { useImageSelection } from "@core/hooks";
+import { useGetProfilePictureQuery, useUpdateProfilePictureMutation } from "../services/profile_controller";
 
 export const useProfileEditScreenLogic = () => {
-    
+  // TODO: Needs to be updated to the actual employee number
+  const employeeNumber = '00020000000EACED00057708000110D932AAE7DF0000004AACED00057372000D6A6176612E73716C2E4461746514FA46683F3566970200007872000E6A6176612E7574696C2E44617465686A81014B597419030000787077080000019954F8900078';
+  
   // Bottom sheet ref for profile picture selection
   const profilePictureBottomSheetRef = useRef<BottomSheet>(null);
 
@@ -20,6 +23,13 @@ export const useProfileEditScreenLogic = () => {
     clearSelectedImage,
   } = useImageSelection();
 
+  // Get current profile picture data to get photoId
+  const { data: profilePictureData } = useGetProfilePictureQuery({ employeeNumber });
+  
+  // Update profile picture mutation
+  const [updateProfilePicture, { isLoading: isUpdatingProfile }] = useUpdateProfilePictureMutation();
+
+  console.log('selectedImage', selectedImage);
   const handleBackPress = () => {
     console.log('Back pressed');
     // Navigation.goBack();
@@ -66,10 +76,42 @@ export const useProfileEditScreenLogic = () => {
     profilePictureBottomSheetRef.current?.close();
     await selectFromDrive();
   };
+
+  // Handle profile picture update
+  const handleUpdateProfilePicture = async () => {
+    if (!selectedImage?.base64 || !profilePictureData?.Data?.Id) {
+      console.log('Missing selected image base64 or photo ID');
+      return;
+    }
+
+    try {
+      await updateProfilePicture({
+        employeeNumber,
+        photoId: profilePictureData.Data.Id.toString(),
+        name: selectedImage.name || 'Profile Picture',
+        content: selectedImage.base64, // ✅ Use base64 directly from useImageSelection
+      }).unwrap();
+      
+      console.log('Profile picture updated successfully');
+      // Clear selected image after successful update
+      clearSelectedImage();
+    } catch (error) {
+      console.error('Failed to update profile picture:', error);
+    }
+  };
+
+  // Update profile picture when image is selected
+  useEffect(() => {
+    if (selectedImage?.base64 && profilePictureData?.Data?.Id) {
+      handleUpdateProfilePicture();
+    }
+  }, [selectedImage?.base64, profilePictureData?.Data?.Id]);
+
   return {
     profilePictureBottomSheetRef,
     selectedImage,
     isSelecting,
+    isUpdatingProfile,
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
@@ -85,5 +127,6 @@ export const useProfileEditScreenLogic = () => {
     handleGalleryPress,
     handleFilesPress,
     handleDrivePress,
+    handleUpdateProfilePicture,
   };
 };
