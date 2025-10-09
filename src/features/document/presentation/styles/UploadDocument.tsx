@@ -6,12 +6,15 @@ import { StyleSheet } from 'react-native';
 export const createUploadDocumentStyles = (colors: ColorScheme) =>
   StyleSheet.create({
     container: {
-      flexGrow: 1,
+      flex: 1,
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
-      paddingVertical: 40,
+      paddingTop: HPX(24),
+    },
+    tipsContainer: {
+      marginVertical: HPX(10),
     },
     tipsTitle: {
-      marginBottom: HPX(8),
+      marginTop: HPX(20),
     },
     tipItem: {
       flexDirection: 'row',

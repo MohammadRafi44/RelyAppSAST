@@ -14,8 +14,12 @@ export { SuccessScreen } from '../../features/auth';
 export {
   DocumentScreen,
   DocumentDetailsScreen,
+  DocumentReviewScreen,
+  AdditionalDocumentPageScreen,
   SalaryCertificateScreen,
   DocumentForm,
   UploadDocument,
 } from '../../features/document';
 export { EmergencyContactsScreen } from '../../features/emergencyContacts';
+export { MyJobScreen } from '../../features/myJob';
+export { SosScreen } from '../../features/sos';

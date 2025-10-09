@@ -5,6 +5,7 @@ import {
   _scaleHeight,
   _scaleFontSize,
   _scaleBorderRadius,
+  HPX,
 } from '@core/config/ui_config';
 import app_fonts from '@core/visuals/app_fonts';
 
@@ -23,11 +24,13 @@ export const createDocumentDetailsStyles = (
       marginTop: _scaleHeight(1),
     },
     content: {
+      flexGrow: 1,
       paddingHorizontal: _scaleWidth(4),
       paddingTop: _scaleHeight(2),
+      marginBottom: HPX(15),
     },
     filesSection: {
-      marginTop: _scaleHeight(2),
+      marginTop: _scaleHeight(4),
     },
     fileItem: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
@@ -91,9 +94,7 @@ export const createDocumentDetailsStyles = (
       height: _scaleWidth(5),
       color: colors.PRIMARY,
     },
-    detailsSection: {
-      marginTop: _scaleHeight(4),
-    },
+    detailsSection: {},
     collectButtonSection: {
       marginTop: _scaleHeight(3),
       marginBottom: _scaleHeight(2),
@@ -198,11 +199,10 @@ export const createDocumentDetailsStyles = (
       opacity: 0.7,
     },
     updateButtonContainer: {
-      paddingHorizontal: _scaleWidth(4),
-      paddingVertical: _scaleHeight(3),
-      backgroundColor: colors.SURFACE_VARIANT,
-      borderTopWidth: 1,
-      borderTopColor: colors.OUTLINE,
+      paddingVertical: HPX(3),
+      flex: 1,
+      justifyContent: 'flex-end',
+      zIndex: -1,
     },
     updateButton: {
       width: '100%',

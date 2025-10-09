@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Text, TextProps, StyleSheet, TextStyle } from 'react-native';
 import { useAppTheme } from '@core/hooks/useAppTheme';
-import { _scaleFontSize } from '@config/ui_config';
 import app_fonts, { ETextVariant, ETextVariantKey } from '@visuals/app_fonts';
 import { FONT } from '@visuals/typography';
 
@@ -24,7 +23,7 @@ interface ThemedTextProps extends TextProps {
  */
 export const ThemedText: React.FC<ThemedTextProps> = ({
   variant = 'onBackground',
-  size=ETextVariant.Size_03_Weight_400,
+  size = ETextVariant.Size_03_Weight_400,
   style,
   overrideTheme = false,
   customColor,

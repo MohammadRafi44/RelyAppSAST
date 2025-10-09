@@ -1,11 +1,13 @@
 import React, { useRef } from 'react';
 import { ScrollView, TouchableOpacity } from 'react-native';
-import { ThemedView, ThemedText, ScreenHeader } from '@core/components';
-import { useAppTheme, useAppLocalization } from '@core/hooks';
+import { ThemedView, ThemedText, PictureBottomSheet } from '@core/components';
+import {
+  useAppTheme,
+  useAppLocalization,
+  useProfileImageSelection,
+} from '@core/hooks';
 import { createProfileEditStyles } from '../styles';
 import { ProfileInfoCard, ProfileDataItem, ProfileAvatar } from '../components';
-import ProfilePictureBottomSheet from '../components/ProfilePictureBottomSheet';
-import { useProfileImageSelection } from '../../hooks/useProfileImageSelection';
 import WrapperScreen from '@component/WrapperScreen';
 import { UserIcon, HealthIcon, MultiUserIcon, EditIcon } from '@assets/svgs';
 import BottomSheet from '@gorhom/bottom-sheet';
@@ -28,17 +30,7 @@ const ProfileEditScreen: React.FC = () => {
     selectFromGallery,
     selectFromFiles,
     selectFromDrive,
-    clearSelectedImage,
   } = useProfileImageSelection();
-
-  const handleBackPress = () => {
-    console.log('Back pressed');
-    // Navigation.goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
-  };
 
   const handlePersonalDetailsPress = () => {
     console.log('Personal details pressed');
@@ -141,7 +133,10 @@ const ProfileEditScreen: React.FC = () => {
             style={styles.sectionContainer}
             overrideTheme
           >
-            <ThemedText style={styles.sectionTitle} size={ETextVariant.Size_04_Weight_500}>
+            <ThemedText
+              style={styles.sectionTitle}
+              size={ETextVariant.Size_04_Weight_500}
+            >
               {t('profile.edit.idAndContact', 'ID and contact information')}
             </ThemedText>
             <ProfileInfoCard
@@ -157,7 +152,10 @@ const ProfileEditScreen: React.FC = () => {
             style={styles.sectionContainer}
             overrideTheme
           >
-            <ThemedText style={styles.sectionTitle} size={ETextVariant.Size_04_Weight_500}>
+            <ThemedText
+              style={styles.sectionTitle}
+              size={ETextVariant.Size_04_Weight_500}
+            >
               {t('profile.edit.myData', 'My data')}
             </ThemedText>
 
@@ -211,7 +209,7 @@ const ProfileEditScreen: React.FC = () => {
             {/* Profile Picture Selection Bottom Sheet */}
           </ThemedView>
         </ThemedView>
-        <ProfilePictureBottomSheet
+        <PictureBottomSheet
           bottomSheetRef={profilePictureBottomSheetRef as any}
           onCameraPress={handleCameraPress}
           onGalleryPress={handleGalleryPress}

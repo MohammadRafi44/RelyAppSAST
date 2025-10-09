@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 export const createSectionListBlockStyles = (colors: ColorScheme) =>
   StyleSheet.create({
     sectionTitle: {
-      marginBottom: HPX(12),
+      marginVertical: HPX(12),
     },
     separator: {
       height: WPX(8),

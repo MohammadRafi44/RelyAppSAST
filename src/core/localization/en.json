@@ -337,43 +337,85 @@
       "mobileNumberRequired": "Mobile number is required",
       "mobileNumberInvalid": "Invalid number. Please enter a valid number.",
       "relationshipRequired": "Relationship status is required"
-    },
-    "uploadDocument": {
-      "title": "Please upload your document",
-      "tipsTitle": "Some tips",
-      "tips": {
-        "tip1": "Take a photo of the document in a well-lit area ideally using natural light",
-        "tip2": "Place the document flat against a neutral background to avoid shadows or reflections",
-        "tip3": "Ensure the entire document is visible and in focus for a clear image"
-      },
-      "button": "Upload Document"
-    },
-    "uploadForm": {
-      "title": "Please complete your data",
-      "subtitle": "Fill in the form with the data that is displayed on your passport.",
-      "fields": {
-        "passportNumber": {
-          "label": "Passport Number",
-          "placeholder": "Enter your passport number"
-        },
-        "country": {
-          "label": "Country",
-          "placeholder": "Enter your country"
-        },
-        "placeOfBirth": {
-          "label": "Place of birth",
-          "placeholder": "Enter your place of birth"
-        },
-        "issueDate": {
-          "label": "Issue Date",
-          "placeholder": "DD/MM/YYYY"
-        },
-        "expirationDate": {
-          "label": "Expiration date",
-          "placeholder": "DD/MM/YYYY"
-        }
-      },
-      "button": "Submit for review"
     }
+  },
+  "bottomNavigation": {
+    "home": "Home",
+    "myJob": "My Job",
+    "sos": "SOS",
+    "myProfile": "My Profile"
+  },
+  "uploadDocument": {
+    "title": "Please upload your document",
+    "tipsTitle": "Some tips",
+    "tips": {
+      "tip1": "Take a photo of the document in a well-lit area ideally using natural light",
+      "tip2": "Place the document flat against a neutral background to avoid shadows or reflections",
+      "tip3": "Ensure the entire document is visible and in focus for a clear image"
+    },
+    "button": "Upload Document"
+  },
+  "documentReview": {
+    "title": "Document Review",
+    "question": "Is it displayed correctly?",
+    "subtitle": "Please make sure that everything is legible, and that there are no glare issues in the document.",
+    "noImageText": "No image available",
+    "confirmButton": "Yes, it is correct",
+    "retakeButton": "Retake photo",
+    "successTitle": "Success",
+    "successMessage": "Document has been confirmed and saved successfully!",
+    "errorTitle": "Error",
+    "errorMessage": "Failed to confirm document. Please try again.",
+    "noImageError": "No image to confirm"
+  },
+  "uploadForm": {
+    "title": "Please complete your data",
+    "subtitle": "Fill in the form with the data that is displayed on your passport.",
+    "fields": {
+      "passportNumber": {
+        "label": "Passport Number",
+        "placeholder": "Enter your passport number"
+      },
+      "country": {
+        "label": "Country",
+        "placeholder": "Enter your country"
+      },
+      "placeOfBirth": {
+        "label": "Place of birth",
+        "placeholder": "Enter your place of birth"
+      },
+      "issueDate": {
+        "label": "Issue Date",
+        "placeholder": "DD/MM/YYYY"
+      },
+      "expirationDate": {
+        "label": "Expiration date",
+        "placeholder": "DD/MM/YYYY"
+      }
+    },
+    "button": "Submit for review"
+  },
+  "additionalDocumentPage": {
+    "title": "Please upload additional page of your document",
+    "tipsTitle": "Some tips",
+    "tips": {
+      "tip1": "Take photo of the document in a well-lit area ideally using natural light",
+      "tip2": "Place the document flat against a neutral background to avoid shadows or reflections",
+      "tip3": "Ensure the entire document is visible and in focus for a clear image"
+    },
+    "previewTitle": "Captured pages",
+    "previewSubtitle": "Review your captured document pages",
+    "uploadBackPageButton": "Upload back page",
+    "finishUploadButton": "Finish Upload",
+    "successTitle": "Success",
+    "successMessage": "All document pages have been uploaded successfully!",
+    "errorTitle": "Error",
+    "errorMessage": "Failed to upload document pages. Please try again.",
+    "noImagesError": "No images to upload"
+  },
+  "documentForm": {
+    "submitTitle": "Your document data has been sent for review",
+    "submitMessage": "We will send you a notification when your passport is approved.",
+    "okButton": "OK"
   }
 }

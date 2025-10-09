@@ -34,12 +34,16 @@ import GalleryIcon from '../svgs/GalleryIcon.svg';
 import CameraIcon from '../svgs/CameraIcon.svg';
 import PaperClipIcon from '../svgs/PaperClipIcon.svg';
 import DriveIcon from '../svgs/DriveIcon.svg';
+import HomeIcon from '../svgs/HomeIcon.svg';
+import WarningIcon from '../svgs/WarningIcon.svg';
 import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
 import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
-import ErrorIcon from '../svgs/ErrorIcon.svg';  
+import ErrorIcon from '../svgs/ErrorIcon.svg';
 
 
 export {
+  HomeIcon,
+  WarningIcon,
   GalleryIcon,
   CameraIcon,
   PaperClipIcon,

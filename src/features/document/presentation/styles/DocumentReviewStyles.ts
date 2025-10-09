@@ -1,0 +1,80 @@
+import { StyleSheet } from 'react-native';
+import { ColorScheme } from '@core/visuals/colors';
+import { HPX, WPX } from '@core/config/ui_config';
+import app_fonts from '@core/visuals/app_fonts';
+import { SPACE } from '@utils/designConstants';
+
+export const createDocumentReviewStyles = (
+  colors: ColorScheme,
+  isRTL: boolean = false,
+) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+    },
+    content: {
+      flexGrow: 1,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      paddingTop: HPX(2),
+    },
+    mainContent: {
+      flex: 1,
+    },
+    questionSection: {
+      marginTop: HPX(8),
+      marginBottom: HPX(6),
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+    },
+    questionTitle: {
+      textAlign: isRTL ? 'right' : 'left',
+      marginBottom: HPX(4),
+    },
+    questionSubtitle: {
+      fontFamily: app_fonts.regular,
+      textAlign: isRTL ? 'right' : 'left',
+      opacity: 0.8,
+      marginVertical: HPX(6),
+    },
+    imageSection: {
+      borderRadius: WPX(10),
+      overflow: 'hidden',
+      backgroundColor: colors.SURFACE,
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
+    documentImage: {
+      width: '100%',
+      height: HPX(400),
+      backgroundColor: colors.BACKGROUND,
+    },
+    noImageContainer: {
+      height: HPX(50),
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
+    noImageText: {
+      fontFamily: app_fonts.medium,
+    },
+    actionButtonsContainer: {
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
+    confirmButton: {
+      width: '100%',
+      marginBottom: HPX(12),
+      backgroundColor: colors.PRIMARY,
+    },
+    processingButton: {
+      opacity: 0.6,
+    },
+    retakeButton: {
+      width: '100%',
+      paddingVertical: HPX(2),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    retakeButtonText: {
+      marginBottom: HPX(15),
+      color: colors.PRIMARY,
+    },
+  });

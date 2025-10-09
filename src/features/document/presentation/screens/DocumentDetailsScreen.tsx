@@ -3,9 +3,9 @@ import { ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { ScreenHeader } from '@core/components/ScreenHeader';
 import {
   ThemedText,
-  ThemedOutlineButton,
   ThemedView,
   ThemedButton,
+  PictureBottomSheet,
   FileItem,
 } from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
@@ -60,16 +60,20 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
     styles,
     colors,
     handleBackPress,
-    handleCollectButton,
-    handleUpdateDocument,
     isDocumentNotFound,
-    collectButton,
     employeeRecord,
     downloadDocument,
     isDownloading,
     isApiLoading,
     apiError,
+    isSelecting,
+    documentUpdateBottomSheetRef,
+    handleUpdateDocumentPress,
+    handleCameraPress,
+    handleGalleryPress,
+    handleFilesPress,
   } = useDocumentDetailsScreenLogic({ route });
+
   // Get the appropriate icon for this document type
   const DocumentIcon = getDocumentIcon(
     documentData?.title || 'Work Permit',
@@ -184,11 +188,9 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
               >
                 {record.Attachments?.map(
                   (attachment: any, attachmentIndex: number) => (
-                    <FileItem
+                    <TouchableOpacity
                       key={`${recordIndex}-${attachmentIndex}`}
-                      fileName={attachment.Name || `Document ${attachmentIndex + 1}`}
-                      description={attachment.Description}
-                      icon={DocumentIcon}
+                      style={styles.fileItem}
                       onPress={() =>
                         downloadDocument(
                           record.RecordId,
@@ -196,26 +198,39 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                           false, // isForPreview = false for actual download
                         )
                       }
-                      onDownloadPress={() =>
-                        downloadDocument(
-                          record.RecordId,
-                          attachment.UniqueAttchmentId,
-                          false, // isForPreview = false for actual download
-                        )
-                      }
-                      isDownloading={isDownloading}
+                      activeOpacity={0.7}
                       disabled={isDownloading}
-                      styles={{
-                        fileItem: styles.fileItem,
-                        fileInfo: styles.fileInfo,
-                        fileIcon: styles.fileIcon,
-                        textColumn: styles.textColumn,
-                        fileName: styles.fileName,
-                        fileDate: styles.fileDate,
-                        fileDescription: styles.fileDescription,
-                        downloadButton: styles.downloadButton,
-                      }}
-                    />
+                    >
+                      <ThemedView style={styles.fileInfo}>
+                        <ThemedView style={styles.fileIcon}>
+                          <DocumentIcon color={colors.ON_SURFACE_VARIANT} />
+                        </ThemedView>
+                        <ThemedText variant="onSurface" style={styles.fileName}>
+                          {attachment.Name || `Document ${attachmentIndex + 1}`}
+                        </ThemedText>
+                      </ThemedView>
+                      <TouchableOpacity
+                        style={styles.downloadButton}
+                        onPress={() =>
+                          downloadDocument(
+                            record.RecordId,
+                            attachment.UniqueAttchmentId,
+                            false, // isForPreview = false for actual download
+                          )
+                        }
+                        activeOpacity={0.7}
+                        disabled={isDownloading}
+                      >
+                        {isDownloading ? (
+                          <ActivityIndicator
+                            size="small"
+                            color={colors.PRIMARY}
+                          />
+                        ) : (
+                          <DownloadIcon color={colors.PRIMARY} />
+                        )}
+                      </TouchableOpacity>
+                    </TouchableOpacity>
                   ),
                 )}
               </ThemedView>
@@ -224,7 +239,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
         </ThemedView>
 
         {/* Collect Button Section - Only show if collectButton exists and is visible */}
-        {collectButton && collectButton.isVisible && (
+        {/* {collectButton && collectButton.isVisible && (
           <ThemedView style={styles.collectButtonSection} overrideTheme>
             <ThemedOutlineButton
               text={collectButton.text}
@@ -233,7 +248,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
               onPress={handleCollectButton}
             />
           </ThemedView>
-        )}
+        )} */}
 
         {/* Document Details Section - Render real API data */}
         <ThemedView style={styles.detailsSection} overrideTheme>
@@ -343,16 +358,24 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
             ),
           )}
         </ThemedView>
-      </ScrollView>
-
-      {/* Update Document Button - Fixed at Bottom */}
-      <ThemedView style={styles.updateButtonContainer} overrideTheme>
-        <ThemedButton
-          text="Update Document"
-          onPress={handleUpdateDocument}
-          style={styles.updateButton}
+        {/* Document Update Selection Bottom Sheet - Outside ScrollView */}
+        <PictureBottomSheet
+          bottomSheetRef={documentUpdateBottomSheetRef}
+          onCameraPress={handleCameraPress}
+          onGalleryPress={handleGalleryPress}
+          onFilesPress={handleFilesPress}
+          onDrivePress={() => null}
+          isSelecting={isSelecting}
         />
-      </ThemedView>
+        {/* Update Document Button - Fixed at Bottom */}
+        <ThemedView style={styles.updateButtonContainer} overrideTheme>
+          <ThemedButton
+            text="Update Document"
+            onPress={handleUpdateDocumentPress}
+            style={styles.updateButton}
+          />
+        </ThemedView>
+      </ScrollView>
     </WrapperScreen>
   );
 };
