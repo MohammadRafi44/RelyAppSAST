@@ -49,7 +49,6 @@ export const DocumentScreen: React.FC = () => {
         <ScreenHeader
           title={t('myDocuments.title')}
           onBackPress={handleBackPress}
-          titleStyle={styles.titleStyle}
         />
         <FlatList
           data={sections}

@@ -13,10 +13,7 @@ export const createDocumentStyles = (colors: ColorScheme) =>
     separator: {
       height: HPX(22),
     },
-    titleStyle: {
-      marginBottom: HPX(12),
-      textAlign: 'left',
-    },
+
     warningBox: {
       height: HPX(84),
       borderWidth: 1,

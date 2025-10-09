@@ -77,8 +77,7 @@ const createScreenHeaderStyles = (colors: ColorScheme, isRTL: boolean) => {
       color: colors.ON_BACKGROUND,
     },
     titleStyle: {
-      marginTop: HPX(20),
-      marginLeft: WPX(16),
+      marginTop: HPX(15),
     },
   });
 };
