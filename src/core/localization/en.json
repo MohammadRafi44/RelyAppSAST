@@ -239,9 +239,16 @@
     "title": "Salary certificate",
     "emptyState": "No salary certificate has been generated",
     "generateButton": "Generate document",
+    "generateNewCertificate": "Generate new certificate",
     "generating": "Generating...",
-    "generatedSuccessfully": "Salary certificate generated successfully",
-    "generationFailed": "Failed to generate salary certificate"
+    "generatedSuccessfully": "Your salary certificate has been generate with success!",
+    "generationFailed": "It was impossible to generate your certificate. Try again later.",
+    "bottomSheet": {
+      "title": "Enter the company name to generate your certificate",
+      "companyNameLabel": "Company Name",
+      "companyNamePlaceholder": "Enter the recipient company name",
+      "generateButton": "Generate certificate"
+    }
   },
   "myDocuments": {
     "title": "My documents",

@@ -19,6 +19,7 @@ import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
+import { navigate } from '@routes/navigation_handler';
 
 const ItemSeparator = ({ styles }: { styles: any }) => (
   <ThemedView style={styles.separator} overrideTheme />

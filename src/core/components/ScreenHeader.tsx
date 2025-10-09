@@ -1,3 +1,4 @@
+import { FaqIcon } from '@assets/svgs';
 import { ThemedText, ThemedView } from '@core/components';
 import { _scaleFontSize, _scaleWidth, HPX, WPX } from '@core/config/ui_config';
 import { useAppLocalization, useAppTheme } from '@core/hooks';

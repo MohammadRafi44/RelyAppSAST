@@ -31,7 +31,7 @@ export const baseColors = {
   ACCENT100: '#F0F7FF',
 
   // Success
-  SUCCESS: '#009162',
+  SUCCESS: '#006D4C',
   SUCCESS0: '#07642E',
   SUCCESS10: '#07642E',
   SUCCESS20: '#16A044',

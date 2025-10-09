@@ -13,4 +13,6 @@ export const endPoints = {
     isForPreview: boolean = false,
   ) =>
     `/documents/${documentId}/download/${attachmentId}?isForPreview=${isForPreview}`,
+    CREATE_EMPLOYEE_RECORD: (employeeNumber: string) =>`/${employeeNumber}/documents`,
+
 };

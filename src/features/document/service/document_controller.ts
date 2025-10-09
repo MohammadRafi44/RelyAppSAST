@@ -45,6 +45,26 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
         },
       }),
+
+
+    }),
+
+    createEmployeeRecord: builder.mutation<
+      any,
+      { employeeNumber: string }
+    >({
+      query: ({ employeeNumber }) => ({
+        url: endPoints.CREATE_EMPLOYEE_RECORD(employeeNumber),
+        method: 'POST',
+        body: {
+          RecordType: 'Salary Certificate',
+        },
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache',
+          'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
+        },
+      }),
     }),
   }),
   overrideExisting: true,

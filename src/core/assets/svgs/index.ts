@@ -36,6 +36,10 @@ import PaperClipIcon from '../svgs/PaperClipIcon.svg';
 import DriveIcon from '../svgs/DriveIcon.svg';
 import HomeIcon from '../svgs/HomeIcon.svg';
 import WarningIcon from '../svgs/WarningIcon.svg';
+import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
+import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
+import ErrorIcon from '../svgs/ErrorIcon.svg';
+
 
 export {
   HomeIcon,
@@ -76,4 +80,7 @@ export {
   DocCertificateIcon,
   DocIdIcons,
   CheckIcon,
+  SalaryCertIcon,
+  SuccessGreenIcon,
+  ErrorIcon,
 };
