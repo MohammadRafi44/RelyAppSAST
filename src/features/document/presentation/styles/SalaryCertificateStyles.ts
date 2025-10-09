@@ -171,4 +171,32 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       justifyContent: 'center',
       alignItems: 'center',
     },
+    // Loading screen styles (same as DocumentDetailsScreen)
+    skeletonContainer: {
+      flex: 1,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      marginTop: _scaleHeight(1),
+    },
+    loadingContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: _scaleWidth(6),
+      paddingVertical: _scaleHeight(8),
+    },
+    loadingIndicator: {
+      marginBottom: _scaleHeight(3),
+    },
+    loadingTitle: {
+      fontSize: _scaleFontSize(2.4),
+      fontFamily: app_fonts.medium,
+      textAlign: 'center',
+      marginBottom: _scaleHeight(1),
+    },
+    loadingSubtitle: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.regular,
+      textAlign: 'center',
+      opacity: 0.7,
+    },
   });

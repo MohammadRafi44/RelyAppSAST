@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { goBack } from '@routes/navigation_handler';
 import { createSalaryCertificateStyles } from '../presentation/styles';
+import { useGetEmployeeRecordMutation } from '../service/document_controller';
+import { DocumentType } from '../enums';
 
 interface SalaryCertificateScreenLogicProps {
   route?: {
@@ -23,9 +25,18 @@ interface SalaryCertificateScreenLogic {
   // Handlers
   handleBackPress: () => void;
   handleGenerateDocument: () => void;
+  fetchEmployeeRecord: (
+    employeeNumber: string,
+    recordType: DocumentType,
+  ) => Promise<any>;
 
   // State
   isGenerating: boolean;
+
+  // API State
+  employeeRecord: any;
+  isApiLoading: boolean;
+  apiError: any;
 }
 
 export const useSalaryCertificateScreenLogic = ({
@@ -38,11 +49,36 @@ export const useSalaryCertificateScreenLogic = ({
   // State for document generation
   const [isGenerating, setIsGenerating] = useState(false);
 
+  // API hooks
+  const [
+    getEmployeeRecord,
+    { data: employeeRecord, isLoading: isApiLoading, error: apiError },
+  ] = useGetEmployeeRecordMutation();
+
   // Navigation handlers
   const handleBackPress = () => {
     console.log('Back pressed');
     goBack();
   };
+
+  // API functions
+  const fetchEmployeeRecord = useCallback(
+    async (employeeNumber: string, recordType: string) => {
+      try {
+        const result = await getEmployeeRecord({
+          employeeNumber,
+          recordType: recordType as DocumentType,
+        }).unwrap();
+
+        console.log('✅ Employee record fetched successfully:', result);
+        return result;
+      } catch (error: any) {
+        console.error('❌ Error fetching employee record:', error);
+        throw error;
+      }
+    },
+    [getEmployeeRecord],
+  );
 
   // Document generation handler
   const handleGenerateDocument = async () => {
@@ -75,6 +111,24 @@ export const useSalaryCertificateScreenLogic = ({
     }
   };
 
+  // Auto-fetch employee record on component mount
+  useEffect(() => {
+    const autoFetchRecord = async () => {
+      try {
+        // Auto-fetch the salary certificate record with default employee number
+        await fetchEmployeeRecord('90035700', DocumentType.SALARY_CERTIFICATE);
+        console.log(
+          '✅ Auto-fetch completed for Salary Certificate, Employee: 90035700',
+        );
+      } catch (error: any) {
+        console.error('❌ Auto-fetch failed:', error);
+      }
+    };
+
+    // Call the auto-fetch function
+    autoFetchRecord();
+  }, [fetchEmployeeRecord]);
+
   return {
     // Styles and theme
     styles,
@@ -87,8 +141,14 @@ export const useSalaryCertificateScreenLogic = ({
     // Handlers
     handleBackPress,
     handleGenerateDocument,
+    fetchEmployeeRecord,
 
     // State
     isGenerating,
+
+    // API State
+    employeeRecord,
+    isApiLoading,
+    apiError,
   };
 };

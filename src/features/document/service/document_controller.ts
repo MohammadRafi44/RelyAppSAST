@@ -70,5 +70,8 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useGetEmployeeRecordMutation, useDownloadDocumentMutation } =
-  extendedApi;
+export const { 
+  useGetEmployeeRecordMutation, 
+  useDownloadDocumentMutation,
+  useCreateEmployeeRecordMutation 
+} = extendedApi;

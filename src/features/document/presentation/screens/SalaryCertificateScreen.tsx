@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { ScrollView, View, Text } from 'react-native';
+import React, { useRef, useState, useEffect } from 'react';
+import { ScrollView, View, Text, ActivityIndicator } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ScreenHeader } from '@core/components/ScreenHeader';
@@ -24,8 +24,16 @@ export const SalaryCertificateScreen: React.FC<
   SalaryCertificateScreenProps
 > = ({ route }) => {
   const { colors } = useAppTheme();
-  const { styles, handleBackPress, handleGenerateDocument, isGenerating, t } =
-    useSalaryCertificateScreenLogic({ route });
+  const { 
+    styles, 
+    handleBackPress, 
+    handleGenerateDocument, 
+    isGenerating, 
+    t,
+    employeeRecord,
+    isApiLoading,
+    apiError
+  } = useSalaryCertificateScreenLogic({ route });
 
   // Bottom sheet ref
   const bottomSheetRef = useRef<BottomSheetModal>(null!);
@@ -33,21 +41,15 @@ export const SalaryCertificateScreen: React.FC<
   // State for company name
   const [companyName, setCompanyName] = useState('');
 
-  // Mock data for salary certificates (replace with real API data)
-  const [salaryCertificates, setSalaryCertificates] = useState([
-    {
-      id: '1',
-      fileName: 'Salary Certificate - ABC Company.pdf',
-      companyName: 'ABC Company',
-      generatedDate: '2024-01-15',
-    },
-    {
-      id: '2', 
-      fileName: 'Salary Certificate - XYZ Corp.pdf',
-      companyName: 'XYZ Corp',
-      generatedDate: '2024-01-10',
-    },
-  ]);
+  // Get salary certificates from API data
+  const salaryCertificates = employeeRecord?.Data?.Records?.map((record: any, recordIndex: number) => ({
+    id: record.RecordId || recordIndex.toString(),
+    fileName: record.Attachments?.[0]?.Name || `Salary Certificate ${recordIndex + 1}`,
+    companyName: record.CompanyName || 'Company',
+    generatedDate: record.UpdatedDate ? new Date(record.UpdatedDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
+    recordId: record.RecordId,
+    attachments: record.Attachments || [],
+  })) || [];
 
   // Mock download function
   const handleDownloadCertificate = (certificateId: string) => {
@@ -79,20 +81,13 @@ export const SalaryCertificateScreen: React.FC<
     if (companyName.trim()) {
       console.log('Generating certificate for company:', companyName.trim());
       
-      // Add new certificate to the list
-      const newCertificate = {
-        id: Date.now().toString(),
-        fileName: `Salary Certificate - ${companyName.trim()}.pdf`,
-        description: `Generated on ${new Date().toISOString().split('T')[0]}`,
-        companyName: companyName.trim(),
-        generatedDate: new Date().toISOString().split('T')[0],
-      };
+      // TODO: Implement actual certificate generation API call
+      // After successful generation, the data will be automatically fetched
+      // from the API and displayed in the list
       
-      setSalaryCertificates(prev => [newCertificate, ...prev]);
-      // bottomSheetRef.current?.snapToIndex(-1);
-      bottomSheetRef.current?.close()
+      bottomSheetRef.current?.close();
       setCompanyName(''); // Reset form
-      showToast('error', t('salaryCertificate.generationFailed'));
+      showToast('success',  t('salaryCertificate.generatedSuccessfully'));
     }
   };
 
@@ -101,6 +96,64 @@ export const SalaryCertificateScreen: React.FC<
     bottomSheetRef.current?.snapToIndex(-1);
     setCompanyName(''); // Reset form
   };
+
+  // Show success toast when data is loaded successfully
+  // useEffect(() => {
+  //   if (!isApiLoading && !apiError && employeeRecord?.Data?.Records && employeeRecord.Data.Records.length > 0) {
+  //     showToast('success', t('salaryCertificate.generatedSuccessfully'));
+  //   }
+  // }, [isApiLoading, apiError, employeeRecord]);
+
+
+  // Handle loading state with activity loader
+  if (isApiLoading) {
+    return (
+      <WrapperScreen style={styles.skeletonContainer}>
+        <ScreenHeader
+          onBackPress={handleBackPress}
+          title={t('salaryCertificate.title')}
+        />
+        <ThemedView style={styles.loadingContainer} overrideTheme>
+          <ActivityIndicator
+            size="large"
+            color={colors.PRIMARY}
+            style={styles.loadingIndicator}
+          />
+          <ThemedText variant="onSurface" style={styles.loadingTitle}>
+            Loading salary certificates...
+          </ThemedText>
+          <ThemedText variant="onSurfaceVariant" style={styles.loadingSubtitle}>
+            Please wait while we fetch your documents
+          </ThemedText>
+        </ThemedView>
+      </WrapperScreen>
+    );
+  }
+
+  // Handle API error state - show toast instead of UI
+  if (apiError) {
+    showToast('error', t('salaryCertificate.generationFailed'));
+  }
+
+  // Handle no records case
+  if (
+    !employeeRecord?.Data?.Records ||
+    employeeRecord.Data.Records.length === 0
+  ) {
+    return (
+      <WrapperScreen style={styles.skeletonContainer}>
+        <ScreenHeader
+          onBackPress={handleBackPress}
+          title={t('salaryCertificate.title')}
+        />
+        <ThemedView style={styles.emptyStateContainer} overrideTheme>
+          <ThemedText variant="onSurfaceVariant" style={styles.emptyStateText}>
+          {t('salaryCertificate.emptyState')}
+          </ThemedText>
+        </ThemedView>
+      </WrapperScreen>
+    );
+  }
 
   return (
     <WrapperScreen>
@@ -115,39 +168,32 @@ export const SalaryCertificateScreen: React.FC<
             title={t('salaryCertificate.title')}
           />
 
-          {/* Conditional Rendering: FileItems or Empty State */}
-          {salaryCertificates.length > 0 ? (
-            <ThemedView style={styles.filesSection} overrideTheme>
-              {salaryCertificates.map((certificate) => (
-                <FileItem
-                  key={certificate.id}
-                  fileName={certificate.fileName}
-                  date={certificate.generatedDate}
-                  icon={SalaryCertIcon}
-                  onPress={() => handlePreviewCertificate(certificate.id)}
-                  onDownloadPress={() => handleDownloadCertificate(certificate.id)}
-                  isDownloading={false} // You can add loading state per certificate
-                  disabled={false}
-                  styles={{
-                    fileItem: styles.fileItem,
-                    fileInfo: styles.fileInfo,
-                    fileIcon: styles.fileIcon,
-                    textColumn: styles.textColumn,
-                    fileName: styles.fileName,
-                    fileDate: styles.fileDate,
-                    fileDescription: styles.fileDescription,
-                    downloadButton: styles.downloadButton,
-                  }}
-                />
-              ))}
-            </ThemedView>
-          ) : (
-            <ThemedView style={styles.emptyStateContainer}>
-              <ThemedText variant="onSurfaceVariant" style={styles.emptyStateText}>
-                {t('salaryCertificate.emptyState')}
-              </ThemedText>
-            </ThemedView>
-          )}
+          {/* Document Files Section - Render real API data */}
+          <ThemedView style={styles.filesSection} overrideTheme>
+            {salaryCertificates.map((certificate: any) => (
+              <FileItem
+                key={certificate.id}
+                fileName={certificate.fileName}
+                date={certificate.generatedDate}
+                description={certificate.companyName}
+                icon={SalaryCertIcon}
+                onPress={() => handlePreviewCertificate(certificate.id)}
+                onDownloadPress={() => handleDownloadCertificate(certificate.id)}
+                isDownloading={false} // You can add loading state per certificate
+                disabled={false}
+                styles={{
+                  fileItem: styles.fileItem,
+                  fileInfo: styles.fileInfo,
+                  fileIcon: styles.fileIcon,
+                  textColumn: styles.textColumn,
+                  fileName: styles.fileName,
+                  fileDate: styles.fileDate,
+                  fileDescription: styles.fileDescription,
+                  downloadButton: styles.downloadButton,
+                }}
+              />
+            ))}
+          </ThemedView>
         </ScrollView>
         {/* Generate Document Button - Fixed at Bottom */}
         <ThemedView style={styles.bottomButtonContainer}>
