@@ -11,6 +11,7 @@ import CommonBottomSheet from '@component/CommonBottomSheet';
 import { useAppTheme } from '@core/hooks';
 import { _scaleWidth } from '@core/config/ui_config';
 import { showToast } from '@utils/toastService';
+import { handleFileDownload } from '../../utils/fileDownloadUtils';
 
 interface SalaryCertificateScreenProps {
   route?: {
@@ -24,15 +25,17 @@ export const SalaryCertificateScreen: React.FC<
   SalaryCertificateScreenProps
 > = ({ route }) => {
   const { colors } = useAppTheme();
-  const { 
-    styles, 
-    handleBackPress, 
-    handleGenerateDocument, 
-    isGenerating, 
+  const {
+    styles,
+    handleBackPress,
+    handleGenerateDocument,
+    isGenerating,
     t,
     employeeRecord,
     isApiLoading,
-    apiError
+    apiError,
+    downloadDocument,
+    isDownloading
   } = useSalaryCertificateScreenLogic({ route });
 
   // Bottom sheet ref
@@ -51,24 +54,26 @@ export const SalaryCertificateScreen: React.FC<
     attachments: record.Attachments || [],
   })) || [];
 
-  // Mock download function
-  const handleDownloadCertificate = (certificateId: string) => {
-    console.log('Downloading certificate:', certificateId);
-    // TODO: Implement actual download logic
+  // Download function using real API
+  const handleDownloadCertificate = async (recordId: string, attachmentId: string) => {
+    console.log('Downloading certificate:', recordId, attachmentId);
+    try {
+      const result = await downloadDocument(recordId, attachmentId, false); // isForPreview = false for actual download
+      
+      if (result?.success && result?.data) {
+        const downloadSuccess = await handleFileDownload(result, `salary_certificate_${recordId}.pdf`);
+        if (downloadSuccess) {
+          showToast('success', t('salaryCertificate.certificateDownloadedSuccessfully'));
+        }
+      } else {
+        showToast('error', t('salaryCertificate.generationFailed'));
+      }
+    } catch (error) {
+      console.error('Download error:', error);
+      showToast('error', t('salaryCertificate.generationFailed'));
+    }
   };
 
-  // Mock preview function
-  const handlePreviewCertificate = (certificateId: string) => {
-    console.log('Previewing certificate:', certificateId);
-    // TODO: Implement actual preview logic
-  };
-
-  // Plus icon with rounded border
-  const PlusIcon = () => (
-    <View style={styles.plusIconContainer}>
-      <Icon name="add" size={16} color="#FFFFFF" />
-    </View>
-  );
 
   // Handle button press - open bottom sheet
   const handleButtonPress = () => {
@@ -80,29 +85,16 @@ export const SalaryCertificateScreen: React.FC<
     handleGenerateDocument();
     if (companyName.trim()) {
       console.log('Generating certificate for company:', companyName.trim());
-      
+
       // TODO: Implement actual certificate generation API call
       // After successful generation, the data will be automatically fetched
       // from the API and displayed in the list
-      
+
       bottomSheetRef.current?.close();
       setCompanyName(''); // Reset form
-      showToast('success',  t('salaryCertificate.generatedSuccessfully'));
+      showToast('success', t('salaryCertificate.generatedSuccessfully'));
     }
   };
-
-  // Handle close bottom sheet
-  const handleCloseSheet = () => {
-    bottomSheetRef.current?.snapToIndex(-1);
-    setCompanyName(''); // Reset form
-  };
-
-  // Show success toast when data is loaded successfully
-  // useEffect(() => {
-  //   if (!isApiLoading && !apiError && employeeRecord?.Data?.Records && employeeRecord.Data.Records.length > 0) {
-  //     showToast('success', t('salaryCertificate.generatedSuccessfully'));
-  //   }
-  // }, [isApiLoading, apiError, employeeRecord]);
 
 
   // Handle loading state with activity loader
@@ -120,10 +112,10 @@ export const SalaryCertificateScreen: React.FC<
             style={styles.loadingIndicator}
           />
           <ThemedText variant="onSurface" style={styles.loadingTitle}>
-            Loading salary certificates...
+            {t('salaryCertificate.loading')}
           </ThemedText>
           <ThemedText variant="onSurfaceVariant" style={styles.loadingSubtitle}>
-            Please wait while we fetch your documents
+            {t('salaryCertificate.pleaseWait')}
           </ThemedText>
         </ThemedView>
       </WrapperScreen>
@@ -146,17 +138,49 @@ export const SalaryCertificateScreen: React.FC<
           onBackPress={handleBackPress}
           title={t('salaryCertificate.title')}
         />
-        <ThemedView style={styles.emptyStateContainer} overrideTheme>
-          <ThemedText variant="onSurfaceVariant" style={styles.emptyStateText}>
-          {t('salaryCertificate.emptyState')}
-          </ThemedText>
-        </ThemedView>
+        <View style={styles.container}>
+          <ScrollView
+            // style={styles.scrollView}
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+          >
+            <ThemedView style={styles.emptyStateContainer} overrideTheme>
+              <ThemedText variant="onSurfaceVariant" style={styles.emptyStateText}>
+                {t('salaryCertificate.emptyState')}
+              </ThemedText>
+            </ThemedView>
+          </ScrollView>
+          {/* Generate Document Button - Fixed at Bottom */}
+          <ThemedView style={styles.bottomButtonContainer}>
+            <ThemedIconButton
+              text={t('salaryCertificate.generateNewCertificate')}
+              onPress={handleButtonPress}
+              icon={
+                <AddIconCircle
+                  width={_scaleWidth(5)}
+                  height={_scaleWidth(5)}
+                  color={colors.ON_PRIMARY}
+                />
+              }
+              style={styles.generateButton}
+            />
+            
+            {/* Debug Button - Only for development */}
+            {/* {__DEV__ && (
+              <ThemedButton
+                text="Show Downloaded Files"
+                onPress={handleShowDownloadedFiles}
+                style={[styles.generateButton, { marginTop: 10, backgroundColor: colors.ERROR }]}
+              />
+            )} */}
+          </ThemedView>
+        </View>
       </WrapperScreen>
     );
   }
 
   return (
-    <WrapperScreen>
+    <WrapperScreen style={styles.skeletonContainer}>
       <View style={styles.container}>
         <ScrollView
           style={styles.scrollView}
@@ -170,17 +194,19 @@ export const SalaryCertificateScreen: React.FC<
 
           {/* Document Files Section - Render real API data */}
           <ThemedView style={styles.filesSection} overrideTheme>
-            {salaryCertificates.map((certificate: any) => (
+            {
+            
+            salaryCertificates.map((certificate: any) => (
               <FileItem
                 key={certificate.id}
                 fileName={certificate.fileName}
                 date={certificate.generatedDate}
                 description={certificate.companyName}
                 icon={SalaryCertIcon}
-                onPress={() => handlePreviewCertificate(certificate.id)}
-                onDownloadPress={() => handleDownloadCertificate(certificate.id)}
-                isDownloading={false} // You can add loading state per certificate
-                disabled={false}
+                onPress={() => handleDownloadCertificate(certificate.recordId, certificate.attachments?.[0]?.UniqueAttchmentId)}
+                onDownloadPress={() => handleDownloadCertificate(certificate.recordId, certificate.attachments?.[0]?.UniqueAttchmentId)}
+                isDownloading={isDownloading}
+                disabled={isDownloading}
                 styles={{
                   fileItem: styles.fileItem,
                   fileInfo: styles.fileInfo,
@@ -192,7 +218,8 @@ export const SalaryCertificateScreen: React.FC<
                   downloadButton: styles.downloadButton,
                 }}
               />
-            ))}
+            ))
+            }
           </ThemedView>
         </ScrollView>
         {/* Generate Document Button - Fixed at Bottom */}
@@ -200,8 +227,6 @@ export const SalaryCertificateScreen: React.FC<
           <ThemedIconButton
             text={t('salaryCertificate.generateNewCertificate')}
             onPress={handleButtonPress}
-            // isLoading={isGenerating}
-            // loadingText={t('salaryCertificate.generating')}
             icon={
               <AddIconCircle
                 width={_scaleWidth(5)}
@@ -211,8 +236,17 @@ export const SalaryCertificateScreen: React.FC<
             }
             style={styles.generateButton}
           />
+          
+          {/* Debug Button - Only for development */}
+          {/* {__DEV__ && (
+            <ThemedButton
+              text="Show Downloaded Files"
+              onPress={handleShowDownloadedFiles}
+              style={[styles.generateButton, { marginTop: 10, backgroundColor: colors.SURFACE_VARIANT }]}
+            />
+          )} */}
         </ThemedView>
-      </View> 
+      </View>
 
       {/* Bottom Sheet */}
       <CommonBottomSheet
@@ -229,7 +263,7 @@ export const SalaryCertificateScreen: React.FC<
         isGenerating={isGenerating}
         loadingText={t('salaryCertificate.generating')}
       />
-        
+
     </WrapperScreen>
   );
 };

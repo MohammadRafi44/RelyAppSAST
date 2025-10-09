@@ -44,9 +44,35 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           'Cache-Control': 'no-cache',
           'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
         },
+        responseHandler: async (response) => {
+          // Handle binary response for file downloads
+          const contentType = response.headers.get('content-type');
+          console.log('📄 Response content type:', contentType);
+          
+          if (contentType?.includes('application/pdf') || 
+              contentType?.includes('application/octet-stream') ||
+              contentType?.includes('application/') ||
+              contentType?.includes('image/') ||
+              contentType?.includes('text/')) {
+            // For binary files, return the blob
+            const blob = await response.blob();
+            return {
+              success: true,
+              data: blob,
+              contentType: contentType,
+              fileName: `document_${documentId}_${attachmentId}.${contentType?.includes('image/') ? 'jpg' : 'pdf'}`,
+            };
+          } else {
+            // For JSON responses, parse normally
+            const text = await response.text();
+            try {
+              return JSON.parse(text);
+            } catch {
+              return { success: true, data: text };
+            }
+          }
+        },
       }),
-
-
     }),
 
     createEmployeeRecord: builder.mutation<

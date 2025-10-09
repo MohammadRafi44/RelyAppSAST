@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { goBack } from '@routes/navigation_handler';
 import { createSalaryCertificateStyles } from '../presentation/styles';
-import { useGetEmployeeRecordMutation } from '../service/document_controller';
+import { useGetEmployeeRecordMutation, useDownloadDocumentMutation } from '../service/document_controller';
 import { DocumentType } from '../enums';
 
 interface SalaryCertificateScreenLogicProps {
@@ -29,6 +29,11 @@ interface SalaryCertificateScreenLogic {
     employeeNumber: string,
     recordType: DocumentType,
   ) => Promise<any>;
+  downloadDocument: (
+    recordId: string,
+    attachmentId: string,
+    isForPreview: boolean,
+  ) => Promise<any>;
 
   // State
   isGenerating: boolean;
@@ -37,6 +42,10 @@ interface SalaryCertificateScreenLogic {
   employeeRecord: any;
   isApiLoading: boolean;
   apiError: any;
+
+  // Download State
+  isDownloading: boolean;
+  downloadError: any;
 }
 
 export const useSalaryCertificateScreenLogic = ({
@@ -54,6 +63,10 @@ export const useSalaryCertificateScreenLogic = ({
     getEmployeeRecord,
     { data: employeeRecord, isLoading: isApiLoading, error: apiError },
   ] = useGetEmployeeRecordMutation();
+  const [
+    downloadDocumentMutation,
+    { isLoading: isDownloading, error: downloadError },
+  ] = useDownloadDocumentMutation();
 
   // Navigation handlers
   const handleBackPress = () => {
@@ -78,6 +91,35 @@ export const useSalaryCertificateScreenLogic = ({
       }
     },
     [getEmployeeRecord],
+  );
+
+  const downloadDocument = useCallback(
+    async (
+      recordId: string,
+      attachmentId: string,
+      isForPreview: boolean = false,
+    ) => {
+      console.log('📥 Downloading document:', {
+        recordId,
+        attachmentId,
+        isForPreview,
+      });
+
+      try {
+        const result = await downloadDocumentMutation({
+          documentId: recordId,
+          attachmentId: attachmentId,
+          isForPreview: isForPreview,
+        }).unwrap();
+
+        console.log('✅ Document downloaded successfully:', result);
+        return result;
+      } catch (error: any) {
+        console.error('❌ Error downloading document:', error);
+        throw error;
+      }
+    },
+    [downloadDocumentMutation],
   );
 
   // Document generation handler
@@ -142,6 +184,7 @@ export const useSalaryCertificateScreenLogic = ({
     handleBackPress,
     handleGenerateDocument,
     fetchEmployeeRecord,
+    downloadDocument,
 
     // State
     isGenerating,
@@ -150,5 +193,9 @@ export const useSalaryCertificateScreenLogic = ({
     employeeRecord,
     isApiLoading,
     apiError,
+
+    // Download State
+    isDownloading,
+    downloadError,
   };
 };

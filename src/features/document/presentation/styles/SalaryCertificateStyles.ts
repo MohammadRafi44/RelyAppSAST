@@ -23,7 +23,6 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       backgroundColor: colors.SURFACE_VARIANT,
     },
     content: {
-      paddingHorizontal: _scaleWidth(4),
       paddingTop: _scaleHeight(2),
       flexGrow: 1,
     },
@@ -38,6 +37,7 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       fontSize: _scaleFontSize(2),
       fontFamily: app_fonts.regular,
       textAlign: 'center',
+      color: colors.GRAY,
       lineHeight: _scaleFontSize(3),
     },
     bottomButtonContainer: {
