@@ -258,6 +258,61 @@
       "companyNameLabel": "اسم الشركة",
       "companyNamePlaceholder": "أدخل اسم الشركة المستلمة",
       "generateButton": "إنشاء الشهادة"
+    },
+    "certificateDownloadedSuccessfully": "تم تحميل الشهادة بنجاح",
+    "loading": "جاري تحميل الشهادات...",
+    "pleaseWait": "يرجى الإنتظار في حين نقوم بجلب الشهادات الخاصة بك"
+  },
+  "myDocuments": {
+    "title": "المستندات الخاصة بي",
+    "sections": {
+      "documents": "المستندات",
+      "certificates": "الشهادات",
+      "warnings": "التحذيرات"
+    },
+    "documents": {
+      "passport": {
+        "title": "جواز السفر",
+        "subtitle": "12 شهر حتى الانتهاء"
+      },
+      "emiratesId": {
+        "title": "هوية الإمارات",
+        "subtitle": "8 شهر حتى الانتهاء"
+      },
+      "visa": {
+        "title": "التأشيرة",
+        "subtitle": "16 شهر حتى الانتهاء"
+      },
+      "driversLicense": {
+        "title": "رخصة القيادة",
+        "subtitle": "16 شهر حتى الانتهاء"
+      },
+      "documentDownloadedSuccessfully": "تم تحميل المستند بنجاح",
+      "failedToDownloadDocument": "فشل في تحميل المستند",
+      "failedToSaveDocument": "فشل في حفظ المستند",
+      "loadingDocumentDetails": "جاري تحميل تفاصيل المستند...",
+      "pleaseWait": "يرجى الإنتظار في حين نقوم بجلب تفاصيل المستندات الخاصة بك"
+    },
+    "certificates": {
+      "salaryCertificate": {
+        "title": "شهادة الراتب",
+        "subtitle": "Last: May 2025"
+      },
+      "iloe": {
+        "title": "ILOE",
+        "subtitle": "Updated"
+      },
+      "workPermit": {
+        "title": "Work Permit",
+        "subtitle": "2014"
+      }
+    },
+    "warnings": {
+      "noWarning": "You don’t have any warning letter",
+      "passport": {
+        "title": "Passport upload required",
+        "subtitle": "Please upload a high-quality image of your passport."
+      }
     }
   },
   "emergencyContacts": {

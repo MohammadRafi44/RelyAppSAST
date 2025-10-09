@@ -9,6 +9,7 @@ import {
   FileItem,
 } from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
+import { showToast } from '@utils/toastService';
 import {
   DownloadIcon,
   DocPassportIcon,
@@ -19,6 +20,8 @@ import {
   HealthIcon,
 } from '@assets/svgs';
 import { useDocumentDetailsScreenLogic } from '../../hooks';
+import { t } from 'i18next';
+import { handleFileDownload } from '../../utils/fileDownloadUtils';
 
 interface DocumentDetailsScreenProps {
   route?: {
@@ -51,7 +54,33 @@ const getDocumentIcon = (
 
   return iconMap[documentType] || DownloadIcon;
 };
+async function handleDownloadDocument(downloadDocument: (recordId: string, attachmentId: string, isForPreview: boolean) => Promise<any>, record: any, attachment: any) {
+  try {
+    const result = await downloadDocument(
+      record.RecordId,
+      attachment.UniqueAttchmentId,
+      true
+    );
 
+    console.log('📥 Download result:', result);
+
+    if (result?.success && result?.data) {
+      // For preview, we'll just download the file and show success message
+      // The file will be saved and can be opened from the device's file manager
+      // Determine file extension based on content type
+      const fileExtension = result.contentType?.includes('image/') ? 'jpg' : 'pdf';
+      const downloadSuccess = await handleFileDownload(result, `preview_${attachment.Name || 'document'}.${fileExtension}`);
+      if (downloadSuccess) {
+        showToast('success', t('myDocuments.documents.documentDownloadedSuccessfully'));
+      }
+    } else {
+      showToast('error', t('myDocuments.documents.failedToDownloadDocument'));
+    }
+  } catch (error) {
+    console.error('Download error:', error);
+    showToast('error', t('myDocuments.documents.failedToDownloadDocument'));
+  }
+}
 export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
   route,
 }) => {
@@ -95,10 +124,10 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
             style={styles.loadingIndicator}
           />
           <ThemedText variant="onSurface" style={styles.loadingTitle}>
-            Loading document details...
+            {t('myDocuments.documents.loadingDocumentDetails')}
           </ThemedText>
           <ThemedText variant="onSurfaceVariant" style={styles.loadingSubtitle}>
-            Please wait while we fetch your documents
+            {t('myDocuments.documents.pleaseWait')}
           </ThemedText>
         </ThemedView>
       </WrapperScreen>
@@ -192,20 +221,12 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                       key={`${recordIndex}-${attachmentIndex}`}
                       fileName={attachment.Name || `Document ${attachmentIndex + 1}`}
                       icon={DocumentIcon}
-                      onPress={() =>
-                        downloadDocument(
-                          record.RecordId,
-                          attachment.UniqueAttchmentId,
-                          false, // isForPreview = false for actual download
-                        )
-                      }
-                      onDownloadPress={() =>
-                        downloadDocument(
-                          record.RecordId,
-                          attachment.UniqueAttchmentId,
-                          false, // isForPreview = false for actual download
-                        )
-                      }
+                      onPress={async () => {
+                        await handleDownloadDocument(downloadDocument, record, attachment);
+                      }}
+                      onDownloadPress={async () => {
+                        await handleDownloadDocument(downloadDocument, record, attachment);
+                      }}
                       isDownloading={isDownloading}
                       disabled={isDownloading}
                       styles={{
@@ -367,3 +388,5 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
     </WrapperScreen>
   );
 };
+
+
