@@ -14,5 +14,5 @@ export { LanguageToggle } from './LanguageToggle';
 export { ThemedIconButton } from './ThemedIconButton';
 export { BottomSheetModal } from './BottomSheetModal';
 export { ThemeInput } from './ThemInput';
-export { default as PictureBottomSheet } from './ProfilePictureBottomSheet';
+export { default as PictureBottomSheet } from './PictureBottomSheet';
 export { default as FileItem } from './FileItem';
