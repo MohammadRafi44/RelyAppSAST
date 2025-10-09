@@ -1,7 +1,7 @@
 import {
   useAppTheme,
   useAppLocalization,
-  useProfileImageSelection,
+  useImageSelection,
 } from '@core/hooks';
 import { goBack, navigate } from '@routes/navigation_handler';
 import { useCallback, useEffect, useRef } from 'react';
@@ -108,7 +108,7 @@ export const useDocumentDetailsScreenLogic = ({
     selectFromGallery,
     selectFromFiles,
     clearSelectedImage,
-  } = useProfileImageSelection();
+  } = useImageSelection();
   // API hooks
   const [
     getEmployeeRecord,

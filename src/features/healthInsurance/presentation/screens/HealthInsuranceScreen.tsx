@@ -11,39 +11,29 @@ import React from 'react';
 import { ScrollView } from 'react-native';
 import { HealthInsuranceCard } from '../components/HealthInsuranceCard';
 import { createHealthInsuranceStyles } from '../styles/HealthInsuranceStyles';
+import ArrowBack from '@component/ArrowBack';
+import useHealthInsuranceScreenLogic from '../../hooks/useHealthInsuranceScreenLogic';
+import { ETextVariant } from '@visuals/app_fonts';
 
 const HealthInsuranceScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createHealthInsuranceStyles(colors, isRTL);
-
-  const handleBackPress = () => {
-    console.log('Back pressed');
-    // Navigation.goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
-  };
-
-  const handleRequestCorrectionPress = () => {
-    console.log('Request correction pressed');
-  };
+  const { handleRequestCorrectionPress } = useHealthInsuranceScreenLogic();
 
   return (
     <WrapperScreen style={styles.container}>
-      {/* Header */}
-      <ScreenHeader
-        onBackPress={handleBackPress}
-        onHelpPress={handleHelpPress}
-      />
-
       {/* Title and Subtitle */}
       <ThemedView variant="surfaceVariant" style={styles.titleContainer}>
-        <ThemedText style={styles.title}>
+        {/* Header */}
+        <ArrowBack />
+        <ThemedText style={styles.title} size={ETextVariant.Size_07_Weight_500}>
           {t('healthInsurance.title', 'Health insurance')}
         </ThemedText>
-        <ThemedText style={styles.subtitle}>
+        <ThemedText
+          style={styles.subtitle}
+          size={ETextVariant.Size_03_Weight_400}
+        >
           {t(
             'healthInsurance.subtitle',
             'Here is a breakdown of all your insurance data',
@@ -58,7 +48,7 @@ const HealthInsuranceScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* Insurance Data Card */}
-        <ThemedView variant="surfaceVariant" style={styles.cardContainer}>
+        <ThemedView variant="surfaceVariant">
           <HealthInsuranceCard
             providerName={t(
               'healthInsurance.providerValue',
@@ -75,13 +65,7 @@ const HealthInsuranceScreen: React.FC = () => {
         <ThemedButton
           text={t('healthInsurance.requestCorrection', 'Request correction')}
           onPress={handleRequestCorrectionPress}
-          leftComponent={
-            <AddIconCircle
-              width={styles.buttonIconSize.fontSize}
-              height={styles.buttonIconSize.fontSize}
-              color={colors.WHITE}
-            />
-          }
+          leftComponent={<AddIconCircle color={colors.WHITE} />}
         />
       </ThemedView>
     </WrapperScreen>

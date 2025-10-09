@@ -18,7 +18,7 @@ interface ImageSelectionResult {
   size?: number;
 }
 
-interface UseProfileImageSelectionReturn {
+interface UseImageSelectionReturn {
   selectedImage: ImageSelectionResult | null;
   isSelecting: boolean;
   selectFromCamera: () => Promise<void>;
@@ -28,7 +28,7 @@ interface UseProfileImageSelectionReturn {
   clearSelectedImage: () => void;
 }
 
-export const useProfileImageSelection = (): UseProfileImageSelectionReturn => {
+export const useImageSelection = (): UseImageSelectionReturn => {
   const { t } = useAppLocalization();
   const [selectedImage, setSelectedImage] =
     useState<ImageSelectionResult | null>(null);
