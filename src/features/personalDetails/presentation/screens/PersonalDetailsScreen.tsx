@@ -1,49 +1,34 @@
+import { AddIconCircle } from '@assets/svgs';
+import ArrowBack from '@component/ArrowBack';
+import WrapperScreen from '@component/WrapperScreen';
+import { ThemedButton, ThemedText, ThemedView } from '@core/components';
+import { useAppLocalization, useAppTheme } from '@core/hooks';
+import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import { ScrollView } from 'react-native';
-import {
-  ThemedView,
-  ThemedText,
-  ScreenHeader,
-  ThemedButton,
-} from '@core/components';
-import { useAppTheme, useAppLocalization } from '@core/hooks';
-import WrapperScreen from '@component/WrapperScreen';
-import { AddIconCircle } from '@assets/svgs';
-import { createPersonalDetailsStyles } from '../styles/PersonalDetailsStyles';
+import usePersonalDetailsScreenLogic from '../../hooks/usePersonalDetailsScreenLogic';
 import { PersonalDetailsCard } from '../components';
+import { createPersonalDetailsStyles } from '../styles/PersonalDetailsStyles';
 
 const PersonalDetailsScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createPersonalDetailsStyles(colors, isRTL);
-
-  const handleBackPress = () => {
-    console.log('Back pressed');
-    // Navigation.goBack();
-  };
-
-  const handleHelpPress = () => {
-    console.log('Help pressed');
-  };
-
-  const handleRequestCorrectionPress = () => {
-    console.log('Request correction pressed');
-  };
+  const { handleRequestCorrectionPress } = usePersonalDetailsScreenLogic();
 
   return (
     <WrapperScreen style={styles.container}>
-      {/* Header */}
-      <ScreenHeader
-        onBackPress={handleBackPress}
-        onHelpPress={handleHelpPress}
-      />
-
       {/* Title and Subtitle */}
       <ThemedView variant="surfaceVariant" style={styles.titleContainer}>
-        <ThemedText style={styles.title}>
+        {/* Header */}
+        <ArrowBack />
+        <ThemedText style={styles.title} size={ETextVariant.Size_07_Weight_500}>
           {t('personalDetails.title', 'Personal details')}
         </ThemedText>
-        <ThemedText style={styles.subtitle}>
+        <ThemedText
+          style={styles.subtitle}
+          size={ETextVariant.Size_03_Weight_400}
+        >
           {t(
             'personalDetails.subtitle',
             'Here is a breakdown of all your personal data',
@@ -58,7 +43,7 @@ const PersonalDetailsScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
       >
         {/* Personal Details Card */}
-        <ThemedView variant="surfaceVariant" style={styles.cardContainer}>
+        <ThemedView variant="surfaceVariant">
           <PersonalDetailsCard
             title={t('personalDetails.titleValue', 'Mr')}
             firstName={t('personalDetails.firstNameValue', 'Salem')}
@@ -83,13 +68,7 @@ const PersonalDetailsScreen: React.FC = () => {
         <ThemedButton
           text={t('personalDetails.requestCorrection', 'Request correction')}
           onPress={handleRequestCorrectionPress}
-          leftComponent={
-            <AddIconCircle
-              width={styles.buttonIconSize.fontSize}
-              height={styles.buttonIconSize.fontSize}
-              color={colors.WHITE}
-            />
-          }
+          leftComponent={<AddIconCircle color={colors.WHITE} />}
         />
       </ThemedView>
     </WrapperScreen>
