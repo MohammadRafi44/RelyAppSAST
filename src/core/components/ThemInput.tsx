@@ -90,7 +90,7 @@ export const ThemeInput: React.FC<FloatingLabelInputProps> = ({
     <ThemedView style={styles.container} overrideTheme>
       <ThemedView style={styles.inputWrapper} overrideTheme>
         <Animated.Text style={labelStyle}>{label}</Animated.Text>
-        <TextInput
+        <BottomSheetTextInput
           style={inputStyle}
           value={value}
           onChangeText={onChangeText}

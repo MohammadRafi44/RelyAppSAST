@@ -37,8 +37,16 @@ import DriveIcon from '@assets/svgs/DriveIcon.svg';
 import AvatarIcon from '@assets/svgs/AvatarIcon.svg';
 import TechnicalErrorIcon from '@assets/svgs/TechnicalErrorIcon.svg';
 import NetworkErrorIcon from '@assets/svgs/NetworkErrorIcon.svg';
+import HomeIcon from '../svgs/HomeIcon.svg';
+import WarningIcon from '../svgs/WarningIcon.svg';
+import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
+import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
+import ErrorIcon from '../svgs/ErrorIcon.svg';
+
 
 export {
+  HomeIcon,
+  WarningIcon,
   GalleryIcon,
   CameraIcon,
   PaperClipIcon,
@@ -78,4 +86,7 @@ export {
   AvatarIcon,
   TechnicalErrorIcon,
   NetworkErrorIcon,
+  SalaryCertIcon,
+  SuccessGreenIcon,
+  ErrorIcon,
 };

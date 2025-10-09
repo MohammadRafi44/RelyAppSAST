@@ -1,0 +1,1 @@
+export { default as SosScreen } from './presentation/screens/SosScreen';

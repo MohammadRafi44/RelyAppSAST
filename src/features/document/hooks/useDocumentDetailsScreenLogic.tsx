@@ -1,6 +1,11 @@
-import { useAppTheme, useAppLocalization } from '@core/hooks';
-import { goBack } from '@routes/navigation_handler';
-import { useCallback, useEffect } from 'react';
+import {
+  useAppTheme,
+  useAppLocalization,
+  useImageSelection,
+} from '@core/hooks';
+import { goBack, navigate } from '@routes/navigation_handler';
+import { useCallback, useEffect, useRef } from 'react';
+import BottomSheet from '@gorhom/bottom-sheet';
 import {
   documentDetailsData,
   getDocumentKey,
@@ -12,8 +17,9 @@ import { DocumentType } from '../enums';
 import {
   useGetEmployeeRecordMutation,
   useDownloadDocumentMutation,
-} from '../presentation/service/document_controller';
+} from '../service/document_controller';
 import { extractDocumentIds } from '../utils/documentUtils';
+import routes from '@routes/routes';
 
 interface DocumentDetailsScreenLogicProps {
   route?: {
@@ -36,7 +42,6 @@ interface DocumentDetailsScreenLogic {
   // Handlers
   handleBackPress: () => void;
   handleCollectButton: () => void;
-  handleUpdateDocument: () => void;
   fetchEmployeeRecord: (
     employeeNumber: string,
     recordType: DocumentType,
@@ -69,6 +74,21 @@ interface DocumentDetailsScreenLogic {
   // Download State
   isDownloading: boolean;
   downloadError: any;
+
+  // Image Selection State
+  selectedImage: any;
+  isSelecting: boolean;
+  clearSelectedImage: () => void;
+  selectFromCamera: () => Promise<void>;
+  selectFromGallery: () => Promise<void>;
+  selectFromFiles: () => Promise<void>;
+
+  // Bottom Sheet State
+  documentUpdateBottomSheetRef: React.RefObject<BottomSheet | null>;
+  handleUpdateDocumentPress: () => void;
+  handleCameraPress: () => Promise<void>;
+  handleGalleryPress: () => Promise<void>;
+  handleFilesPress: () => Promise<void>;
 }
 
 export const useDocumentDetailsScreenLogic = ({
@@ -78,6 +98,17 @@ export const useDocumentDetailsScreenLogic = ({
   const { isRTL } = useAppLocalization();
   const styles = createDocumentDetailsStyles(colors, isRTL);
 
+  // Bottom sheet ref for document update selection
+  const documentUpdateBottomSheetRef = useRef<BottomSheet>(null);
+
+  const {
+    selectedImage,
+    isSelecting,
+    selectFromCamera,
+    selectFromGallery,
+    selectFromFiles,
+    clearSelectedImage,
+  } = useImageSelection();
   // API hooks
   const [
     getEmployeeRecord,
@@ -129,9 +160,88 @@ export const useDocumentDetailsScreenLogic = ({
     }
   };
 
-  // Update document handler
-  const handleUpdateDocument = () => {
-    console.log(`Update document pressed for ${documentType}`);
+  // Update document handler - now opens bottom sheet
+  const handleUpdateDocumentPress = () => {
+    console.log('---->>>> handleUpdateDocumentPress called');
+    console.log('Bottom sheet ref:', documentUpdateBottomSheetRef.current);
+
+    if (documentUpdateBottomSheetRef.current) {
+      console.log('Expanding bottom sheet...');
+      documentUpdateBottomSheetRef.current.expand();
+    } else {
+      console.log('Bottom sheet ref is null!');
+    }
+  };
+
+  // Document update selection handlers
+  const handleCameraPress = async () => {
+    documentUpdateBottomSheetRef.current?.close();
+    try {
+      await selectFromCamera();
+      // Navigate to DocumentReviewScreen after successful selection
+      if (selectedImage) {
+        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
+          capturedImage: selectedImage,
+          documentType: documentData?.title || 'Document',
+          onConfirm: (image: any) => {
+            console.log('Document confirmed:', image);
+            // Handle document confirmation logic here
+          },
+          onRetake: () => {
+            //open camera again
+            selectFromCamera();
+          },
+        });
+      }
+    } catch (error) {
+      console.error('Error selecting from camera:', error);
+    }
+  };
+
+  const handleGalleryPress = async () => {
+    documentUpdateBottomSheetRef.current?.close();
+    try {
+      await selectFromGallery();
+      // Navigate to DocumentReviewScreen after successful selection
+      if (selectedImage) {
+        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
+          capturedImage: selectedImage,
+          documentType: documentData?.title || 'Document',
+          onConfirm: (image: any) => {
+            console.log('Document confirmed:', image);
+            // Handle document confirmation logic here
+          },
+          onRetake: () => {
+            selectFromGallery();
+          },
+        });
+      }
+    } catch (error) {
+      console.error('Error selecting from gallery:', error);
+    }
+  };
+
+  const handleFilesPress = async () => {
+    documentUpdateBottomSheetRef.current?.close();
+    try {
+      await selectFromFiles();
+      // Navigate to DocumentReviewScreen after successful selection
+      if (selectedImage) {
+        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
+          capturedImage: selectedImage,
+          documentType: documentData?.title || 'Document',
+          onConfirm: (image: any) => {
+            console.log('Document confirmed:', image);
+            // Handle document confirmation logic here
+          },
+          onRetake: () => {
+            handleFilesPress();
+          },
+        });
+      }
+    } catch (error) {
+      console.error('Error selecting from files:', error);
+    }
   };
 
   // API functions
@@ -221,12 +331,12 @@ export const useDocumentDetailsScreenLogic = ({
         }
 
         // Auto-fetch the record with default employee number
-        await fetchEmployeeRecord('90007690', recordType);
+        await fetchEmployeeRecord('90035700', recordType);
         console.log(
           '✅ Auto-fetch completed for:',
           recordType,
           'Employee:',
-          '90007690',
+          '90035700',
         );
       } catch (error: any) {
         console.error('❌ Auto-fetch failed:', error);
@@ -250,7 +360,6 @@ export const useDocumentDetailsScreenLogic = ({
     // Handlers
     handleBackPress,
     handleCollectButton,
-    handleUpdateDocument,
     fetchEmployeeRecord,
     downloadDocument,
 
@@ -267,5 +376,18 @@ export const useDocumentDetailsScreenLogic = ({
     // Download State
     isDownloading,
     downloadError,
+    selectedImage,
+    isSelecting,
+    clearSelectedImage,
+    selectFromCamera,
+    selectFromGallery,
+    selectFromFiles,
+
+    // Bottom Sheet State
+    documentUpdateBottomSheetRef,
+    handleUpdateDocumentPress,
+    handleCameraPress,
+    handleGalleryPress,
+    handleFilesPress,
   };
 };

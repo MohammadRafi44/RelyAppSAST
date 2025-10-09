@@ -1,69 +1,34 @@
+import { LogoutIcon } from '@assets/svgs';
+import { ThemedButton, ThemedView } from '@core/components';
+import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
 import { ScrollView } from 'react-native';
-import { ThemedView, ThemedButton } from '@core/components';
-import { useAppTheme, useAppLocalization } from '@core/hooks';
-import { createProfileScreenStyles } from '../styles/ProfileScreenStyles';
+import { useProfileScreenLogic } from '../../hooks/useProfileScreenLogic';
 import {
-  ProfileHeader,
-  PersonalDataCard,
-  LeavesCard,
   DocumentsCard,
-  RosterCard,
-  JobPortalCard,
   FloatingActionButton,
+  JobPortalCard,
+  LeavesCard,
+  PersonalDataCard,
+  ProfileHeader,
+  RosterCard,
 } from '../components';
-import { LogoutIcon } from '@assets/svgs';
-import { navigate } from '@routes/navigation_handler';
-import routes from '@routes/routes';
+import { createProfileScreenStyles } from '../styles/ProfileScreenStyles';
 
 const ProfileScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createProfileScreenStyles(colors, isRTL);
-
-  const handleNotificationPress = () => {
-    console.log('Notification pressed');
-  };
-
-  const handlePersonalDataPress = () => {
-    console.log('Personal data pressed');
-  };
-
-  const handlePersonalDetailsPress = () => {
-    console.log('Personal details pressed');
-  };
-
-  const handleHealthInsurancePress = () => {
-    console.log('Health insurance pressed');
-  };
-
-  const handleEmergencyContactPress = () => {
-    console.log('Emergency contact pressed');
-  };
-
-  const handleLeavesPress = () => {
-    console.log('Leaves pressed');
-  };
-
-  const handleDocumentsPress = () => {
-    navigate(routes.DOCUMENT_SCREEN);
-  };
-
-  const handleRosterPress = () => {
-    console.log('Roster pressed');
-  };
-
-  const handleJobPortalPress = () => {
-    console.log('Job portal pressed');
-  };
-
-  const handleFloatingActionPress = () => {
-    console.log('Floating action pressed');
-  };
-
-  const handleLogoutPress = () => {
-    console.log('Logout pressed');
-  };
+  const {
+    handleNotificationPress,
+    handlePersonalDataPress,
+    handleLeavesPress,
+    handleDocumentsPress,
+    handleRosterPress,
+    handleJobPortalPress,
+    handleFloatingActionPress,
+    handleLogoutPress,
+  } = useProfileScreenLogic();
 
   return (
     <ThemedView variant="background" style={styles.container}>
@@ -79,9 +44,6 @@ const ProfileScreen: React.FC = () => {
         {/* Personal Data Card */}
         <PersonalDataCard
           onPress={handlePersonalDataPress}
-          onPersonalDetailsPress={handlePersonalDetailsPress}
-          onHealthInsurancePress={handleHealthInsurancePress}
-          onEmergencyContactPress={handleEmergencyContactPress}
         />
 
         {/* Leaves Card */}
@@ -132,7 +94,7 @@ const ProfileScreen: React.FC = () => {
       </ScrollView>
 
       {/* Floating Action Button */}
-      <FloatingActionButton onPress={handleFloatingActionPress} />
+      {/* <FloatingActionButton onPress={handleFloatingActionPress} /> */}
     </ThemedView>
   );
 };

@@ -14,16 +14,10 @@ import { RedirectIconComp } from './RedirectIconComp';
 
 interface PersonalDataCardProps {
   onPress?: () => void;
-  onPersonalDetailsPress?: () => void;
-  onHealthInsurancePress?: () => void;
-  onEmergencyContactPress?: () => void;
 }
 
 export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
   onPress,
-  onPersonalDetailsPress,
-  onHealthInsurancePress,
-  onEmergencyContactPress,
 }) => {
   const { colors, isDark } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
@@ -36,7 +30,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.personalData.title', 'Personal data')}
         </ThemedText>
-        <RedirectIconComp/>
+        <RedirectIconComp onPress={onPress} />
       </ThemedView>
 
       {/* Profile Info */}
@@ -63,11 +57,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
       {/* Details List */}
       <ThemedView style={styles.detailsList}>
         <ThemedView style={styles.detailsRow} overrideTheme={true}>
-          <TouchableOpacity
-            style={styles.detailItem}
-            onPress={onPersonalDetailsPress}
-            activeOpacity={0.7}
-          >
+          <TouchableOpacity style={styles.detailItem} activeOpacity={0.7}>
             <ThemedView style={styles.detailIcon} overrideTheme={true}>
               <UserIcon
                 width={styles.iconSize.fontSize}
@@ -80,11 +70,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
             </ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.detailItem}
-            onPress={onHealthInsurancePress}
-            activeOpacity={0.7}
-          >
+          <TouchableOpacity style={styles.detailItem} activeOpacity={0.7}>
             <ThemedView style={styles.detailIcon} overrideTheme={true}>
               <HealthIcon
                 width={styles.iconSize.fontSize}
@@ -98,11 +84,7 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
           </TouchableOpacity>
         </ThemedView>
 
-        <TouchableOpacity
-          style={styles.detailItem}
-          onPress={onEmergencyContactPress}
-          activeOpacity={0.7}
-        >
+        <TouchableOpacity style={styles.detailItem} activeOpacity={0.7}>
           <ThemedView style={styles.detailIcon} overrideTheme={true}>
             <EmergencyIcon
               width={styles.iconSize.fontSize}

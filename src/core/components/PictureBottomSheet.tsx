@@ -34,7 +34,7 @@ interface Props {
   isSelecting?: boolean;
 }
 
-const ProfilePictureBottomSheet: React.FC<Props> = ({
+const PictureBottomSheet: React.FC<Props> = ({
   bottomSheetRef,
   onCameraPress,
   onGalleryPress,
@@ -43,8 +43,8 @@ const ProfilePictureBottomSheet: React.FC<Props> = ({
   isSelecting = false,
 }) => {
   const { colors } = useAppTheme();
-  const { t, isRTL } = useAppLocalization();
-  const styles = createProfilePictureBottomSheetStyles(colors, isRTL);
+  const { t } = useAppLocalization();
+  const styles = createPictureBottomSheetStyles(colors);
 
   const renderBackdrop = (props: any) => (
     <BottomSheetBackdrop
@@ -74,12 +74,13 @@ const ProfilePictureBottomSheet: React.FC<Props> = ({
       icon: PaperClipIcon,
       onPress: onFilesPress,
     },
-    {
-      id: 'drive',
-      label: t('profile.profilePicture.drive', 'Drive'),
-      icon: DriveIcon,
-      onPress: onDrivePress,
-    },
+    //This functionality is not implemented yet may add in future release
+    // {
+    //   id: 'drive',
+    //   label: t('profile.profilePicture.drive', 'Drive'),
+    //   icon: DriveIcon,
+    //   onPress: onDrivePress,
+    // },
   ];
 
   const renderOption = (option: ProfilePictureOption) => {
@@ -130,12 +131,9 @@ const ProfilePictureBottomSheet: React.FC<Props> = ({
   );
 };
 
-export default ProfilePictureBottomSheet;
+export default PictureBottomSheet;
 
-export const createProfilePictureBottomSheetStyles = (
-  colors: ColorScheme,
-  isRTL: boolean = false,
-) =>
+export const createPictureBottomSheetStyles = (colors: ColorScheme) =>
   StyleSheet.create({
     content: {
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,

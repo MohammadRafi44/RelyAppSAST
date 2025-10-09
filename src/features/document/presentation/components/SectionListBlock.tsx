@@ -5,12 +5,14 @@ import React, { FC } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { createSectionListBlockStyles } from '../styles/SectionListBlockStyles';
 import { SvgProps } from 'react-native-svg';
+import { navigate } from '@routes/navigation_handler';
 
 export interface DocumentItem {
   id: string;
   title: string;
   subtitle: string;
   icon: FC<SvgProps>;
+  routes?: string;
 }
 
 export interface Section {

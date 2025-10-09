@@ -9,6 +9,7 @@ import { AppContextProvider } from './src/core/contexts/AppContext';
 import './src/core/localization'; // Initialize i18n
 import lightColors from '@visuals/colors';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import AppToast from '@component/AppToast';
 
 const App = () => {
   return (
@@ -24,6 +25,7 @@ const App = () => {
                 translucent={false}
               />
               <Navigation />
+              <AppToast />
             </BottomSheetModalProvider>
           </AppContextProvider>
         </PersistGate>

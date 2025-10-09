@@ -5,6 +5,7 @@ import {
   _scaleHeight,
   _scaleFontSize,
   _scaleBorderRadius,
+  HPX,
 } from '@core/config/ui_config';
 import app_fonts from '@core/visuals/app_fonts';
 
@@ -23,18 +24,20 @@ export const createDocumentDetailsStyles = (
       marginTop: _scaleHeight(1),
     },
     content: {
+      flexGrow: 1,
       paddingHorizontal: _scaleWidth(4),
       paddingTop: _scaleHeight(2),
+      marginBottom: HPX(15),
     },
     filesSection: {
-      marginTop: _scaleHeight(2),
+      marginTop: _scaleHeight(4),
     },
     fileItem: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      backgroundColor: colors.SURFACE,
-      borderRadius: _scaleBorderRadius(1.5),
+      backgroundColor: '#FFFFFF',
+
       paddingHorizontal: _scaleWidth(4),
       paddingVertical: _scaleHeight(1),
       marginBottom: _scaleHeight(1.5),
@@ -43,9 +46,16 @@ export const createDocumentDetailsStyles = (
     },
     fileInfo: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
-      backgroundColor: isDark ? colors.ON_BACKGROUND : 'transparent',
+      backgroundColor: '#FFFFFF',
       alignItems: 'center',
       flex: 1,
+    },
+    textColumn: {
+      flex: 1,
+      flexDirection: 'column',
+      backgroundColor: '#FFFFFF',
+      justifyContent: 'center',
+      alignItems: 'flex-start',
     },
     fileIcon: {
       width: _scaleWidth(10),
@@ -66,18 +76,25 @@ export const createDocumentDetailsStyles = (
       fontFamily: app_fonts.medium,
       flex: 1,
       textAlign: isRTL ? 'right' : 'left',
+      color: colors.ON_SURFACE,
+    },
+    fileDate: {
+      fontSize: _scaleFontSize(1.5),
+      fontFamily: app_fonts.regular,
+      color: colors.ON_SURFACE_VARIANT,
+      marginBottom: _scaleHeight(0.25),
+      textAlign: isRTL ? 'right' : 'left',
     },
     downloadButton: {
       padding: _scaleWidth(2),
+      backgroundColor: 'transparent',
     },
     downloadIcon: {
       width: _scaleWidth(5),
       height: _scaleWidth(5),
       color: colors.PRIMARY,
     },
-    detailsSection: {
-      marginTop: _scaleHeight(4),
-    },
+    detailsSection: {},
     collectButtonSection: {
       marginTop: _scaleHeight(3),
       marginBottom: _scaleHeight(2),
@@ -182,11 +199,10 @@ export const createDocumentDetailsStyles = (
       opacity: 0.7,
     },
     updateButtonContainer: {
-      paddingHorizontal: _scaleWidth(4),
-      paddingVertical: _scaleHeight(3),
-      backgroundColor: colors.SURFACE_VARIANT,
-      borderTopWidth: 1,
-      borderTopColor: colors.OUTLINE,
+      paddingVertical: HPX(3),
+      flex: 1,
+      justifyContent: 'flex-end',
+      zIndex: -1,
     },
     updateButton: {
       width: '100%',

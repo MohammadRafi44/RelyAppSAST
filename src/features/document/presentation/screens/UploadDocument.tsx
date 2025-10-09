@@ -21,17 +21,15 @@ export const UploadDocument: React.FC = () => {
 
   const tips = getUploadTips(t as TFunction<'translation'>);
 
-  const { handleHelpPress, handleBackPress, handleForm } =
-    useDocumentScreenLogic();
+  const { handleBackPress, handleForm } = useDocumentScreenLogic();
 
   return (
     <WrapperScreen>
-      <ScreenHeader
-        title={t('uploadDocument.title')}
-        onBackPress={handleBackPress}
-        onHelpPress={handleHelpPress}
-      />
       <ThemedView style={styles.container} overrideTheme>
+        <ScreenHeader
+          title={t('uploadDocument.title')}
+          onBackPress={handleBackPress}
+        />
         <ThemedText
           size={ETextVariant.Size_04_Weight_500}
           style={styles.tipsTitle}
@@ -39,7 +37,7 @@ export const UploadDocument: React.FC = () => {
           {t('uploadDocument.tipsTitle')}
         </ThemedText>
 
-        <ThemedView overrideTheme>
+        <ThemedView style={styles.tipsContainer} overrideTheme>
           {tips.map(item => (
             <ThemedView key={item.id} style={styles.tipItem} overrideTheme>
               <MaterialCommunityIcons name="circle-small" size={24} />
