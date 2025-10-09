@@ -241,8 +241,8 @@
     "generateButton": "Generate document",
     "generateNewCertificate": "Generate new certificate",
     "generating": "Generating...",
-    "generatedSuccessfully": "Salary certificate generated successfully",
-    "generationFailed": "Failed to generate salary certificate",
+    "generatedSuccessfully": "Your salary certificate has been generate with success!",
+    "generationFailed": "It was impossible to generate your certificate. Try again later.",
     "bottomSheet": {
       "title": "Enter the company name to generate your certificate",
       "companyNameLabel": "Company Name",

@@ -13,6 +13,7 @@ import app_fonts from '@visuals/app_fonts';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import { ColorScheme } from '@visuals/colors';
 import { _scaleFontSize, _scaleHeight, _scaleWidth } from '@config/ui_config';
+import { ThemedIconButton } from '@component';
 
 interface Props {
     bottomSheetRef: React.RefObject<BottomSheetModal>;
@@ -26,6 +27,8 @@ interface Props {
     }; // Optional input field
     onButtonPress?: () => void;
     buttonLabel?: string;
+    isGenerating?: boolean;
+    loadingText?: string;
 }
 
 const CommonBottomSheet: React.FC<Props> = ({
@@ -35,6 +38,8 @@ const CommonBottomSheet: React.FC<Props> = ({
     inputField,
     onButtonPress,
     buttonLabel = 'OK',
+    isGenerating = false,
+    loadingText = 'Loading...',
 }) => {
     const { colors } = useAppTheme();
     const { isRTL } = useAppLocalization();
@@ -63,7 +68,7 @@ const CommonBottomSheet: React.FC<Props> = ({
                 {/* Header with close button */}
                 <View style={styles.header}>
                     <View />
-                    <TouchableOpacity 
+                    <TouchableOpacity
                         style={styles.closeIconContainer}
                         activeOpacity={1}
                         onPress={() => bottomSheetRef.current?.close()}
@@ -96,7 +101,15 @@ const CommonBottomSheet: React.FC<Props> = ({
                     />
                 )}
                 <View style={styles.extraPadding} />
-                <ThemedButton disabled={inputField?.value.length ? false : true} text={buttonLabel} onPress={onButtonPress} />
+
+                {/* Generate Document Button - Fixed at Bottom */}
+                <ThemedIconButton
+                    text={buttonLabel}
+                    onPress={onButtonPress ?? (() => { })}
+                    disabled={inputField?.value?.length ? false : true}
+                    isLoading={isGenerating}
+                    loadingText={loadingText}
+                />
             </BottomSheetView>
         </BottomSheet>
     );

@@ -251,8 +251,8 @@
     "generateButton": "إنشاء المستند",
     "generateNewCertificate": "إنشاء شهادة جديدة",
     "generating": "جاري الإنشاء...",
-    "generatedSuccessfully": "تم إنشاء شهادة الراتب بنجاح",
-    "generationFailed": "فشل في إنشاء شهادة الراتب",
+    "generatedSuccessfully": "لقد تم إنشاء شهادة الراتب الخاصة بك بنجاح",
+    "generationFailed": "تعذر إنشاء شهادتك. حاول مرة أخرى لاحقًا.",
     "bottomSheet": {
       "title": "أدخل اسم الشركة لإنشاء شهادتك",
       "companyNameLabel": "اسم الشركة",

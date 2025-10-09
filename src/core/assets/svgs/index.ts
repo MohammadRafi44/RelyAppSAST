@@ -34,6 +34,10 @@ import GalleryIcon from '../svgs/GalleryIcon.svg';
 import CameraIcon from '../svgs/CameraIcon.svg';
 import PaperClipIcon from '../svgs/PaperClipIcon.svg';
 import DriveIcon from '../svgs/DriveIcon.svg';
+import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
+import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
+import ErrorIcon from '../svgs/ErrorIcon.svg';  
+
 
 export {
   GalleryIcon,
@@ -72,4 +76,7 @@ export {
   DocCertificateIcon,
   DocIdIcons,
   CheckIcon,
+  SalaryCertIcon,
+  SuccessGreenIcon,
+  ErrorIcon,
 };

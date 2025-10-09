@@ -6,6 +6,7 @@ import {
   ThemedOutlineButton,
   ThemedView,
   ThemedButton,
+  FileItem,
 } from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
 import {
@@ -183,9 +184,11 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
               >
                 {record.Attachments?.map(
                   (attachment: any, attachmentIndex: number) => (
-                    <TouchableOpacity
+                    <FileItem
                       key={`${recordIndex}-${attachmentIndex}`}
-                      style={styles.fileItem}
+                      fileName={attachment.Name || `Document ${attachmentIndex + 1}`}
+                      description={attachment.Description}
+                      icon={DocumentIcon}
                       onPress={() =>
                         downloadDocument(
                           record.RecordId,
@@ -193,47 +196,26 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                           false, // isForPreview = false for actual download
                         )
                       }
-                      activeOpacity={0.7}
+                      onDownloadPress={() =>
+                        downloadDocument(
+                          record.RecordId,
+                          attachment.UniqueAttchmentId,
+                          false, // isForPreview = false for actual download
+                        )
+                      }
+                      isDownloading={isDownloading}
                       disabled={isDownloading}
-                    >
-                      <ThemedView style={styles.fileInfo}>
-                        <ThemedView style={styles.fileIcon}>
-                          <DocumentIcon color={colors.ON_SURFACE_VARIANT} />
-                        </ThemedView>
-                        <ThemedText variant="onSurface" style={styles.fileName}>
-                          {attachment.Name || `Document ${attachmentIndex + 1}`}
-                        </ThemedText>
-                        {attachment.Description && (
-                          <ThemedText
-                            variant="onSurfaceVariant"
-                            style={styles.fileDescription}
-                          >
-                            {attachment.Description}
-                          </ThemedText>
-                        )}
-                      </ThemedView>
-                      <TouchableOpacity
-                        style={styles.downloadButton}
-                        onPress={() =>
-                          downloadDocument(
-                            record.RecordId,
-                            attachment.UniqueAttchmentId,
-                            false, // isForPreview = false for actual download
-                          )
-                        }
-                        activeOpacity={0.7}
-                        disabled={isDownloading}
-                      >
-                        {isDownloading ? (
-                          <ActivityIndicator
-                            size="small"
-                            color={colors.PRIMARY}
-                          />
-                        ) : (
-                          <DownloadIcon color={colors.PRIMARY} />
-                        )}
-                      </TouchableOpacity>
-                    </TouchableOpacity>
+                      styles={{
+                        fileItem: styles.fileItem,
+                        fileInfo: styles.fileInfo,
+                        fileIcon: styles.fileIcon,
+                        textColumn: styles.textColumn,
+                        fileName: styles.fileName,
+                        fileDate: styles.fileDate,
+                        fileDescription: styles.fileDescription,
+                        downloadButton: styles.downloadButton,
+                      }}
+                    />
                   ),
                 )}
               </ThemedView>

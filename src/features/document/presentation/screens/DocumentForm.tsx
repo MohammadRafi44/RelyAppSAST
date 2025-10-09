@@ -18,7 +18,7 @@ export const DocumentForm: React.FC = () => {
   const { t } = useAppLocalization();
   const styles = createDocumentFormStyles(colors);
 
-  const { form, handleHelpPress, handleBackPress, handleChange } =
+  const { form, handleBackPress, handleChange } =
     useDocumentScreenLogic();
 
   return (
@@ -26,7 +26,6 @@ export const DocumentForm: React.FC = () => {
       <ScreenHeader
         title={t('uploadForm.title')}
         onBackPress={handleBackPress}
-        onHelpPress={handleHelpPress}
       />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
         <ThemedView style={styles.container} overrideTheme>
