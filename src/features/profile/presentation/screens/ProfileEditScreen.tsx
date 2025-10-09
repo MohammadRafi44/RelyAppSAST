@@ -1,75 +1,34 @@
-import React, { useRef } from 'react';
+import { EditIcon, HealthIcon, MultiUserIcon, UserIcon } from '@assets/svgs';
+import ArrowBack from '@component/ArrowBack';
+import WrapperScreen from '@component/WrapperScreen';
+import { ThemedText, ThemedView } from '@core/components';
+import { useAppLocalization, useAppTheme } from '@core/hooks';
+import { ETextVariant } from '@visuals/app_fonts';
+import React from 'react';
 import { ScrollView, TouchableOpacity } from 'react-native';
-import { ThemedView, ThemedText, PictureBottomSheet } from '@core/components';
-import {
-  useAppTheme,
-  useAppLocalization,
-  useProfileImageSelection,
-} from '@core/hooks';
+import { PictureBottomSheet } from '@core/components';
+import {} from '@core/hooks';
 import { createProfileEditStyles } from '../styles';
 import { ProfileInfoCard, ProfileDataItem, ProfileAvatar } from '../components';
-import WrapperScreen from '@component/WrapperScreen';
-import { UserIcon, HealthIcon, MultiUserIcon, EditIcon } from '@assets/svgs';
-import BottomSheet from '@gorhom/bottom-sheet';
-import ArrowBack from '@component/ArrowBack';
-import { ETextVariant } from '@visuals/app_fonts';
+import { useProfileEditScreenLogic } from '../../hooks/useProfileEditScreenLogic';
 
 const ProfileEditScreen: React.FC = () => {
   const { colors, isDark } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createProfileEditStyles(colors, isRTL);
-
-  // Bottom sheet ref for profile picture selection
-  const profilePictureBottomSheetRef = useRef<BottomSheet>(null);
-
-  // Profile image selection hook
   const {
+    profilePictureBottomSheetRef,
     selectedImage,
     isSelecting,
-    selectFromCamera,
-    selectFromGallery,
-    selectFromFiles,
-    selectFromDrive,
-  } = useProfileImageSelection();
-
-  const handlePersonalDetailsPress = () => {
-    console.log('Personal details pressed');
-  };
-
-  const handleEmergencyContactPress = () => {
-    console.log('Emergency contact pressed');
-  };
-
-  const handleHealthInsurancePress = () => {
-    console.log('Health insurance pressed');
-    // Navigation.navigate('HealthInsuranceScreen');
-  };
-
-  const handleProfileImagePress = () => {
-    console.log('Profile image edit pressed');
-    profilePictureBottomSheetRef.current?.expand();
-  };
-
-  // Profile picture selection handlers
-  const handleCameraPress = async () => {
-    profilePictureBottomSheetRef.current?.close();
-    await selectFromCamera();
-  };
-
-  const handleGalleryPress = async () => {
-    profilePictureBottomSheetRef.current?.close();
-    await selectFromGallery();
-  };
-
-  const handleFilesPress = async () => {
-    profilePictureBottomSheetRef.current?.close();
-    await selectFromFiles();
-  };
-
-  const handleDrivePress = async () => {
-    profilePictureBottomSheetRef.current?.close();
-    await selectFromDrive();
-  };
+    handleProfileImagePress,
+    handlePersonalDetailsPress,
+    handleEmergencyContactPress,
+    handleHealthInsurancePress,
+    handleCameraPress,
+    handleGalleryPress,
+    handleFilesPress,
+    handleDrivePress,
+  } = useProfileEditScreenLogic();
 
   return (
     <WrapperScreen style={styles.container}>

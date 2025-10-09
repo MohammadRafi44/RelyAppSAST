@@ -44,7 +44,7 @@ const PictureBottomSheet: React.FC<Props> = ({
 }) => {
   const { colors } = useAppTheme();
   const { t } = useAppLocalization();
-  const styles = createProfilePictureBottomSheetStyles(colors);
+  const styles = createPictureBottomSheetStyles(colors);
 
   const renderBackdrop = (props: any) => (
     <BottomSheetBackdrop
@@ -74,12 +74,13 @@ const PictureBottomSheet: React.FC<Props> = ({
       icon: PaperClipIcon,
       onPress: onFilesPress,
     },
-    {
-      id: 'drive',
-      label: t('profile.profilePicture.drive', 'Drive'),
-      icon: DriveIcon,
-      onPress: onDrivePress,
-    },
+    //This functionality is not implemented yet may add in future release
+    // {
+    //   id: 'drive',
+    //   label: t('profile.profilePicture.drive', 'Drive'),
+    //   icon: DriveIcon,
+    //   onPress: onDrivePress,
+    // },
   ];
 
   const renderOption = (option: ProfilePictureOption) => {
@@ -132,7 +133,7 @@ const PictureBottomSheet: React.FC<Props> = ({
 
 export default PictureBottomSheet;
 
-export const createProfilePictureBottomSheetStyles = (colors: ColorScheme) =>
+export const createPictureBottomSheetStyles = (colors: ColorScheme) =>
   StyleSheet.create({
     content: {
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,

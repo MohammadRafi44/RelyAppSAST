@@ -1,7 +1,7 @@
 import {
   useAppTheme,
   useAppLocalization,
-  useProfileImageSelection,
+  useImageSelection
 } from '@core/hooks';
 import { goBack, navigate } from '@routes/navigation_handler';
 import { createAdditionalDocumentPageStyles } from '../presentation/styles';
@@ -9,7 +9,6 @@ import { useCallback, useState, useRef } from 'react';
 import { Alert } from 'react-native';
 import routes from '@routes/routes';
 import BottomSheet from '@gorhom/bottom-sheet';
-
 interface AdditionalDocumentPageScreenLogicProps {
   route?: {
     params?: {
@@ -67,7 +66,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
     selectFromGallery,
     selectFromFiles,
     clearSelectedImage,
-  } = useProfileImageSelection();
+  } = useImageSelection();
 
   const handleBackPress = useCallback(() => {
     goBack();
