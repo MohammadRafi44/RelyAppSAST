@@ -139,7 +139,8 @@ const createFileItemStyles = (colors: ColorScheme) =>
       alignItems: 'flex-start',
     },
     fileName: {
-      fontSize: _scaleFontSize(2),
+      fontSize: _fontPX(15),
+      fontWeight: '500',
       fontFamily: 'System',
       color: colors.ON_SURFACE,
     },
