@@ -132,7 +132,7 @@ const ProfileScreen: React.FC = () => {
       </ScrollView>
 
       {/* Floating Action Button */}
-      <FloatingActionButton onPress={handleFloatingActionPress} />
+      {/* <FloatingActionButton onPress={handleFloatingActionPress} /> */}
     </ThemedView>
   );
 };

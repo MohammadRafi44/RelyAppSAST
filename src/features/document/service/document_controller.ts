@@ -1,6 +1,6 @@
 import { endPoints } from '@config/endpoints';
 import { HUMAN_RESOURCES_API } from '@core/config/api_config';
-import { DocumentType } from '../../enums';
+import { DocumentType } from '../enums';
 
 /**
  * Document Controller

@@ -1,5 +1,5 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { goBack, navigate } from '@routes/navigation_handler';
+import { goBack, navigate, resetAndNavigate } from '@routes/navigation_handler';
 import { FC, useCallback, useRef, useState } from 'react';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import routes from '@routes/routes';
@@ -8,6 +8,7 @@ import navigationStrings from '@routes/routes';
 
 export const useDocumentScreenLogic = () => {
   const warningSheetRef = useRef<BottomSheetModal>(null);
+  const submitSheetRef = useRef<BottomSheetModal>(null);
   const [form, setForm] = useState({
     passportNumber: '',
     country: '',
@@ -77,16 +78,40 @@ export const useDocumentScreenLogic = () => {
   const handleChange = (name: string, value: string) => {
     setForm(prev => ({ ...prev, [name]: value }));
   };
+
+  // Check if all form fields are filled
+  const isFormValid = () => {
+    return Object.values(form).every(value => value.trim() !== '');
+  };
+
+  const handleSubmit = () => {
+    if (isFormValid()) {
+      console.log('Form submitted:', form);
+      // Open the submission confirmation bottom sheet
+      submitSheetRef.current?.expand();
+    }
+  };
+
+  const handleCloseSubmitSheet = () => {
+    submitSheetRef.current?.close();
+    // Navigate to document screen and replace current screen in stack
+    resetAndNavigate(routes.DOCUMENT_SCREEN);
+  };
+
   return {
     form,
     handleBackPress,
     handleCloseWarningSheet,
     openWarningSheet,
     warningSheetRef,
+    submitSheetRef,
     handleDocumentPress,
     handleDownload,
     handleUploadDoc,
     handleForm,
     handleChange,
+    isFormValid: isFormValid(),
+    handleSubmit,
+    handleCloseSubmitSheet,
   };
 };

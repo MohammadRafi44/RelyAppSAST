@@ -14,6 +14,8 @@ export default {
   SUCCESS_SCREEN: 'SuccessScreen',
   DOCUMENT_SCREEN: 'documentScreen',
   DOCUMENT_DETAILS_SCREEN: 'documentDetailsScreen',
+  DOCUMENT_REVIEW_SCREEN: 'documentReviewScreen',
+  ADDITIONAL_DOCUMENT_PAGE_SCREEN: 'additionalDocumentPageScreen',
   SALARY_CERTIFICATE_SCREEN: 'salaryCertificateScreen',
   EMERGENCY_CONTACTS_SCREEN: 'emergencyContactsScreen',
   UPLOAD_DOCUMENT: 'UploadDocument',

@@ -20,6 +20,13 @@ import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
 
+const ItemSeparator = ({ styles }: { styles: any }) => (
+  <ThemedView style={styles.separator} overrideTheme />
+);
+
+const createItemSeparator = (styles: any) => () =>
+  <ItemSeparator styles={styles} />;
+
 export const DocumentScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useAppLocalization();
@@ -32,7 +39,6 @@ export const DocumentScreen: React.FC = () => {
     handleBackPress,
     handleDocumentPress,
     handleCloseWarningSheet,
-    handleUploadDoc,
   } = useDocumentScreenLogic();
 
   const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
@@ -43,6 +49,7 @@ export const DocumentScreen: React.FC = () => {
         <ScreenHeader
           title={t('myDocuments.title')}
           onBackPress={handleBackPress}
+          titleStyle={styles.titleStyle}
         />
         <FlatList
           data={sections}
@@ -54,37 +61,34 @@ export const DocumentScreen: React.FC = () => {
               handleDocumentPress={handleDocumentPress}
             />
           )}
-          ItemSeparatorComponent={() => (
-            <ThemedView style={styles.separator} overrideTheme />
-          )}
-          contentContainerStyle={styles.content}
+          ItemSeparatorComponent={createItemSeparator(styles)}
           showsVerticalScrollIndicator={false}
-          ListHeaderComponent={
-            <TouchableOpacity
-              onPress={handleUploadDoc}
-              style={[styles.warningBox2, styles.warningBox3]}
-            >
-              <ThemedView style={styles.iconConatiner} overrideTheme>
-                <Ionicons
-                  name="warning-outline"
-                  size={24}
-                  style={styles.iconStyle}
-                />
-                <ThemedView overrideTheme>
-                  <ThemedText size={ETextVariant.Size_04_Weight_500}>
-                    {t('myDocuments.warnings.passport.title')}
-                  </ThemedText>
-                  <ThemedText
-                    style={styles.description}
-                    size={ETextVariant.Size_02_Weight_400}
-                  >
-                    {t('myDocuments.warnings.passport.subtitle')}
-                  </ThemedText>
-                </ThemedView>
-              </ThemedView>
-              <Ionicons name="chevron-forward" size={24} />
-            </TouchableOpacity>
-          }
+          // ListHeaderComponent={
+          //   <TouchableOpacity
+          //     onPress={handleUploadDoc}
+          //     style={[styles.warningBox2, styles.warningBox3]}
+          //   >
+          //     <ThemedView style={styles.iconConatiner} overrideTheme>
+          //       <Ionicons
+          //         name="warning-outline"
+          //         size={24}
+          //         style={styles.iconStyle}
+          //       />
+          //       <ThemedView overrideTheme>
+          //         <ThemedText size={ETextVariant.Size_04_Weight_500}>
+          //           {t('myDocuments.warnings.passport.title')}
+          //         </ThemedText>
+          //         <ThemedText
+          //           style={styles.description}
+          //           size={ETextVariant.Size_02_Weight_400}
+          //         >
+          //           {t('myDocuments.warnings.passport.subtitle')}
+          //         </ThemedText>
+          //       </ThemedView>
+          //     </ThemedView>
+          //     <Ionicons name="chevron-forward" size={24} />
+          //   </TouchableOpacity>
+          // }
           ListFooterComponent={
             <TouchableOpacity onPress={openWarningSheet}>
               <ThemedText

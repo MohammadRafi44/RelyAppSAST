@@ -31,12 +31,14 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
           />
         </TouchableOpacity>
       </ThemedView>
-      <ThemedText
-        size={ETextVariant.Size_07_Weight_500}
-        style={styles.titleStyle}
-      >
-        {title}
-      </ThemedText>
+      {title && (
+        <ThemedText
+          size={ETextVariant.Size_07_Weight_500}
+          style={styles.titleStyle}
+        >
+          {title}
+        </ThemedText>
+      )}
     </ThemedView>
   );
 };

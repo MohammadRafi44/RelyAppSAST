@@ -10,9 +10,12 @@ export const createDocumentStyles = (colors: ColorScheme) =>
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       paddingTop: HPX(24),
     },
-    content: {},
     separator: {
       height: HPX(22),
+    },
+    titleStyle: {
+      marginBottom: HPX(12),
+      textAlign: 'left',
     },
     warningBox: {
       height: HPX(84),
@@ -28,7 +31,7 @@ export const createDocumentStyles = (colors: ColorScheme) =>
     warningBox2: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingHorizontal: WPX(12),
+      paddingHorizontal: WPX(6),
       alignItems: 'center',
       borderRadius: WPX(12),
       paddingVertical: HPX(10),
@@ -87,5 +90,8 @@ export const createDocumentStyles = (colors: ColorScheme) =>
       flex: 1,
       backgroundColor: colors.GRAY_MODAL,
       alignItems: 'center',
+    },
+    updateDocumentButton: {
+      marginBottom: HPX(16),
     },
   });
