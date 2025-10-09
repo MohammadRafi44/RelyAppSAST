@@ -14,6 +14,8 @@ export { SuccessScreen } from '../../features/auth';
 export {
   DocumentScreen,
   DocumentDetailsScreen,
+  DocumentReviewScreen,
+  AdditionalDocumentPageScreen,
   SalaryCertificateScreen,
   DocumentForm,
   UploadDocument,

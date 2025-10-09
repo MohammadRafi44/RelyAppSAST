@@ -34,7 +34,7 @@ interface Props {
   isSelecting?: boolean;
 }
 
-const ProfilePictureBottomSheet: React.FC<Props> = ({
+const PictureBottomSheet: React.FC<Props> = ({
   bottomSheetRef,
   onCameraPress,
   onGalleryPress,
@@ -43,8 +43,8 @@ const ProfilePictureBottomSheet: React.FC<Props> = ({
   isSelecting = false,
 }) => {
   const { colors } = useAppTheme();
-  const { t, isRTL } = useAppLocalization();
-  const styles = createProfilePictureBottomSheetStyles(colors, isRTL);
+  const { t } = useAppLocalization();
+  const styles = createProfilePictureBottomSheetStyles(colors);
 
   const renderBackdrop = (props: any) => (
     <BottomSheetBackdrop
@@ -130,12 +130,9 @@ const ProfilePictureBottomSheet: React.FC<Props> = ({
   );
 };
 
-export default ProfilePictureBottomSheet;
+export default PictureBottomSheet;
 
-export const createProfilePictureBottomSheetStyles = (
-  colors: ColorScheme,
-  isRTL: boolean = false,
-) =>
+export const createProfilePictureBottomSheetStyles = (colors: ColorScheme) =>
   StyleSheet.create({
     content: {
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,

@@ -54,6 +54,16 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.DOCUMENT_REVIEW_SCREEN}
+        component={Screens.DocumentReviewScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.ADDITIONAL_DOCUMENT_PAGE_SCREEN}
+        component={Screens.AdditionalDocumentPageScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.SALARY_CERTIFICATE_SCREEN}
         component={Screens.SalaryCertificateScreen}
         options={{ headerShown: false }}

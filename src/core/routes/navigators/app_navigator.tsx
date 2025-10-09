@@ -35,7 +35,7 @@ const Navigation: React.FC = () => {
   }
 
   // Use AccessToken from secure storage as primary check, fallback to Redux state
-  const shouldShowMainNavigator = hasAccessToken || isLoggedIn;
+  const shouldShowMainNavigator = true; //hasAccessToken || isLoggedIn;
 
   return (
     <NavigationContainer
