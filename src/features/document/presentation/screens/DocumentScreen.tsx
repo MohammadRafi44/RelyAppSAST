@@ -9,7 +9,7 @@ import {
   WrapperScreen,
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
-import { FlatList, TouchableOpacity } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import Pdf from 'react-native-pdf';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Fontisto from 'react-native-vector-icons/Fontisto';
@@ -65,7 +65,7 @@ export const DocumentScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
           // ListHeaderComponent={
           //   <TouchableOpacity
-          //     onPress={handleUploadDoc}
+          //     onPress={()=>{}}
           //     style={[styles.warningBox2, styles.warningBox3]}
           //   >
           //     <ThemedView style={styles.iconConatiner} overrideTheme>
@@ -113,14 +113,11 @@ export const DocumentScreen: React.FC = () => {
                 </ThemedView>
                 <Ionicons name="chevron-forward" size={24} />
               </ThemedView>
-              {/* <View style={styles.warningBox}>
+              <View style={styles.warningBox}>
                 <ThemedText style={styles.warningText}>
-                  {t(
-                    'profile.warnings.none',
-                    'You don’t have any warning letter',
-                  )}
+                  {t('myDocuments.warnings.noWarning')}
                 </ThemedText>
-              </View> */}
+              </View>
             </TouchableOpacity>
           }
         />
