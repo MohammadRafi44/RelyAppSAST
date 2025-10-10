@@ -9,6 +9,7 @@ import Dialog from '@component/Dialog';
 import { usePermissionsScreenLogic } from '../../hooks/usePermissionsScreenLogic';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import { createPermissionsScreenStyles } from '../styles/permissionsScreenStyles';
+import { ETextVariant } from '@visuals/app_fonts';
 
 export const PermissionsScreen: React.FC = () => {
   const { colors, isDark } = useAppTheme();
@@ -34,7 +35,7 @@ export const PermissionsScreen: React.FC = () => {
     <WrapperScreen style={styles.container}>
       {/* Header */}
       <ArrowBack />
-      <ThemedText variant="onSurface" style={styles.headerTitle}>
+      <ThemedText variant="onSurface" style={styles.headerTitle} size={ETextVariant.Size_07_Weight_500}>
         {t('permissions.title')}
       </ThemedText>
 
@@ -67,12 +68,13 @@ export const PermissionsScreen: React.FC = () => {
                     <IconComponent />
                   </ThemedView>
                   <ThemedView style={styles.texts}>
-                    <ThemedText variant="onSurface" style={styles.itemTitle}>
+                    <ThemedText variant="onSurface" style={styles.itemTitle} size={ETextVariant.Size_03_Weight_500}>
                       {t(item.titleKey)}
                     </ThemedText>
                     <ThemedText
                       variant="onSurfaceVariant"
                       style={styles.itemSubtitle}
+                      size={ETextVariant.Size_02_Weight_400}
                     >
                       {t(item.subtitleKey)}
                     </ThemedText>
