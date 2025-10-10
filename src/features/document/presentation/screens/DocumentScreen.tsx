@@ -23,6 +23,41 @@ import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
 import { navigate } from '@routes/navigation_handler';
 
+// Custom FileItem component with simple right arrow
+const WarningFileItem: React.FC<{
+  fileName: string;
+  date: string;
+  onPress: () => void;
+  styles: any;
+}> = ({ fileName, date, onPress, styles }) => {
+  const { colors } = useAppTheme();
+  
+  return (
+    <TouchableOpacity
+      style={[styles.warningFileItem, { backgroundColor: colors.WHITE }]}
+      onPress={onPress}
+      activeOpacity={0.7}
+    >
+      <View style={styles.warningFileInfo}>
+        <View style={styles.warningFileIcon}>
+          <WarningIcon color={colors.ON_SURFACE_VARIANT} />
+        </View>
+        <View style={styles.warningTextColumn}>
+          <ThemedText variant="onSurfaceVariant" style={styles.warningFileDate}>
+            {date}
+          </ThemedText>
+          <ThemedText variant="onSurface" style={styles.warningFileName}>
+            {fileName}
+          </ThemedText>
+        </View>
+      </View>
+      <View style={styles.warningDownloadButton}>
+        <Ionicons name="chevron-forward" size={20} color={colors.ON_SURFACE_VARIANT} />
+      </View>
+    </TouchableOpacity>
+  );
+};
+
 const ItemSeparator = ({ styles }: { styles: any }) => (
   <ThemedView style={styles.separator} overrideTheme />
 );
@@ -113,27 +148,15 @@ export const DocumentScreen: React.FC = () => {
                   </ThemedText>
                 </ThemedView>
               ) : warningRecords.length > 0 ? (
-                // Show warning files using FileItem components
-                <ThemedView style={styles.warningsSection}>
+                // Show warning files using custom WarningFileItem components
+                <ThemedView style={styles.warningsSection} overrideTheme>
                   {warningRecords.map((warning: any) => (
-                    <FileItem
+                    <WarningFileItem
                       key={warning.id}
                       fileName={warning.fileName}
                       date={warning.generatedDate}
-                      icon={WarningIcon}
                       onPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
-                      onDownloadPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
-                      isDownloading={false}
-                      disabled={false}
-                      styles={{
-                        fileItem: styles.warningFileItem,
-                        fileInfo: styles.warningFileInfo,
-                        fileIcon: styles.warningFileIcon,
-                        textColumn: styles.warningTextColumn,
-                        fileName: styles.warningFileName,
-                        fileDate: styles.warningFileDate,
-                        downloadButton: styles.warningDownloadButton,
-                      }}
+                      styles={styles}
                     />
                   ))}
                 </ThemedView>
@@ -150,31 +173,49 @@ export const DocumentScreen: React.FC = () => {
         />
         <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
           <ThemedView style={styles.warningHeader} overrideTheme>
-            <Fontisto
-              name={'close'}
-              onPress={handleCloseWarningSheet}
-              size={24}
-            />
+            <TouchableOpacity onPress={handleCloseWarningSheet}>
+              <Fontisto name={'close'} size={24} color={colors.ON_SURFACE} />
+            </TouchableOpacity>
             <ThemedText size={ETextVariant.Size_04_Weight_400}>
               {selectedWarningPdf ? 'Warning Document' : 'Warning.pdf'}
             </ThemedText>
-
-            <AntDesign
-              name={'download'}
-              size={24}
-              onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}
-            />
+            <TouchableOpacity onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}>
+              <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
+            </TouchableOpacity>
           </ThemedView>
           <ThemedView style={styles.pdfStyle} overrideTheme>
-            <Pdf
-              trustAllCerts={false}
-              source={{
-                uri: selectedWarningPdf || pdfUrl,
-                cache: true,
-              }}
-              style={styles.pdf}
-              onError={err => console.log('PDF error:', err)}
-            />
+            {selectedWarningPdf ? (
+              <>
+                <ThemedText style={{ padding: 10, backgroundColor: colors.SURFACE }}>
+                  PDF Data Type: {typeof selectedWarningPdf}
+                </ThemedText>
+                <Pdf
+                  trustAllCerts={false}
+                  source={
+                    typeof selectedWarningPdf === 'string' 
+                      ? { uri: selectedWarningPdf, cache: true }
+                      : selectedWarningPdf
+                  }
+                  style={styles.pdf}
+                  onError={err => {
+                    console.log('❌ PDF error:', err);
+                  }}
+                  onLoadComplete={(numberOfPages, filePath) => {
+                    console.log('✅ PDF loaded successfully:', numberOfPages, filePath);
+                  }}
+                  onPageChanged={(page, numberOfPages) => {
+                    console.log('📄 PDF page changed:', page, numberOfPages);
+                  }}
+                  onLoadProgress={(percent) => {
+                    console.log('📊 PDF load progress:', percent);
+                  }}
+                />
+              </>
+            ) : (
+              <ThemedView style={styles.pdfPlaceholder} overrideTheme>
+                <ThemedText>No document selected</ThemedText>
+              </ThemedView>
+            )}
           </ThemedView>
         </BottomSheetModal>
       </ThemedView>

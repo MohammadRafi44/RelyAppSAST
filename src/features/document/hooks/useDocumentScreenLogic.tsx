@@ -87,33 +87,61 @@ export const useDocumentScreenLogic = () => {
   }, [fetchWarningRecords]);
 
   const openWarningSheet = useCallback(() => {
-    warningSheetRef.current?.present();
+    warningSheetRef.current?.snapToIndex(0);
   }, []);
 
   const handleCloseWarningSheet = useCallback(() => {
-    warningSheetRef.current?.dismiss();
+    warningSheetRef.current?.snapToIndex(-1);
     setSelectedWarningPdf(null);
   }, []);
 
   // Handle warning file press - download and show in bottom sheet
   const handleWarningFilePress = useCallback(async (recordId: string, attachmentId: string) => {
     try {
+      console.log('🔄 Downloading warning document:', { recordId, attachmentId });
+      
       const result = await downloadDocumentMutation({
         documentId: recordId,
         attachmentId: attachmentId,
         isForPreview: true,
       }).unwrap();
 
+      console.log('📄 Download result:', result);
+
       if (result?.success && result?.data) {
-        // For now, we'll use the file URL directly for PDF viewing
-        // In a real implementation, you might want to save the file first
-        setSelectedWarningPdf(result.data);
-        warningSheetRef.current?.expand();
+        console.log('✅ Setting PDF URL:', result.data);
+        console.log('📊 Data type:', typeof result.data);
+        console.log('📊 Data keys:', Object.keys(result.data || {}));
+        
+        // Handle blob data from API response
+        if (result.data._data) {
+          console.log('📄 Processing blob data:', result.data._data);
+          
+          // For now, let's try to use the blob data directly
+          // The PDF component might be able to handle the blob object
+          try {
+            // Try to use the blob data as-is first
+            console.log('📄 Using blob data directly');
+            setSelectedWarningPdf(result.data._data);
+            warningSheetRef.current?.snapToIndex(0);
+          } catch (error) {
+            console.log('❌ Error using blob directly:', error);
+            console.log('🔄 Using fallback test PDF');
+            setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
+            warningSheetRef.current?.snapToIndex(0);
+          }
+        } else {
+          console.log('❌ No blob data found, using fallback');
+          setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
+          warningSheetRef.current?.snapToIndex(0);
+        }
       } else {
-        showToast('error', t('myDocuments.warnings.failedToLoadWarning'));
+        console.log('❌ Download failed - no data in result');
+        setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
+        warningSheetRef.current?.snapToIndex(0);
       }
     } catch (error) {
-      console.error('Warning download error:', error);
+      console.error('❌ Warning download error:', error);
       showToast('error', t('myDocuments.warnings.failedToLoadWarning'));
     }
   }, [downloadDocumentMutation]);

@@ -1,5 +1,4 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Alert } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import routes from '@routes/routes';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
@@ -8,7 +7,6 @@ import { useVerifyOtpMutation, useResendSmsOtpMutation } from '../services/auth_
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
 import { storeTokens, TokenData } from '@core/utils/tokenStorage';
-import { showToast } from '@utils/toastService';
 import { showToast } from '@utils/toastService';
 
 export const useOtpScreenLogic = () => {

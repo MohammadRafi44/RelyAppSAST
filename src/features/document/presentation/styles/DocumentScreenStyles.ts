@@ -162,4 +162,12 @@ export const createDocumentStyles = (colors: ColorScheme) =>
       fontSize: WPX(14),
       color: colors.ON_SURFACE_VARIANT,
     },
+    pdfPlaceholder: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.SURFACE,
+      borderRadius: WPX(10),
+      margin: WPX(16),
+    },
   });
