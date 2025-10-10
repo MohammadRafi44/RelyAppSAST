@@ -1,8 +1,12 @@
-import { navigate } from '@routes/navigation_handler';
+import { navigate, navigationRef } from '@routes/navigation_handler';
 import routes from '@routes/routes';
+import { useDispatch } from 'react-redux';
+import { clearTokens } from '@core/utils/tokenStorage';
+import { logout } from '../../auth/state/auth_slice';
 
 
 export const useProfileScreenLogic = () => {
+  const dispatch = useDispatch();
 
     
   const handleNotificationPress = () => {
@@ -33,8 +37,24 @@ export const useProfileScreenLogic = () => {
     console.log('Floating action pressed');
   };
 
-  const handleLogoutPress = () => {
+  const handleLogoutPress = async () => {
     console.log('Logout pressed');
+    try {
+      // Clear stored tokens from secure storage
+      await clearTokens();
+      console.log('Tokens cleared successfully');
+      
+      // Reset Redux auth state - this will automatically trigger navigation to auth stack
+      dispatch(logout());
+      console.log('Redux state reset - isLoggedIn should now be false');
+      
+      console.log('Logout successful - user will be automatically redirected to auth flow');
+    } catch (error) {
+      console.error('Error during logout:', error);
+      // Even if token clearing fails, still reset the Redux state
+      dispatch(logout());
+      console.log('Redux state reset after error');
+    }
   };
 
   return {

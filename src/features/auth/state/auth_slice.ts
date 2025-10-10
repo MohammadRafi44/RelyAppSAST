@@ -58,6 +58,21 @@ const authSlice = createSlice({
       state.employeeDetailsError = null;
       state.employeeDetailsLoading = false;
     },
+    logout: (state) => {
+      // Reset all auth state to initial values
+      // state.employeeId = null;
+      // state.name = null;
+      // state.profileImage = '';
+      state.isLoggedIn = false;
+      // state.employeeDetails = null;
+      // state.employeeDetailsLoading = false;
+      // state.employeeDetailsError = null;
+      state.permissions = {
+        notifications: false,
+        location: false,
+        biometric: false,
+      };
+    },
   },
 });
 
@@ -66,7 +81,8 @@ export const {
   setIsLoggedIn, 
   setProfilePicture,
   setEmployeeDetails,
-  clearEmployeeDetails
+  clearEmployeeDetails,
+  logout
 } = authSlice.actions;
 
 export default authSlice.reducer;

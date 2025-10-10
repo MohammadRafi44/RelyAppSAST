@@ -80,10 +80,18 @@ export const getTokens = async (): Promise<TokenData | null> => {
 export const clearTokens = async (): Promise<void> => {
   try {
     await Promise.all([
-      Keychain.resetInternetCredentials(`${SERVICE_NAME}_${TOKEN_KEYS.ACCESS_TOKEN}`),
-      Keychain.resetInternetCredentials(`${SERVICE_NAME}_${TOKEN_KEYS.TOKEN_TYPE}`),
-      Keychain.resetInternetCredentials(`${SERVICE_NAME}_${TOKEN_KEYS.EXPIRES_AT}`),
-      Keychain.resetInternetCredentials(`${SERVICE_NAME}_${TOKEN_KEYS.REFRESH_TOKEN}`),
+      Keychain.resetInternetCredentials({
+        service: `${SERVICE_NAME}_${TOKEN_KEYS.ACCESS_TOKEN}`
+      }),
+      Keychain.resetInternetCredentials({
+        service: `${SERVICE_NAME}_${TOKEN_KEYS.TOKEN_TYPE}`
+      }),
+      Keychain.resetInternetCredentials({
+        service: `${SERVICE_NAME}_${TOKEN_KEYS.EXPIRES_AT}`
+      }),
+      Keychain.resetInternetCredentials({
+        service: `${SERVICE_NAME}_${TOKEN_KEYS.REFRESH_TOKEN}`
+      }),
     ]);
     console.log('[Token Storage] Tokens cleared from keychain');
   } catch (error) {
