@@ -43,11 +43,7 @@ export default function () {
         options={{ headerShown: false }}
       />
       
-      <Stack.Screen
-        name={navigationStrings.REAUTH_SCREEN}
-        component={Screens.ReAuthScreen}
-        options={{ headerShown: false }}
-      />
+   
       <Stack.Screen
         name={navigationStrings.OTP_SCREEN}
         component={Screens.OTPScreen}
