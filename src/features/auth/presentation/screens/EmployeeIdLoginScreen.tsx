@@ -42,7 +42,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -87,7 +87,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
                     onChangeText={setEmployeeId}
                     placeholder={'XXXXXXXX'}
                     placeholderTextColor={colors.ON_SURFACE_VARIANT}
-                    returnKeyType="done"
+                    // returnKeyType="done"
                     onFocus={() => setIsInputFocused(true)}
                     onBlur={() => setIsInputFocused(false)}
                     // editable={!isLoading}

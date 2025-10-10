@@ -15,11 +15,6 @@ export default function () {
       /> */}
 
       <Stack.Screen
-        name={navigationStrings.REAUTH_SCREEN}
-        component={Screens.ReAuthScreen}
-        options={{ headerShown: false }}
-      />
-      <Stack.Screen
         name={navigationStrings.ONBOARDING_SCREEN}
         component={Screens.OnboardingScreen}
         options={{ headerShown: false }}
@@ -32,6 +27,11 @@ export default function () {
       <Stack.Screen
         name={navigationStrings.AUTH_SCREEN}
         component={Screens.AuthScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.REAUTH_SCREEN}
+        component={Screens.ReAuthScreen}
         options={{ headerShown: false }}
       />
       <Stack.Screen

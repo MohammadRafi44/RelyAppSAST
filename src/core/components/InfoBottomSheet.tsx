@@ -89,7 +89,7 @@ export const createInfoBottomSheetStyles = (
         backgroundColor:colors.BACKGROUND
     },
     bottomSheetContainerStyle:{
-      paddingBottom:_scaleHeight(10)
+      // paddingBottom:_scaleHeight(10)
     },
     handleIndicatorStyles:{
         backgroundColor:colors.OUTLINE,
