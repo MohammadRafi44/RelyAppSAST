@@ -4,10 +4,11 @@ import { useRoute } from '@react-navigation/native';
 import routes from '@routes/routes';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigate } from '@routes/navigation_handler';
-import { useVerifyOtpMutation } from '../services/auth_controller';
+import { useVerifyOtpMutation, useResendSmsOtpMutation } from '../services/auth_controller';
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
 import { storeTokens, TokenData } from '@core/utils/tokenStorage';
+import { showToast } from '@utils/toastService';
 import { showToast } from '@utils/toastService';
 
 export const useOtpScreenLogic = () => {
@@ -18,8 +19,9 @@ export const useOtpScreenLogic = () => {
   const [otpCode, setOtpCode] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  // API mutation
+  // API mutations
   const [verifyOtp, { isLoading }] = useVerifyOtpMutation();
+  const [resendSmsOtp, { isLoading: isResendingOtp }] = useResendSmsOtpMutation();
 
   // Resend countdown
   const [seconds, setSeconds] = useState(30);
@@ -161,13 +163,95 @@ export const useOtpScreenLogic = () => {
   };
 
   const handleResendOtp = async () => {
-    setIsResending(true);
-    // TODO: Implement resend OTP API call
-    setTimeout(() => {
-      setSeconds(30);
+    try {
+      setIsResending(true);
+      setError(null);
+
+      console.log('[Resend SMS OTP] Starting resend process...');
+      
+      const response = await resendSmsOtp({}).unwrap();
+      
+      console.log('[Resend SMS OTP] Response:', response);
+      console.log('[Resend SMS OTP] Response type:', typeof response);
+      console.log('[Resend SMS OTP] Response keys:', Object.keys(response || {}));
+      
+      // Check if response contains error details (even with 200 status)
+      if (response.ErrorDetails && response.ErrorDetails.Errors.length > 0) {
+        const firstError = response.ErrorDetails.Errors[0];
+        console.log('[Resend SMS OTP] Error from response data:', firstError.StepError);
+        setError(firstError.StepError);
+        showToast('error', firstError.StepError);
+        return;
+      }
+      
+      // Check if response indicates an error (like 500 with error message)
+      if (response.Message === "An unexpected error occurred.") {
+        console.log('[Resend SMS OTP] Server error detected from message');
+        setError('Server error. Please try again later.');
+        showToast('error', 'Server error. Please try again later.');
+        return;
+      }
+      
+      if (response.Message && !response.ErrorDetails) {
+        console.log('[Resend SMS OTP] Success:', response.Message);
+        setSeconds(30);
+        showToast('success', response.Message);
+      } else {
+        console.log('[Resend SMS OTP] Unexpected response:', response);
+        setError('Failed to resend OTP. Please try again.');
+        showToast('error', 'Failed to resend OTP. Please try again.');
+      }
+    } catch (error: any) {
+      console.error('[Resend SMS OTP] Error:', error);
+      
+      // Skip handling if error was already handled globally
+      if (error.handledGlobally) {
+        console.log('[Resend SMS OTP] Error handled globally, skipping local handling');
+        return;
+      }
+      
+      // Handle HTTP status errors (400, 500, etc.)
+      if (error.status) {
+        console.log('[Resend SMS OTP] HTTP Status Error:', error.status);
+        let errorMessage = 'Failed to resend OTP. Please try again.';
+        
+        if (error.status === 500) {
+          errorMessage = 'Server error. Please try again later.';
+        } else if (error.status === 400) {
+          errorMessage = 'Invalid request. Please try again.';
+        } else if (error.status === 401) {
+          errorMessage = 'Unauthorized. Please try again.';
+        } else if (error.status === 403) {
+          errorMessage = 'Access denied. Please try again.';
+        } else if (error.status === 404) {
+          errorMessage = 'Service not found. Please try again.';
+        }
+        
+        setError(errorMessage);
+        showToast('error', errorMessage);
+        return;
+      }
+      
+      // Handle API response errors (when status is 200 but has error details)
+      if (error.data && error.data.ErrorDetails && error.data.ErrorDetails.Errors.length > 0) {
+        const firstError = error.data.ErrorDetails.Errors[0];
+        console.log('[Resend SMS OTP] Error from response:', firstError.StepError);
+        setError(firstError.StepError);
+        showToast('error', firstError.StepError);
+      } else if (error.data && error.data.Message) {
+        console.log('[Resend SMS OTP] Error message:', error.data.Message);
+        setError(error.data.Message);
+        showToast('error', error.data.Message);
+      } else {
+        // Handle network errors or other unexpected errors
+        console.log('[Resend SMS OTP] Unknown error:', error);
+        const errorMessage = 'Network error. Please check your connection and try again.';
+        setError(errorMessage);
+        showToast('error', errorMessage);
+      }
+    } finally {
       setIsResending(false);
-      showToast('info', 'OTP resent successfully');
-    }, 1000);
+    }
   };
 
   const openInfoSheet = useCallback(() => {
@@ -192,7 +276,7 @@ export const useOtpScreenLogic = () => {
     loading: isLoading,
     error,
     seconds,
-    isResending,
+    isResending: isResending || isResendingOtp,
     handleVerifyOtp,
     handleResendOtp,
     phoneNumber,
