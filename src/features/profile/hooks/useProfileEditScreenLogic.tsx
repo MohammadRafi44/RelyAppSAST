@@ -40,7 +40,7 @@ export const useProfileEditScreenLogic = () => {
     isLoading: employeeDetailsLoading,
     error: employeeDetailsError 
   } = useGetEmployeeDetailsQuery({ 
-    employeeNumber: '90035700', //TODO: Needs to be updated to the actual employee number
+    employeeNumber: '90029520', //TODO: Needs to be updated to the actual employee number
     details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] // Configurable details
   });
   

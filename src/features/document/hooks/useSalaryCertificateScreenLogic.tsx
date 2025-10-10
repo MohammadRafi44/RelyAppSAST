@@ -159,9 +159,9 @@ export const useSalaryCertificateScreenLogic = ({
     const autoFetchRecord = async () => {
       try {
         // Auto-fetch the salary certificate record with default employee number
-        await fetchEmployeeRecord('90035700', DocumentType.SALARY_CERTIFICATE);
+        await fetchEmployeeRecord('90029520', DocumentType.SALARY_CERTIFICATE);
         console.log(
-          '✅ Auto-fetch completed for Salary Certificate, Employee: 90035700',
+          '✅ Auto-fetch completed for Salary Certificate, Employee: 90029520',
         );
       } catch (error: any) {
         console.error('❌ Auto-fetch failed:', error);

@@ -329,12 +329,12 @@ export const useDocumentDetailsScreenLogic = ({
         }
 
         // Auto-fetch the record with default employee number
-        await fetchEmployeeRecord('90035700', recordType);
+        await fetchEmployeeRecord('90029520', recordType);
         console.log(
           '✅ Auto-fetch completed for:',
           recordType,
           'Employee:',
-          '90035700',
+          '90029520',
         );
       } catch (error: any) {
         console.error('❌ Auto-fetch failed:', error);

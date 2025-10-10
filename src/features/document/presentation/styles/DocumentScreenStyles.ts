@@ -91,4 +91,83 @@ export const createDocumentStyles = (colors: ColorScheme) =>
     updateDocumentButton: {
       marginBottom: HPX(16),
     },
+    // Warning file styles
+    warningsSection: {
+      marginTop: HPX(8),
+    },
+    warningFileItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingVertical: HPX(12),
+      paddingHorizontal: WPX(16),
+      marginVertical: HPX(4),
+      borderRadius: WPX(12),
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
+    warningFileInfo: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginRight: WPX(12),
+    },
+    warningFileIcon: {
+      width: WPX(40),
+      height: WPX(40),
+      borderRadius: WPX(20),
+      backgroundColor: colors.SURFACE_VARIANT,
+      justifyContent: 'center',
+      alignItems: 'center',
+      marginRight: WPX(12),
+    },
+    warningTextColumn: {
+      flex: 1,
+      flexDirection: 'column',
+      justifyContent: 'center',
+      alignItems: 'flex-start',
+    },
+    warningFileName: {
+      fontSize: WPX(14),
+      fontWeight: '500',
+      color: colors.ON_SURFACE,
+      marginBottom: HPX(2),
+    },
+    warningFileDate: {
+      fontSize: WPX(12),
+      color: colors.ON_SURFACE_VARIANT,
+    },
+    warningDownloadButton: {
+      width: WPX(40),
+      height: WPX(40),
+      borderRadius: WPX(20),
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    // Loading styles
+    warningLoadingContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: HPX(15),
+      paddingHorizontal: WPX(16),
+      backgroundColor: colors.SURFACE,
+      borderRadius: WPX(12),
+      marginVertical: HPX(8),
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
+    warningLoadingText: {
+      marginLeft: WPX(12),
+      fontSize: WPX(14),
+      color: colors.ON_SURFACE_VARIANT,
+    },
+    pdfPlaceholder: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.SURFACE,
+      borderRadius: WPX(10),
+      margin: WPX(16),
+    },
   });
