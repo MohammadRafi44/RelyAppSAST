@@ -1,40 +1,47 @@
-import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigate } from '@routes/navigation_handler';
 import routes from '@routes/routes';
 import { useCallback, useRef, useState } from 'react';
 import { useGenerateOtpMutation } from '../services/auth_controller';
 import { OtpGenerateResponse } from '../types/api_types';
+import { useSelector } from 'react-redux';
+import { RootState } from '@reduxjs/toolkit/query';
 
 export const useEmployeeIdLoginScreenLogic = () => {
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [employeeId, setEmployeeId] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const user = useSelector((state: RootState) => state.auth);
 
   // API mutation
   const [generateOtp, { isLoading }] = useGenerateOtpMutation();
 
   // Refs for bottom sheets
-  const infoSheetRef = useRef<BottomSheet>(null);
-  const errorSheetRef = useRef<BottomSheet>(null);
+  const infoSheetRef = useRef<BottomSheetModal>(null);
+  const errorSheetRef = useRef<BottomSheetModal>(null);
+
+  const handleLoginWithDifferent = useCallback(() => {
+    navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN);
+  }, []);
 
   /**
    * Bottom sheet handlers
    */
   const openInfoSheet = useCallback(() => {
-    infoSheetRef.current?.expand();
+    infoSheetRef.current?.present();
   }, []);
 
   const openErrorSheet = useCallback(() => {
-    errorSheetRef.current?.expand();
+    errorSheetRef.current?.present();
   }, []);
 
   const handleCloseErrorSheet = useCallback(() => {
-    errorSheetRef.current?.close();
+    errorSheetRef.current?.dismiss();
     setError(null);
   }, []);
 
   const handleCloseInfoSheet = useCallback(() => {
-    infoSheetRef.current?.close();
+    infoSheetRef.current?.dismiss();
   }, []);
 
   const handleContinue = useCallback(async () => {
@@ -63,7 +70,12 @@ export const useEmployeeIdLoginScreenLogic = () => {
     } catch (err: any) {
       console.error('OTP Generation Error:', err);
       
-      // Handle API errors - only show what we receive from backend
+      // Skip handling if error was already handled globally
+      if (err.handledGlobally) {
+        return;
+      }
+      
+      // Handle other API errors - only show what we receive from backend
       if (err.data && err.data.ErrorDetails && err.data.ErrorDetails.Errors.length > 0) {
         const firstError = err.data.ErrorDetails.Errors[0];
         setError(firstError.StepError);
@@ -87,5 +99,7 @@ export const useEmployeeIdLoginScreenLogic = () => {
     handleContinue,
     infoSheetRef,
     errorSheetRef,
+    user,
+    handleLoginWithDifferent,
   };
 };

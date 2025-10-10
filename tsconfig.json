@@ -13,7 +13,8 @@
       "@config/*": ["src/core/config/*"],
       "@assets/*": ["src/core/assets/*"],
       "@routes/*": ["src/core/routes/*"],
-      "@core/*": ["src/core/*"]
+      "@core/*": ["src/core/*"],
+      "@features/*": ["src/features/*"]
     }
   }
 }

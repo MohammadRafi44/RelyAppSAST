@@ -1,9 +1,12 @@
 import { useRef, useEffect } from "react";
 import BottomSheet from "@gorhom/bottom-sheet";
+import { useSelector } from "react-redux";
 import { navigate } from "@routes/navigation_handler";
 import routes from "@routes/routes";
 import { useImageSelection } from "@core/hooks";
-import { useGetProfilePictureQuery, useUpdateProfilePictureMutation } from "../services/profile_controller";
+import { RootState } from "@core/state/root_reducer";
+import { formatDateToDDMMYYYY } from "@core/utils/helper_functions";
+import { useGetProfilePictureQuery, useUpdateProfilePictureMutation, useGetEmployeeDetailsQuery } from "../services/profile_controller";
 
 export const useProfileEditScreenLogic = () => {
   // TODO: Needs to be updated to the actual employee number
@@ -25,11 +28,69 @@ export const useProfileEditScreenLogic = () => {
 
   // Get current profile picture data to get photoId
   const { data: profilePictureData } = useGetProfilePictureQuery({ employeeNumber });
+
+  // Get employee details from auth state
+  const { 
+    employeeDetails
+  } = useSelector((state: RootState) => state.auth);
+
+  // Trigger API call to fetch employee details
+  const { 
+    data: employeeDetailsData, 
+    isLoading: employeeDetailsLoading,
+    error: employeeDetailsError 
+  } = useGetEmployeeDetailsQuery({ 
+    employeeNumber: '90035700', //TODO: Needs to be updated to the actual employee number
+    details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] // Configurable details
+  });
   
   // Update profile picture mutation
   const [updateProfilePicture, { isLoading: isUpdatingProfile }] = useUpdateProfilePictureMutation();
 
+  // Employee details helper functions
+  const getFullName = () => {
+    if (!employeeDetails?.NameInfo) return '';
+    const { FirstName, LastName, MiddleName } = employeeDetails.NameInfo;
+    return [FirstName, MiddleName, LastName].filter(Boolean).join(' ') || '';
+  };
+
+  const getPrimaryPhone = () => {
+    if (!employeeDetails?.PhoneInfo?.length) return '';
+    const primaryPhone = employeeDetails.PhoneInfo.find(phone => phone.IsPrimary);
+    return primaryPhone?.PhoneNumber || employeeDetails.PhoneInfo[0]?.PhoneNumber || '';
+  };
+
+  const getPrimaryEmail = () => {
+    if (!employeeDetails?.Emails?.length) return '';
+    const primaryEmail = employeeDetails.Emails.find(email => email.IsPrimary);
+    return primaryEmail?.EmailAddress || employeeDetails.Emails[0]?.EmailAddress || '';
+  };
+
+  const getCurrentPosition = () => {
+    if (!employeeDetails?.WorkRelationshipInfo?.[0]?.Assignments?.[0]?.PositionName) {
+      return '';
+    }
+    return employeeDetails.WorkRelationshipInfo[0].Assignments[0].PositionName;
+  };
+
+  const getPrimaryAddress = () => {
+    if (!employeeDetails?.Addresses?.length) return '';
+    const primaryAddress = employeeDetails.Addresses.find(address => address.IsPrimary);
+    return primaryAddress || employeeDetails.Addresses[0];
+  };
+
+  const getFormattedBirthDate = () => {
+    return formatDateToDDMMYYYY(employeeDetails?.BirthDate);
+  };
+
+  const getFormattedJoiningDate = () => {
+    return formatDateToDDMMYYYY(employeeDetails?.JoiningDate);
+  };
+
   console.log('selectedImage', selectedImage);
+  console.log('employeeDetails (Auth)', employeeDetails);
+  console.log('employeeDetailsData (API)', employeeDetailsData);
+ 
   const handleBackPress = () => {
     console.log('Back pressed');
     // Navigation.goBack();
@@ -51,12 +112,16 @@ export const useProfileEditScreenLogic = () => {
     navigate(routes.HEALTH_INSURANCE_SCREEN);
   };
 
+  const handleRequestCorrectionPress = () => {
+    console.log('Request correction pressed');
+  };
+
   const handleProfileImagePress = () => {
     console.log('Profile image edit pressed');
     profilePictureBottomSheetRef.current?.expand();
   };
 
-  // Profile picture selection handlers
+  // Profile picture selection handle rs
   const handleCameraPress = async () => {
     profilePictureBottomSheetRef.current?.close();
     await selectFromCamera();
@@ -108,21 +173,53 @@ export const useProfileEditScreenLogic = () => {
   }, [selectedImage?.base64, profilePictureData?.Data?.Id]);
 
   return {
+    // Profile picture related
     profilePictureBottomSheetRef,
     selectedImage,
     isSelecting,
     isUpdatingProfile,
+    
+    // Employee details (from auth state)
+    employeeDetailsData: employeeDetails, // Use auth state instead of API data
+    isLoadingEmployeeDetails: employeeDetailsLoading,
+    employeeDetailsError: employeeDetailsError,
+    
+    // Employee details helper functions
+    getFullName,
+    getPrimaryPhone,
+    getPrimaryEmail,
+    getCurrentPosition,
+    getPrimaryAddress,
+    getFormattedBirthDate,
+    getFormattedJoiningDate,
+    
+    // Direct access to common fields
+    employeeId: employeeDetails?.EmployeeId,
+    employeeNumber: employeeDetails?.EmployeeNumber,
+    emiratesId: employeeDetails?.EmiratesID,
+    passportNumber: employeeDetails?.PassportNumber,
+    bloodGroup: employeeDetails?.BloodGroup,
+    birthDate: employeeDetails?.BirthDate,
+    joiningDate: employeeDetails?.JoiningDate,
+    birthCountry: employeeDetails?.BirthCountry,
+    
+    // Image selection handlers
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
     selectFromDrive,
     clearSelectedImage,
+    
+    // Navigation handlers
     handleBackPress,
     handleHelpPress,
     handlePersonalDetailsPress,
     handleEmergencyContactPress,
     handleHealthInsurancePress,
     handleProfileImagePress,
+    handleRequestCorrectionPress,
+    
+    // Profile picture selection handlers
     handleCameraPress,
     handleGalleryPress,
     handleFilesPress,

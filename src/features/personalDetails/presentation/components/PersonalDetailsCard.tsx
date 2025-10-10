@@ -40,10 +40,10 @@ export const PersonalDetailsCard: React.FC<PersonalDetailsCardProps> = ({
 
   return (
     <ThemedView style={styles.container}>
-      {renderDetailRow(
+      {/* {renderDetailRow(
         t('personalDetails.titleLabel', 'Title'),
         title
-      )}
+      )} */}
       {renderDetailRow(
         t('personalDetails.firstName', 'First name'),
         firstName

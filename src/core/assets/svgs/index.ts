@@ -1,44 +1,48 @@
-import SplashLogo from '../svgs/splashLogo.svg';
-import BellIcon from '../svgs/BellIcon.svg';
-import UserIcon from '../svgs/UserIcon.svg';
-import HealthIcon from '../svgs/HealthIcon.svg';
-import EmergencyIcon from '../svgs/EmergencyIcon.svg';
-import RedirectIcon from '../svgs/RedirectIcon.svg';
-import LogoIcon from '../svgs/LogoIcon.svg';
-import PayslipIcon from '../svgs/PayslipIcon.svg';
-import WorkIcon from '../svgs/WorkIcon.svg';
-import CertificateIcon from '../svgs/CertificateIcon.svg';
-import DriverIcon from '../svgs/DriverIcon.svg';
-import PassportIcon from '../svgs/PassportIcon.svg';
-import VisaIcon from '../svgs/VisaIcon.svg';
-import BriefCaseIcon from '../svgs/BriefCaseIcon.svg';
-import AddIconCircle from '../svgs/AddIconCircle.svg';
-import LogoutIcon from '../svgs/LogoutIcon.svg';
-import FaqIcon from '../svgs/FaqIcon.svg';
-import MultiUserIcon from '../svgs/MultiUserIcon.svg';
-import EditIcon from '../svgs/EditIcon.svg';
-import BiometricIcon from '../svgs/BiometricIcon.svg';
-import LocationIcon from '../svgs/LocationIcon.svg';
-import DownloadIcon from '../svgs/documentsIcons/DownloadIcon.svg';
-import VisaIconDocument from '../svgs/documentsIcons/VisaIcon.svg';
-import DocCertificateIcon from '../svgs/DocCertificateIcon.svg';
-import DocIdIcons from '../svgs/DocIdIcons.svg';
-import DocLicenseIcon from '../svgs/DocLicenseIcon.svg';
-import DocPassportIcon from '../svgs/DocPassportIcon.svg';
-import DocSupportIcon from '../svgs/DocSupportIcon.svg';
-import DocVisaIcon from '../svgs/DocVisaIcon.svg';
-import DocWorkPermitIcon from '../svgs/DocWorkPermitIcon.svg';
-import CloseIcon from '../svgs/CloseIcon.svg';
-import CheckIcon from '../svgs/CheckIcon.svg';
-import GalleryIcon from '../svgs/GalleryIcon.svg';
-import CameraIcon from '../svgs/CameraIcon.svg';
-import PaperClipIcon from '../svgs/PaperClipIcon.svg';
-import DriveIcon from '../svgs/DriveIcon.svg';
+import SplashLogo from '@assets/svgs/splashLogo.svg';
+import BellIcon from '@assets/svgs/BellIcon.svg';
+import UserIcon from '@assets/svgs/UserIcon.svg';
+import HealthIcon from '@assets/svgs/HealthIcon.svg';
+import EmergencyIcon from '@assets/svgs/EmergencyIcon.svg';
+import RedirectIcon from '@assets/svgs/RedirectIcon.svg';
+import LogoIcon from '@assets/svgs/LogoIcon.svg';
+import PayslipIcon from '@assets/svgs/PayslipIcon.svg';
+import WorkIcon from '@assets/svgs/WorkIcon.svg';
+import CertificateIcon from '@assets/svgs/CertificateIcon.svg';
+import DriverIcon from '@assets/svgs/DriverIcon.svg';
+import PassportIcon from '@assets/svgs/PassportIcon.svg';
+import VisaIcon from '@assets/svgs/VisaIcon.svg';
+import BriefCaseIcon from '@assets/svgs/BriefCaseIcon.svg';
+import AddIconCircle from '@assets/svgs/AddIconCircle.svg';
+import LogoutIcon from '@assets/svgs/LogoutIcon.svg';
+import FaqIcon from '@assets/svgs/FaqIcon.svg';
+import MultiUserIcon from '@assets/svgs/MultiUserIcon.svg';
+import EditIcon from '@assets/svgs/EditIcon.svg';
+import BiometricIcon from '@assets/svgs/BiometricIcon.svg';
+import LocationIcon from '@assets/svgs/LocationIcon.svg';
+import DownloadIcon from '@assets/svgs/documentsIcons/DownloadIcon.svg';
+import VisaIconDocument from '@assets/svgs/documentsIcons/VisaIcon.svg';
+import DocCertificateIcon from '@assets/svgs/DocCertificateIcon.svg';
+import DocIdIcons from '@assets/svgs/DocIdIcons.svg';
+import DocLicenseIcon from '@assets/svgs/DocLicenseIcon.svg';
+import DocPassportIcon from '@assets/svgs/DocPassportIcon.svg';
+import DocSupportIcon from '@assets/svgs/DocSupportIcon.svg';
+import DocVisaIcon from '@assets/svgs/DocVisaIcon.svg';
+import DocWorkPermitIcon from '@assets/svgs/DocWorkPermitIcon.svg';
+import CloseIcon from '@assets/svgs/CloseIcon.svg';
+import CheckIcon from '@assets/svgs/CheckIcon.svg';
+import GalleryIcon from '@assets/svgs/GalleryIcon.svg';
+import CameraIcon from '@assets/svgs/CameraIcon.svg';
+import PaperClipIcon from '@assets/svgs/PaperClipIcon.svg';
+import DriveIcon from '@assets/svgs/DriveIcon.svg';
+import AvatarIcon from '@assets/svgs/AvatarIcon.svg';
+import TechnicalErrorIcon from '@assets/svgs/TechnicalErrorIcon.svg';
+import NetworkErrorIcon from '@assets/svgs/NetworkErrorIcon.svg';
 import HomeIcon from '../svgs/HomeIcon.svg';
 import WarningIcon from '../svgs/WarningIcon.svg';
 import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
 import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
 import ErrorIcon from '../svgs/ErrorIcon.svg';
+import InfoIcon from '@assets/svgs/InfoIcon.svg';  
 
 
 export {
@@ -80,7 +84,11 @@ export {
   DocCertificateIcon,
   DocIdIcons,
   CheckIcon,
+  AvatarIcon,
+  TechnicalErrorIcon,
+  NetworkErrorIcon,
   SalaryCertIcon,
   SuccessGreenIcon,
   ErrorIcon,
+  InfoIcon,
 };

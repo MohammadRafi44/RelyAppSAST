@@ -10,24 +10,15 @@ import { useAppLocalization, useAppTheme } from '@core/hooks';
 import BenefitList from '../components/BenefitList';
 import { createOnboardingStyles } from '../styles/onboardingStyles';
 import PolicyBottomSheet from '../components/PolicyBottomSheet';
-import BottomSheet from '@gorhom/bottom-sheet';
-import routes from '@routes/routes';
-import { navigate } from '@routes/navigation_handler';
+import { ETextVariant } from '@visuals/app_fonts';
+import { useOnboardingScreenLogic } from '../../hooks/useOnboardingScreenLogic';
 
 export const OnboardingScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
   const { colors } = useAppTheme();
   const styles = createOnboardingStyles(colors, isRTL);
+  const { handleTermsAndConditions, handlePrivacyPolicy, handleGetStarted, privacyPolicySheetRef, tcSheetRef } = useOnboardingScreenLogic();
 
-  const privacyPolicySheetRef = useRef<BottomSheet>(null);
-  const tcSheetRef = useRef<BottomSheet>(null);
-
-  const handlePrivacyPolicy = () => {
-    privacyPolicySheetRef.current?.expand();
-  };
-  const handleTermsAndConditions = () => {
-    tcSheetRef.current?.expand();
-  };
 
   return (
     <ScreenWrapper style={styles.container}>
@@ -36,12 +27,17 @@ export const OnboardingScreen: React.FC = () => {
         showsVerticalScrollIndicator={false}
       >
         <ThemedView style={styles.titleBlock} overrideTheme>
-          <LogoIcon
-            width={styles.iconSize.fontSize}
-            height={styles.iconSize.fontSize}
-          />
-          <ThemedText style={styles.titleText}>{t('login.yourJob')}</ThemedText>
-          <ThemedText style={styles.subtitleText}>
+          <LogoIcon />
+          <ThemedText
+            style={styles.titleText}
+            size={ETextVariant.Size_08_Weight_400}
+          >
+            {t('login.yourJob')}
+          </ThemedText>
+          <ThemedText
+            style={styles.subtitleText}
+            size={ETextVariant.Size_08_Weight_500}
+          >
             {t('login.simplified')}
           </ThemedText>
         </ThemedView>
@@ -51,11 +47,16 @@ export const OnboardingScreen: React.FC = () => {
         </ThemedView>
 
         <ThemedView style={styles.footerBlock} overrideTheme>
-          <ThemedText style={styles.disclaimerText} variant="onSurface">
+          <ThemedText
+            style={styles.disclaimerText}
+            variant="onSurface"
+            size={ETextVariant.Size_02_Weight_500}
+          >
             {t('login.byGettingStarted')}{' '}
             <ThemedText
               style={styles.highlightedText}
               onPress={handleTermsAndConditions}
+              size={ETextVariant.Size_02_Weight_500}
             >
               {t('login.termsAndConditions')}
             </ThemedText>{' '}
@@ -63,6 +64,7 @@ export const OnboardingScreen: React.FC = () => {
             <ThemedText
               style={styles.highlightedText}
               onPress={handlePrivacyPolicy}
+              size={ETextVariant.Size_02_Weight_500}
             >
               {t('login.privacyPolicy')}
             </ThemedText>
@@ -70,7 +72,7 @@ export const OnboardingScreen: React.FC = () => {
           <ThemedButton
             text={t('login.cta')}
             style={styles.cta}
-            onPress={() => navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN)}
+            onPress={handleGetStarted}
           />
         </ThemedView>
         <PolicyBottomSheet

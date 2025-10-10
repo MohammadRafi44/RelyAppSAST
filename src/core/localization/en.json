@@ -12,6 +12,7 @@
     "termsAndConditions": "T&Cs",
     "and": "and",
     "privacyPolicy": "Privacy Policy"
+    
   },
   "employeeId": {
     "back": "Back",
@@ -25,7 +26,7 @@
     "continue": "Continue",
     "sending": "Sending OTP...",
     "invalidEmployeeId": "Invalid ID. If you have a problem logging in,",
-    "tapHere": "tap here",
+    "tapHere": "Tap here",
     "employeeIdQuery": "What’s the employee ID and how can I get it?",
     "needInformation": "(Need information for this copy!)",
     "havingProblem": "It seems you are having problems to login",
@@ -70,6 +71,11 @@
     "biometric": {
       "title": "Enable biometric access",
       "subtitle": "So you can log in instantly and securely to your account.",
+      "enableTitle": "Enable Face ID/Fingerprint access?",
+      "enableDescription": "Use your Face ID or your fingerprint to sign in faster, safer and more seamlessly.",
+      "promptMessage": "Confirm your identity to enable biometric login",
+      "enable": "Enable",
+      "notNow": "Not Now",
       "notAvailableTitle": "Biometric Not Available",
       "notAvailableDescription": "Your device does not support biometric authentication.",
       "errorTitle": "Error",
@@ -104,7 +110,7 @@
   "common": {
     "cancel": "Cancel",
     "close": "Close",
-    "tapHere": "tap here",
+    "tapHere": "Tap here",
     "ok": "OK",
     "error": "Error"
   },
@@ -427,5 +433,17 @@
     "submitTitle": "Your document data has been sent for review",
     "submitMessage": "We will send you a notification when your passport is approved.",
     "okButton": "OK"
+  },
+  "globalErrors": {
+    "technical": {
+      "title": "We are experiencing technical issues",
+      "subtitle": "Apologies for the inconvenience. Please try again after sometime",
+      "buttonText": "Try Again"
+    },
+    "network": {
+      "title": "Network connection issue",
+      "subtitle": "Please check your internet connection and try again",
+      "buttonText": "Retry"
+    }
   }
 }

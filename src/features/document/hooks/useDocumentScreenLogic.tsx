@@ -60,7 +60,7 @@ export const useDocumentScreenLogic = () => {
 
       console.log('✅ Warning records fetched successfully:', result);
       console.log('📊 Records found:', result?.Data?.Records?.length || 0);
-      
+
       if (result?.Data?.Records) {
         const warnings = result.Data.Records.map((record: any, recordIndex: number) => ({
           id: record.RecordId || recordIndex.toString(),
@@ -87,11 +87,11 @@ export const useDocumentScreenLogic = () => {
   }, [fetchWarningRecords]);
 
   const openWarningSheet = useCallback(() => {
-    warningSheetRef.current?.expand();
+    warningSheetRef.current?.present();
   }, []);
 
   const handleCloseWarningSheet = useCallback(() => {
-    warningSheetRef.current?.close();
+    warningSheetRef.current?.dismiss();
     setSelectedWarningPdf(null);
   }, []);
 
@@ -177,12 +177,12 @@ export const useDocumentScreenLogic = () => {
     if (isFormValid()) {
       console.log('Form submitted:', form);
       // Open the submission confirmation bottom sheet
-      submitSheetRef.current?.expand();
+      submitSheetRef.current?.present();
     }
   };
 
   const handleCloseSubmitSheet = () => {
-    submitSheetRef.current?.close();
+    submitSheetRef.current?.dismiss();
     // Navigate to document screen and replace current screen in stack
     resetAndNavigate(routes.DOCUMENT_SCREEN);
   };

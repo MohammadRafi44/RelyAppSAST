@@ -2,12 +2,13 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Alert } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import routes from '@routes/routes';
-import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigate } from '@routes/navigation_handler';
 import { useVerifyOtpMutation } from '../services/auth_controller';
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
-import { storeTokens } from '@core/utils/tokenStorage';
+import { storeTokens, TokenData } from '@core/utils/tokenStorage';
+import { showToast } from '@utils/toastService';
 
 export const useOtpScreenLogic = () => {
   const route = useRoute<any>();
@@ -25,8 +26,8 @@ export const useOtpScreenLogic = () => {
   const [isResending, setIsResending] = useState(false);
 
   // Refs for bottom sheets
-  const infoSheetRef = useRef<BottomSheet>(null);
-  const errorSheetRef = useRef<BottomSheet>(null);
+  const infoSheetRef = useRef<BottomSheetModal>(null);
+  const errorSheetRef = useRef<BottomSheetModal>(null);
 
   useEffect(() => {
     if (seconds > 0) {
@@ -66,7 +67,7 @@ export const useOtpScreenLogic = () => {
         };
 
         // Store tokens
-        await storeTokens(mockResponse.Data);
+        await storeTokens(mockResponse?.Data as TokenData);
         console.log('[OTP Verification] Mock tokens stored successfully');
         navigate(routes.NOTIFICATION_PERMISSION_SCREEN);
         return;
@@ -134,7 +135,12 @@ export const useOtpScreenLogic = () => {
     } catch (err: any) {
       console.error('OTP Verification Error:', err);
       
-      // Handle API errors - check both err.data and err.error
+      // Skip handling if error was already handled globally
+      if (err.handledGlobally) {
+        return;
+      }
+      
+      // Handle other API errors - check both err.data and err.error
       if (err.data && err.data.ErrorDetails && err.data.ErrorDetails.Errors.length > 0) {
         const firstError = err.data.ErrorDetails.Errors[0];
         console.log('[OTP Verification] Error from catch err.data:', firstError.StepError);
@@ -160,24 +166,24 @@ export const useOtpScreenLogic = () => {
     setTimeout(() => {
       setSeconds(30);
       setIsResending(false);
-      Alert.alert('Info', 'OTP resent successfully');
+      showToast('info', 'OTP resent successfully');
     }, 1000);
   };
 
   const openInfoSheet = useCallback(() => {
-    infoSheetRef.current?.expand();
+    infoSheetRef.current?.present();
   }, []);
 
   const openErrorSheet = useCallback(() => {
-    errorSheetRef.current?.expand();
+    errorSheetRef.current?.present();
   }, []);
 
   const handleCloseErrorSheet = useCallback(() => {
-    errorSheetRef.current?.close();
+    errorSheetRef.current?.dismiss();
   }, []);
 
   const handleCloseInfoSheet = useCallback(() => {
-    infoSheetRef.current?.close();
+    infoSheetRef.current?.dismiss();
   }, []);
 
   return {

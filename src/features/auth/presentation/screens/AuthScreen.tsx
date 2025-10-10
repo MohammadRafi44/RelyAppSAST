@@ -72,7 +72,7 @@ const AuthScreen = () => {
             </ThemedText>
             <TouchableOpacity>
               <ThemedText variant="onPrimary" style={styles.helpLink}>
-                {t('employeeId.tapHere', 'tap here')}
+                {t('employeeId.tapHere', 'Tap here')}
               </ThemedText>
             </TouchableOpacity>
           </ThemedView>

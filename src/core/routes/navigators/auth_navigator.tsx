@@ -2,9 +2,17 @@ import React from 'react';
 import navigationStrings from '../routes';
 import * as Screens from '../routes_barrel';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import GlobalErrors from '@component/GlobalErrors';
+import { useSelector } from 'react-redux';
+import { RootState } from '@reduxjs/toolkit/query';
+
+
 
 export default function () {
+
   const Stack = createNativeStackNavigator();
+
+
   return (
     <Stack.Navigator>
       {/* <Stack.Screen
@@ -12,6 +20,7 @@ export default function () {
         component={Screens.DemoScreen}
         options={{ headerShown: false }}
       /> */}
+
       <Stack.Screen
         name={navigationStrings.ONBOARDING_SCREEN}
         component={Screens.OnboardingScreen}
@@ -27,6 +36,14 @@ export default function () {
         component={Screens.AuthScreen}
         options={{ headerShown: false }}
       />
+      
+      <Stack.Screen
+        name={navigationStrings.REAUTH_SCREEN}
+        component={Screens.ReAuthScreen}
+        options={{ headerShown: false }}
+      />
+      
+   
       <Stack.Screen
         name={navigationStrings.OTP_SCREEN}
         component={Screens.OTPScreen}
@@ -45,6 +62,11 @@ export default function () {
       <Stack.Screen
         name={navigationStrings.SUCCESS_SCREEN}
         component={Screens.SuccessScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.GLOBAL_ERRORS_SCREEN}
+        component={Screens.GlobalErrors}
         options={{ headerShown: false }}
       />
       <Stack.Screen

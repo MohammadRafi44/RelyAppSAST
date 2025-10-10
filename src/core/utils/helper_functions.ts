@@ -27,3 +27,9 @@ export const convertBase64ToDataUrl = (base64: string): string => {
   if (!base64) return '';
   return `data:image/jpeg;base64,${base64}`;
 };
+
+// Re-export date utilities for backward compatibility
+export { 
+  formatDateToDDMMYYYY, 
+  formatDateToMMDDYYYY 
+} from './dateUtils';

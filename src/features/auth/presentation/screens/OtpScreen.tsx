@@ -1,20 +1,16 @@
-import React from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import ArrowBack from '@component/ArrowBack';
+import InfoBottomSheet from '@component/InfoBottomSheet';
 import { ThemedButton } from '@component/ThemedButton';
 import { ThemedText } from '@component/ThemedText';
 import { ThemedView } from '@component/ThemedView';
-import ArrowBack from '@component/ArrowBack';
-import InfoBottomSheet from '@component/InfoBottomSheet';
-import { useAppLocalization, useAppTheme } from '@core/hooks';
-import { OtpInput } from 'react-native-otp-entry';
-import { createOtpScreenStyles } from '../styles/otpScreenStyles';
-import { useOtpScreenLogic } from '../../hooks/useOtpScreenLogic';
 import WrapperScreen from '@component/WrapperScreen';
+import { useAppLocalization, useAppTheme } from '@core/hooks';
+import { ETextVariant } from '@visuals/app_fonts';
+import React from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { OtpInput } from 'react-native-otp-entry';
+import { useOtpScreenLogic } from '../../hooks/useOtpScreenLogic';
+import { createOtpScreenStyles } from '../styles/otpScreenStyles';
 
 export const OTPScreen: React.FC = () => {
   const { colors } = useAppTheme();
@@ -38,13 +34,12 @@ export const OTPScreen: React.FC = () => {
     openErrorSheet,
   } = useOtpScreenLogic();
 
-
   return (
     <WrapperScreen>
       <KeyboardAvoidingView
         style={styles.flex1}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 80 : 0}
+        keyboardVerticalOffset={0}
       >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -56,8 +51,17 @@ export const OTPScreen: React.FC = () => {
             <ThemedView style={styles.container}>
               <ArrowBack />
 
-              <ThemedText style={styles.title}>{t('otp.title')}</ThemedText>
-              <ThemedText style={styles.subtitle} variant="onSurfaceVariant">
+              <ThemedText
+                style={styles.title}
+                size={ETextVariant.Size_07_Weight_500}
+              >
+                {t('otp.title')}
+              </ThemedText>
+              <ThemedText
+                style={styles.subtitle}
+                size={ETextVariant.Size_03_Weight_400}
+                variant="onSurfaceVariant"
+              >
                 {t('otp.subtitle', { phoneMasked: phoneNumber || '***345' })}
               </ThemedText>
 
@@ -87,12 +91,17 @@ export const OTPScreen: React.FC = () => {
 
               {/* Error */}
               {error && (
-                <ThemedText style={styles.errorText} overrideTheme>
-                  {error}
+                <ThemedText
+                  style={styles.errorText}
+                  overrideTheme
+                  size={ETextVariant.Size_02_Weight_400}
+                >
+                  {error}{' '}
                   <ThemedText
                     style={styles.link}
                     onPress={openErrorSheet}
                     overrideTheme
+                    size={ETextVariant.Size_02_Weight_500}
                   >
                     {t('common.tapHere')}
                   </ThemedText>
@@ -105,19 +114,21 @@ export const OTPScreen: React.FC = () => {
                   <ThemedText
                     style={styles.resendText}
                     variant="onSurfaceVariant"
+                    size={ETextVariant.Size_02_Weight_400}
                   >
                     {t('otp.resendCountdown', { seconds })}
                   </ThemedText>
                 ) : (
-                  <TouchableOpacity
-                    onPress={handleResendOtp}
+                  <ThemedButton
                     style={styles.resendButton}
+                    onPress={handleResendOtp}
+                    variant="outline"
+                    textStyle={styles.resendButtonText}
+                    text={
+                      isResending ? t('otp.sending') : t('otp.resendButton')
+                    }
                     disabled={isResending}
-                  >
-                    <ThemedText style={styles.resendButtonText}>
-                      {isResending ? t('otp.sending') : t('otp.resendButton')}
-                    </ThemedText>
-                  </TouchableOpacity>
+                  />
                 )}
               </ThemedView>
             </ThemedView>
