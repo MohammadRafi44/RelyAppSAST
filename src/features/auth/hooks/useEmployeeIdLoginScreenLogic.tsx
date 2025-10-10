@@ -1,4 +1,4 @@
-import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigate } from '@routes/navigation_handler';
 import routes from '@routes/routes';
 import { useCallback, useRef, useState } from 'react';
@@ -14,27 +14,27 @@ export const useEmployeeIdLoginScreenLogic = () => {
   const [generateOtp, { isLoading }] = useGenerateOtpMutation();
 
   // Refs for bottom sheets
-  const infoSheetRef = useRef<BottomSheet>(null);
-  const errorSheetRef = useRef<BottomSheet>(null);
+  const infoSheetRef = useRef<BottomSheetModal>(null);
+  const errorSheetRef = useRef<BottomSheetModal>(null);
 
   /**
    * Bottom sheet handlers
    */
   const openInfoSheet = useCallback(() => {
-    infoSheetRef.current?.expand();
+    infoSheetRef.current?.present();
   }, []);
 
   const openErrorSheet = useCallback(() => {
-    errorSheetRef.current?.expand();
+    errorSheetRef.current?.present();
   }, []);
 
   const handleCloseErrorSheet = useCallback(() => {
-    errorSheetRef.current?.close();
+    errorSheetRef.current?.dismiss();
     setError(null);
   }, []);
 
   const handleCloseInfoSheet = useCallback(() => {
-    infoSheetRef.current?.close();
+    infoSheetRef.current?.dismiss();
   }, []);
 
   const handleContinue = useCallback(async () => {

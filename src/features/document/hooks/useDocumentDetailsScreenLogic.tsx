@@ -5,7 +5,7 @@ import {
 } from '@core/hooks';
 import { goBack, navigate } from '@routes/navigation_handler';
 import { useCallback, useEffect, useRef } from 'react';
-import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import {
   documentDetailsData,
   getDocumentKey,
@@ -82,7 +82,7 @@ interface DocumentDetailsScreenLogic {
   selectFromFiles: () => Promise<void>;
 
   // Bottom Sheet State
-  documentUpdateBottomSheetRef: React.RefObject<BottomSheet | null>;
+  documentUpdateBottomSheetRef: React.RefObject<BottomSheetModal | null>;
   handleUpdateDocumentPress: () => void;
   handleCameraPress: () => Promise<void>;
   handleGalleryPress: () => Promise<void>;
@@ -97,7 +97,7 @@ export const useDocumentDetailsScreenLogic = ({
   const styles = createDocumentDetailsStyles(colors, isRTL);
 
   // Bottom sheet ref for document update selection
-  const documentUpdateBottomSheetRef = useRef<BottomSheet>(null);
+  const documentUpdateBottomSheetRef = useRef<BottomSheetModal>(null);
 
   const {
     selectedImage,
@@ -164,8 +164,8 @@ export const useDocumentDetailsScreenLogic = ({
     console.log('Bottom sheet ref:', documentUpdateBottomSheetRef.current);
 
     if (documentUpdateBottomSheetRef.current) {
-      console.log('Expanding bottom sheet...');
-      documentUpdateBottomSheetRef.current.expand();
+      console.log('Presenting bottom sheet...');
+      documentUpdateBottomSheetRef.current.present();
     } else {
       console.log('Bottom sheet ref is null!');
     }
@@ -173,7 +173,7 @@ export const useDocumentDetailsScreenLogic = ({
 
   // Document update selection handlers
   const handleCameraPress = async () => {
-    documentUpdateBottomSheetRef.current?.close();
+    documentUpdateBottomSheetRef.current?.dismiss();
     try {
       await selectFromCamera();
       // Navigate to DocumentReviewScreen after successful selection
@@ -197,7 +197,7 @@ export const useDocumentDetailsScreenLogic = ({
   };
 
   const handleGalleryPress = async () => {
-    documentUpdateBottomSheetRef.current?.close();
+    documentUpdateBottomSheetRef.current?.dismiss();
     try {
       await selectFromGallery();
       // Navigate to DocumentReviewScreen after successful selection
@@ -220,7 +220,7 @@ export const useDocumentDetailsScreenLogic = ({
   };
 
   const handleFilesPress = async () => {
-    documentUpdateBottomSheetRef.current?.close();
+    documentUpdateBottomSheetRef.current?.dismiss();
     try {
       await selectFromFiles();
       // Navigate to DocumentReviewScreen after successful selection

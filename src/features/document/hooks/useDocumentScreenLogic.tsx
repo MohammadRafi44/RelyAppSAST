@@ -22,11 +22,11 @@ export const useDocumentScreenLogic = () => {
   };
 
   const openWarningSheet = useCallback(() => {
-    warningSheetRef.current?.expand();
+    warningSheetRef.current?.present();
   }, []);
 
   const handleCloseWarningSheet = useCallback(() => {
-    warningSheetRef.current?.close();
+    warningSheetRef.current?.dismiss();
   }, []);
 
   // ✅ Using the utility function from DocumentType enum
@@ -88,12 +88,12 @@ export const useDocumentScreenLogic = () => {
     if (isFormValid()) {
       console.log('Form submitted:', form);
       // Open the submission confirmation bottom sheet
-      submitSheetRef.current?.expand();
+      submitSheetRef.current?.present();
     }
   };
 
   const handleCloseSubmitSheet = () => {
-    submitSheetRef.current?.close();
+    submitSheetRef.current?.dismiss();
     // Navigate to document screen and replace current screen in stack
     resetAndNavigate(routes.DOCUMENT_SCREEN);
   };
