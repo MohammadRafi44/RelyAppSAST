@@ -16,6 +16,8 @@ import { createEmployeeIdLoginStyles } from '../styles/employeeIdLoginStyles';
 import ArrowBack from '@component/ArrowBack';
 import ScreenWrapper from '@component/ScreenWrapper';
 import InfoBottomSheet from '@component/InfoBottomSheet';
+import { ETextVariant } from '@visuals/app_fonts';
+import { InfoIcon } from '@assets/svgs';
 
 export const EmployeeIdLoginScreen: React.FC = () => {
   const { colors } = useAppTheme();
@@ -42,7 +44,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+        keyboardVerticalOffset={0}
       >
         <ScrollView
           contentContainerStyle={styles.scrollContent}
@@ -53,10 +55,17 @@ export const EmployeeIdLoginScreen: React.FC = () => {
               {/* Header with Back Arrow */}
               <ArrowBack />
 
-              <ThemedText style={styles.title}>
+              <ThemedText
+                style={styles.title}
+                size={ETextVariant.Size_07_Weight_500}
+              >
                 {t('employeeId.title')}
               </ThemedText>
-              <ThemedText style={styles.subtitle} variant="onSurfaceVariant">
+              <ThemedText
+                style={styles.subtitle}
+                variant="onSurfaceVariant"
+                size={ETextVariant.Size_03_Weight_400}
+              >
                 {t('employeeId.subtitle')}
               </ThemedText>
 
@@ -75,6 +84,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
                       isInputFocused && styles.labelFocused,
                       error && styles.labelError,
                     ]}
+                    size={ETextVariant.Size_01_Weight_400}
                     overrideTheme
                   >
                     {t('employeeId.label')}
@@ -93,25 +103,23 @@ export const EmployeeIdLoginScreen: React.FC = () => {
                     // editable={!isLoading}
                   />
                 </ThemedView>
-                <TouchableOpacity
-                  onPress={openInfoSheet}
-                  style={{ alignSelf: 'center' }}
-                >
-                  <Icon
-                    name="information-circle-outline"
-                    size={styles.iconSize.fontSize}
-                    color={colors.PRIMARY}
-                  />
+                <TouchableOpacity onPress={openInfoSheet}>
+                  <InfoIcon color={colors.PRIMARY} />
                 </TouchableOpacity>
               </ThemedView>
 
               {error && (
-                <ThemedText style={styles.errorText} overrideTheme>
+                <ThemedText
+                  style={styles.errorText}
+                  overrideTheme
+                  size={ETextVariant.Size_02_Weight_400}
+                >
                   {error}{' '}
                   <ThemedText
                     style={styles.link}
                     onPress={openErrorSheet}
                     overrideTheme
+                    size={ETextVariant.Size_02_Weight_500}
                   >
                     {t('employeeId.tapHere')}
                   </ThemedText>
@@ -126,7 +134,6 @@ export const EmployeeIdLoginScreen: React.FC = () => {
               }
               disabled={!employeeId.trim() || isLoading}
             />
-
             <InfoBottomSheet
               bottomSheetRef={infoSheetRef as any}
               title={t('employeeId.employeeIdQuery')}
