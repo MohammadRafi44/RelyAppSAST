@@ -16,4 +16,12 @@ export const createProfileAvatarStyles = (colors: ColorScheme) => StyleSheet.cre
   avatarImage: {
     // Image styles will be applied inline with size
   },
+  uploadingOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    backgroundColor: colors.BLACK30,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });

@@ -1,4 +1,4 @@
-import { DocumentType } from '../enums';
+import { DocumentType } from '@core/types/DocumentType';
 
 /**
  * Helper function to get document key from DocumentType enum

@@ -13,11 +13,9 @@ import {
   CollectButton,
 } from '../data/documentData';
 import { createDocumentDetailsStyles } from '../presentation/styles';
-import { DocumentType } from '../enums';
-import {
-  useGetEmployeeRecordMutation,
-  useDownloadDocumentMutation,
-} from '../service/document_controller';
+import { DocumentType } from '@core/types/DocumentType';
+import { useGetEmployeeRecordMutation } from '@core/services/employeeService';
+import { useDownloadDocumentMutation } from '../service/document_controller';
 import { extractDocumentIds } from '../utils/documentUtils';
 import routes from '@routes/routes';
 

@@ -18,6 +18,7 @@ const ProfileEditScreen: React.FC = () => {
   const {
     profilePictureBottomSheetRef,
     isSelecting,
+    isUpdatingProfile,
     handleProfileImagePress,
     handlePersonalDetailsPress,
     handleEmergencyContactPress,
@@ -54,6 +55,7 @@ const ProfileEditScreen: React.FC = () => {
                 name={t('profile.personalData.name', 'Salem Haddad')}
                 size={styles.profileImage.width}
                 avatarBackgroundColor={colors.DEEP_PURPLE}
+                isUploading={isUpdatingProfile}
               />
               <TouchableOpacity
                 style={styles.editImageButton}

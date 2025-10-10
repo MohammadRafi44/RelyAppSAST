@@ -3,20 +3,23 @@ import { useAppTheme } from '@core/hooks';
 import { RootState } from '@core/state/root_reducer';
 import FastImage from '@d11/react-native-fast-image';
 import React from 'react';
+import { ActivityIndicator } from 'react-native';
 import { useSelector } from 'react-redux';
-import { createProfileAvatarStyles } from '../styles/ProfileAvatarStyles';
 import { useGetProfilePictureQuery } from '../../services/profile_controller';
+import { createProfileAvatarStyles } from '../styles/ProfileAvatarStyles';
 
 interface ProfileAvatarProps {
   name: string;
   size: number;
   avatarBackgroundColor?: string;
+  isUploading?: boolean;
 }
 
 export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   name,
   size,
   avatarBackgroundColor,
+  isUploading = false, // Upload indicator
 }) => {
   const { colors } = useAppTheme();
   const styles = createProfileAvatarStyles(colors);
@@ -46,23 +49,19 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   const avatarSize = size;
 
   // Show profile picture from API if available, otherwise show initials
-  if (profilePictureUri) {
-    return (
-      <FastImage
-        source={{ uri: profilePictureUri }}
-        style={[
-          styles.avatarImage,
-          {
-            width: avatarSize,
-            height: avatarSize,
-            borderRadius: avatarSize / 2,
-          },
-        ]}
-      />
-    );
-  }
-
-  return (
+  const avatarContent = profilePictureUri ? (
+    <FastImage
+      source={{ uri: profilePictureUri }}
+      style={[
+        styles.avatarImage,
+        {
+          width: avatarSize,
+          height: avatarSize,
+          borderRadius: avatarSize / 2,
+        },
+      ]}
+    />
+  ) : (
     <ThemedView
       style={[
         styles.avatarContainer,
@@ -80,6 +79,27 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
       >
         {initials}
       </ThemedText>
+    </ThemedView>
+  );
+
+  return (
+    <ThemedView overrideTheme>
+      {avatarContent}
+      {isUploading && (
+        <ThemedView
+          style={[
+            styles.uploadingOverlay,
+            {
+              width: avatarSize,
+              height: avatarSize,
+              borderRadius: avatarSize / 2,
+            },
+          ]}
+          overrideTheme
+        >
+          <ActivityIndicator size="small" color={colors.PRIMARY} />
+        </ThemedView>
+      )}
     </ThemedView>
   );
 };
