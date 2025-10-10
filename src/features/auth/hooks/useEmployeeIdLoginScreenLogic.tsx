@@ -5,13 +5,14 @@ import { useCallback, useRef, useState } from 'react';
 import { useGenerateOtpMutation } from '../services/auth_controller';
 import { OtpGenerateResponse } from '../types/api_types';
 import { useSelector } from 'react-redux';
-import { RootState } from '@reduxjs/toolkit/query';
+import { RootState } from '@core/state/root_reducer';
+
 
 export const useEmployeeIdLoginScreenLogic = () => {
   const [isInputFocused, setIsInputFocused] = useState(false);
-  const [employeeId, setEmployeeId] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const user = useSelector((state: RootState) => state.auth);
+  const [employeeId, setEmployeeId] = useState(user.employeeDetails?.EmployeeNumber);
+  const [error, setError] = useState<string | null>(null);
 
   // API mutation
   const [generateOtp, { isLoading }] = useGenerateOtpMutation();
@@ -45,7 +46,7 @@ export const useEmployeeIdLoginScreenLogic = () => {
   }, []);
 
   const handleContinue = useCallback(async () => {
-    if (!employeeId.trim()) {
+    if (!employeeId?.trim()) {
       setError('Please enter your employee ID');
       return;
     }

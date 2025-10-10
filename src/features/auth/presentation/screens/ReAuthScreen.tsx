@@ -95,9 +95,7 @@ export const ReAuthScreen: React.FC = () => {
                   <TextInput
                     style={styles.input}
                     keyboardType="number-pad"
-                  
-                   
-                    value={employeeId || user.employeeDetails?.EmployeeNumber}
+                    value={employeeId}
                     onChangeText={setEmployeeId}
                     placeholder={'XXXXXXXX'}
                     placeholderTextColor={colors.ON_SURFACE_VARIANT}

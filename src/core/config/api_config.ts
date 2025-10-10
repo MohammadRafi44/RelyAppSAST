@@ -8,25 +8,35 @@ import { API_TAGS } from './api_tags';
 const handleGlobalError = (error: any) => {
   console.log('🔍 Checking for 500 error:', error);
   
-  // Check for 500 server error
+  // Check for 500 server error (HTTP status)
   if (error?.status === 500 || error?.originalStatus === 500) {
-    console.log('🚨 500 error detected, navigating to GlobalErrors screen');    
-    // Navigate to GlobalErrors screen for technical issues
-    (navigationRef.current as any)?.navigate(routes.GLOBAL_ERRORS_SCREEN, {
-      issueType: 'technical',
-      title: 'We are experiencing technical issues',
-      subtitle: 'Apologies for the inconvenience. Please try again after sometime',
-      buttonText: 'Try Again',
-      onButtonPress: () => {
-        // Navigate back to the previous screen or dashboard
-        navigationRef.current?.goBack();
-      },
-    });
-    
-    return true; // Indicate that error was handled globally
+    console.log('🚨 500 HTTP error detected, navigating to GlobalErrors screen');    
+    navigateToGlobalErrors();
+    return true;
+  }
+  
+  // Check for 500 error in response data (when server returns 200 with error message)
+  if (error?.data && error.data.Message === "An unexpected error occurred.") {
+    console.log('🚨 500 server error detected in response data, navigating to GlobalErrors screen');
+    navigateToGlobalErrors();
+    return true;
   }
   
   return false; // Error was not handled globally
+};
+
+// ✅ Navigate to GlobalErrors screen
+const navigateToGlobalErrors = () => {
+  (navigationRef.current as any)?.navigate(routes.GLOBAL_ERRORS_SCREEN, {
+    issueType: 'technical',
+    title: 'We are experiencing technical issues',
+    subtitle: 'Apologies for the inconvenience. Please try again after sometime',
+    buttonText: 'Try Again',
+    onButtonPress: () => {
+      // Navigate back to the previous screen or dashboard
+      navigationRef.current?.goBack();
+    },
+  });
 };
 
 // ✅ Custom base query with retry logic and global error handling
@@ -105,6 +115,23 @@ const baseQueryWithErrorHandling = (baseQuery: any) => {
     if (result.error && handleGlobalError(result.error)) {
       // Mark as handled globally so individual hooks don't process it
       return { ...result, error: { ...result.error, handledGlobally: true } };
+    }
+    
+    // Check for 500 errors in successful responses (when server returns 200 with error message)
+    if (result.data && result.data.Message === "An unexpected error occurred.") {
+      console.log('🚨 500 server error detected in successful response, converting to error');
+      const errorResult = {
+        error: {
+          status: 500,
+          data: result.data,
+          handledGlobally: true
+        }
+      };
+      
+      // Handle the error globally
+      handleGlobalError(errorResult.error);
+      
+      return errorResult;
     }
     
     return result;
