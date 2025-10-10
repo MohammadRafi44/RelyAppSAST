@@ -71,6 +71,11 @@
     "biometric": {
       "title": "Enable biometric access",
       "subtitle": "So you can log in instantly and securely to your account.",
+      "enableTitle": "Enable Face ID/Fingerprint access?",
+      "enableDescription": "Use your Face ID or your fingerprint to sign in faster, safer and more seamlessly.",
+      "promptMessage": "Confirm your identity to enable biometric login",
+      "enable": "Enable",
+      "notNow": "Not Now",
       "notAvailableTitle": "Biometric Not Available",
       "notAvailableDescription": "Your device does not support biometric authentication.",
       "errorTitle": "Error",

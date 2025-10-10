@@ -8,6 +8,7 @@ import { useVerifyOtpMutation } from '../services/auth_controller';
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
 import { storeTokens, TokenData } from '@core/utils/tokenStorage';
+import { showToast } from '@utils/toastService';
 
 export const useOtpScreenLogic = () => {
   const route = useRoute<any>();
@@ -165,7 +166,7 @@ export const useOtpScreenLogic = () => {
     setTimeout(() => {
       setSeconds(30);
       setIsResending(false);
-      Alert.alert('Info', 'OTP resent successfully');
+      showToast('info', 'OTP resent successfully');
     }, 1000);
   };
 
