@@ -4,11 +4,14 @@ import routes from '@routes/routes';
 import { useCallback, useRef, useState } from 'react';
 import { useGenerateOtpMutation } from '../services/auth_controller';
 import { OtpGenerateResponse } from '../types/api_types';
+import { useSelector } from 'react-redux';
+import { RootState } from '@reduxjs/toolkit/query';
 
 export const useEmployeeIdLoginScreenLogic = () => {
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [employeeId, setEmployeeId] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const user = useSelector((state: RootState) => state.auth);
 
   // API mutation
   const [generateOtp, { isLoading }] = useGenerateOtpMutation();
@@ -16,6 +19,10 @@ export const useEmployeeIdLoginScreenLogic = () => {
   // Refs for bottom sheets
   const infoSheetRef = useRef<BottomSheetModal>(null);
   const errorSheetRef = useRef<BottomSheetModal>(null);
+
+  const handleLoginWithDifferent = useCallback(() => {
+    navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN);
+  }, []);
 
   /**
    * Bottom sheet handlers
@@ -92,5 +99,7 @@ export const useEmployeeIdLoginScreenLogic = () => {
     handleContinue,
     infoSheetRef,
     errorSheetRef,
+    user,
+    handleLoginWithDifferent,
   };
 };

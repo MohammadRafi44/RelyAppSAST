@@ -10,25 +10,15 @@ import { useAppLocalization, useAppTheme } from '@core/hooks';
 import BenefitList from '../components/BenefitList';
 import { createOnboardingStyles } from '../styles/onboardingStyles';
 import PolicyBottomSheet from '../components/PolicyBottomSheet';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import routes from '@routes/routes';
-import { navigate } from '@routes/navigation_handler';
 import { ETextVariant } from '@visuals/app_fonts';
+import { useOnboardingScreenLogic } from '../../hooks/useOnboardingScreenLogic';
 
 export const OnboardingScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
   const { colors } = useAppTheme();
   const styles = createOnboardingStyles(colors, isRTL);
+  const { handleTermsAndConditions, handlePrivacyPolicy, handleGetStarted, privacyPolicySheetRef, tcSheetRef } = useOnboardingScreenLogic();
 
-  const privacyPolicySheetRef = useRef<BottomSheetModal>(null);
-  const tcSheetRef = useRef<BottomSheetModal>(null);
-
-  const handlePrivacyPolicy = () => {
-    privacyPolicySheetRef.current?.present();
-  };
-  const handleTermsAndConditions = () => {
-    tcSheetRef.current?.present();
-  };
 
   return (
     <ScreenWrapper style={styles.container}>
@@ -82,7 +72,7 @@ export const OnboardingScreen: React.FC = () => {
           <ThemedButton
             text={t('login.cta')}
             style={styles.cta}
-            onPress={() => navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN)}
+            onPress={handleGetStarted}
           />
         </ThemedView>
         <PolicyBottomSheet

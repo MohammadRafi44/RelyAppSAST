@@ -121,7 +121,7 @@ export const useProfileEditScreenLogic = () => {
     profilePictureBottomSheetRef.current?.expand();
   };
 
-  // Profile picture selection handlers
+  // Profile picture selection handle rs
   const handleCameraPress = async () => {
     profilePictureBottomSheetRef.current?.close();
     await selectFromCamera();
