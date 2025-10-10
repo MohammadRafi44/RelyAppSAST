@@ -5,7 +5,7 @@ import { ThemedView } from '@component/ThemedView';
 import ArrowBack from '@component/ArrowBack';
 import WrapperScreen from '@component/WrapperScreen';
 import colors from '@visuals/colors';
-
+import { useAppLocalization } from '@core/hooks';
 
 import { TechnicalErrorIcon, NetworkErrorIcon } from '@assets/svgs'
 
@@ -32,13 +32,20 @@ interface GlobalErrorsProps {
 }
 
 const GlobalErrors: React.FC<GlobalErrorsProps> = ({ route }) => {
+  const { t } = useAppLocalization();
+  
   const {
     issueType = 'technical',
-    title = 'We are experiencing technical issues',
-    subtitle = 'Apologies for the inconvenience. Please try again after sometime',
-    buttonText = 'Try Again',
+    title,
+    subtitle,
+    buttonText,
     onButtonPress = () => { },
   } = route?.params || {};
+
+  // Get localized text based on issue type, with fallback to custom params
+  const localizedTitle = title || t(`globalErrors.${issueType}.title`);
+  const localizedSubtitle = subtitle || t(`globalErrors.${issueType}.subtitle`);
+  const localizedButtonText = buttonText || t(`globalErrors.${issueType}.buttonText`);
 
   let ImageComponent = issueType === 'technical' ? TechnicalErrorIcon : NetworkErrorIcon;
   return (
@@ -47,11 +54,11 @@ const GlobalErrors: React.FC<GlobalErrorsProps> = ({ route }) => {
       <ThemedView style={styles.content}>
         <ImageComponent />
         <ThemedView style={styles.textBlock}>
-          <ThemedText size={"Size_07_Weight_500"} style={styles.title}>{title}</ThemedText>
-          <ThemedText size={"Size_03_Weight_400"} style={styles.subtitle}>{subtitle}</ThemedText>
+          <ThemedText size={"Size_07_Weight_500"} style={styles.title}>{localizedTitle}</ThemedText>
+          <ThemedText size={"Size_03_Weight_400"} style={styles.subtitle}>{localizedSubtitle}</ThemedText>
         </ThemedView>
       </ThemedView>
-      <ThemedButton text={buttonText} onPress={onButtonPress} />
+      <ThemedButton text={localizedButtonText} onPress={onButtonPress} />
     </WrapperScreen>
   );
 };

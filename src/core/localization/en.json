@@ -426,5 +426,17 @@
     "submitTitle": "Your document data has been sent for review",
     "submitMessage": "We will send you a notification when your passport is approved.",
     "okButton": "OK"
+  },
+  "globalErrors": {
+    "technical": {
+      "title": "We are experiencing technical issues",
+      "subtitle": "Apologies for the inconvenience. Please try again after sometime",
+      "buttonText": "Try Again"
+    },
+    "network": {
+      "title": "Network connection issue",
+      "subtitle": "Please check your internet connection and try again",
+      "buttonText": "Retry"
+    }
   }
 }
