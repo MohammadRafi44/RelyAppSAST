@@ -3,7 +3,7 @@ import BottomSheet from "@gorhom/bottom-sheet";
 import { navigate } from "@routes/navigation_handler";
 import routes from "@routes/routes";
 import { useImageSelection } from "@core/hooks";
-import { useGetProfilePictureQuery, useUpdateProfilePictureMutation } from "../services/profile_controller";
+import { useGetProfilePictureQuery, useUpdateProfilePictureMutation, useGetEmployeeDetailsQuery } from "../services/profile_controller";
 
 export const useProfileEditScreenLogic = () => {
   // TODO: Needs to be updated to the actual employee number
@@ -25,11 +25,25 @@ export const useProfileEditScreenLogic = () => {
 
   // Get current profile picture data to get photoId
   const { data: profilePictureData } = useGetProfilePictureQuery({ employeeNumber });
+
+  
+  // Get employee details - you can customize the details array as needed
+  const { 
+    data: employeeDetailsData, 
+    isLoading: isLoadingEmployeeDetails,
+    error: employeeDetailsError 
+  } = useGetEmployeeDetailsQuery({ 
+    employeeNumber: '90035700', //TODO: Needs to be updated to the actual employee number
+    details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] // Configurable details
+  });
   
   // Update profile picture mutation
   const [updateProfilePicture, { isLoading: isUpdatingProfile }] = useUpdateProfilePictureMutation();
 
   console.log('selectedImage', selectedImage);
+  console.log('employeeDetailsData', employeeDetailsData);
+  console.log('isLoadingEmployeeDetails', isLoadingEmployeeDetails);
+  console.log('employeeDetailsError', employeeDetailsError);
   const handleBackPress = () => {
     console.log('Back pressed');
     // Navigation.goBack();
@@ -112,6 +126,9 @@ export const useProfileEditScreenLogic = () => {
     selectedImage,
     isSelecting,
     isUpdatingProfile,
+    employeeDetailsData,
+    isLoadingEmployeeDetails,
+    employeeDetailsError,
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,

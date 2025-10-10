@@ -18,4 +18,6 @@ export const endPoints = {
     `/${employeeNumber}/profile-picture`,
   UPDATE_PROFILE_PICTURE: (employeeNumber: string, photoId: string) =>
     `/${employeeNumber}/profile-picture/${photoId}`,
+  GET_EMPLOYEE_DETAILS: (employeeNumber: string) =>
+    `/${employeeNumber}`,
 };

@@ -26,7 +26,41 @@ const ProfileEditScreen: React.FC = () => {
     handleGalleryPress,
     handleFilesPress,
     handleDrivePress,
+    employeeDetailsData,
+    isLoadingEmployeeDetails,
+    employeeDetailsError, 
   } = useProfileEditScreenLogic();
+
+  // Helper function to get employee name
+  const getEmployeeName = () => {
+    if (isLoadingEmployeeDetails) return 'Loading...';
+    if (employeeDetailsError) return '';
+    if (!employeeDetailsData?.Data?.NameInfo) return '';
+    
+    const { FirstName, LastName, MiddleName } = employeeDetailsData.Data.NameInfo;
+    return [FirstName, MiddleName, LastName].filter(Boolean).join(' ') || '';
+  };
+
+  // Helper function to get employee role
+  const getEmployeeRole = () => {
+    if (isLoadingEmployeeDetails) return 'Loading...';
+    if (employeeDetailsError) return '';
+    if (!employeeDetailsData?.Data?.WorkRelationshipInfo?.[0]?.Assignments?.[0]?.PositionName) {
+      return '';
+    }
+    return employeeDetailsData.Data.WorkRelationshipInfo[0].Assignments[0].PositionName;
+  };
+
+  // Helper function to get phone number
+  const getPhoneNumber = () => {
+    if (isLoadingEmployeeDetails) return 'Loading...';
+    if (employeeDetailsError) return '';
+    if (!employeeDetailsData?.Data?.PhoneInfo?.[0]?.PhoneNumber) {
+      return '';
+    }
+    return employeeDetailsData.Data.PhoneInfo[0].PhoneNumber;
+  };
+
 
   return (
     <WrapperScreen style={styles.container}>
@@ -51,7 +85,7 @@ const ProfileEditScreen: React.FC = () => {
               overrideTheme
             >
               <ProfileAvatar
-                name={t('profile.personalData.name', 'Salem Haddad')}
+                name={getEmployeeName()}
                 size={styles.profileImage.width}
                 avatarBackgroundColor={colors.DEEP_PURPLE}
               />
@@ -72,13 +106,13 @@ const ProfileEditScreen: React.FC = () => {
                 style={styles.profileName}
                 size={ETextVariant.Size_06_Weight_500}
               >
-                {t('profile.personalData.name', 'Salem Haddad')}
+                {getEmployeeName()}
               </ThemedText>
               <ThemedText
                 style={styles.profileRole}
                 size={ETextVariant.Size_03_Weight_400}
               >
-                {t('profile.personalData.role', 'Technician')}
+                {getEmployeeRole()}
               </ThemedText>
             </ThemedView>
           </ThemedView>
@@ -96,9 +130,9 @@ const ProfileEditScreen: React.FC = () => {
               {t('profile.edit.idAndContact', 'ID and contact information')}
             </ThemedText>
             <ProfileInfoCard
-              emiratesId="123456"
-              employeeId="987654"
-              mobileNumber="+971 789 578 389"
+              emiratesId={isLoadingEmployeeDetails ? 'Loading...' : (employeeDetailsData?.Data?.EmiratesID || '')}
+              employeeId={isLoadingEmployeeDetails ? 'Loading...' : (employeeDetailsData?.Data?.EmployeeNumber || '')}
+              mobileNumber={getPhoneNumber()}
             />
           </ThemedView>
 

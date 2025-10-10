@@ -5,6 +5,8 @@ import {
   ProfilePictureRequest,
   UpdateProfilePictureRequest,
   UpdateProfilePictureResponse,
+  EmployeeDetailsRequest,
+  EmployeeDetailsResponse,
 } from '../types/api_types';
 import { setProfilePicture } from 'src/features/auth/state/auth_slice';
 import { convertBase64ToDataUrl } from '@core/utils/helper_functions';
@@ -100,9 +102,53 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
       },
       invalidatesTags: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE]
     }),
+    // Get Employee Details
+    getEmployeeDetails: builder.query<
+      EmployeeDetailsResponse,
+      EmployeeDetailsRequest
+    >({
+      queryFn: async (
+        { employeeNumber, details },
+        { getState, dispatch },
+        extraOptions,
+        baseQuery,
+      ) => {
+        try {
+          const result = await baseQuery({
+            url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Cache-Control': 'no-cache',
+              'Ocp-Apim-Subscription-Key': '8c7d760e030a4d5da3c56c0653ce14c8', // Employee details specific key
+            },
+            body: {
+              Details: details || ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'],
+            },
+          });
+
+          if (result.error) {
+            return { error: result.error };
+          }
+
+          const responseData = result.data as EmployeeDetailsResponse;
+
+          // Here you can dispatch to Redux if needed
+          // dispatch(setEmployeeDetails(responseData.Data));
+
+          return { data: responseData };
+        } catch (error) {
+          return { error: { status: 'FETCH_ERROR', error: String(error) } };
+        }
+      },
+      providesTags: [API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS]
+    }),
   }),
   overrideExisting: true,
 });
 
-export const { useGetProfilePictureQuery, useUpdateProfilePictureMutation } =
-  extendedApi;
+export const { 
+  useGetProfilePictureQuery, 
+  useUpdateProfilePictureMutation,
+  useGetEmployeeDetailsQuery 
+} = extendedApi;
