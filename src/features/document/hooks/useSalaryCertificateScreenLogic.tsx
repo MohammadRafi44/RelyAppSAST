@@ -2,8 +2,9 @@ import { useState, useCallback, useEffect } from 'react';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { goBack } from '@routes/navigation_handler';
 import { createSalaryCertificateStyles } from '../presentation/styles';
-import { useGetEmployeeRecordMutation, useDownloadDocumentMutation } from '../service/document_controller';
-import { DocumentType } from '../enums';
+import { useGetEmployeeRecordMutation } from '@core/services/employeeService';
+import { useDownloadDocumentMutation } from '../service/document_controller';
+import { DocumentType } from '@core/types/DocumentType';
 
 interface SalaryCertificateScreenLogicProps {
   route?: {
