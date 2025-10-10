@@ -3,6 +3,8 @@
  *
  * Defines the possible document types that can be retrieved for an employee.
  * These values are used in API calls to specify which type of record to retrieve.
+ * 
+ * This enum is located in core types as it's used across multiple features.
  */
 export enum DocumentType {
   PASSPORT = 'Passport',
@@ -66,7 +68,6 @@ export const getDocumentTypeLabel = (type: DocumentType): string => {
  * Get document type from string title
  */
 export const getDocumentTypeFromTitle = (title: string): DocumentType => {
-  console.log('🚀 ~ getDocumentTypeFromTitle ~ title:', title);
   const titleMap: Record<string, DocumentType> = {
     Passport: DocumentType.PASSPORT,
     'Emirates ID': DocumentType.EMIRATES_ID,
