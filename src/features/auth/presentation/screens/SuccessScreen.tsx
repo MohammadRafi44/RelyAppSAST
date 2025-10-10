@@ -8,6 +8,7 @@ import SuccessIcon from '@assets/svgs/SuccessIcon.svg';
 import { createSuccessScreenStyles } from '../styles/successScreenStyle';
 import { useSuccessScreenLogic } from '../../hooks/useSuccessScreenLogic';
 import ScreenWrapper from '@component/ScreenWrapper';
+import { ETextVariant } from '@visuals/app_fonts';
 
 export const SuccessScreen: React.FC = () => {
   const { t } = useAppLocalization();
@@ -24,8 +25,8 @@ export const SuccessScreen: React.FC = () => {
       >
         <ThemedView style={styles.header}>
           <SuccessIcon />
-          <ThemedText style={styles.title}>{t('success.title')}</ThemedText>
-          <ThemedText style={styles.subtitle}>
+          <ThemedText style={styles.title} size={ETextVariant.Size_08_Weight_500}>{t('success.title')}</ThemedText>
+          <ThemedText style={styles.subtitle} size={ETextVariant.Size_04_Weight_400}>
             {t('success.subtitle')}
           </ThemedText>
         </ThemedView>

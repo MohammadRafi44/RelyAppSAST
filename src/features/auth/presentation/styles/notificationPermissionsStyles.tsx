@@ -1,18 +1,16 @@
-import { StyleSheet } from 'react-native';
-import {
-  _scaleFontSize,
-  _scaleHeight,
-  _scaleWidth,
-  isPortrait,
-} from '@config/ui_config';
+import { HPX, WPX } from '@config/ui_config';
+import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
-import app_fonts from '@visuals/app_fonts';
+import { StyleSheet } from 'react-native';
 
 export const createNotificationPermissionsScreenStyles = (
   colors: ColorScheme,
   isRTL: boolean = false,
 ) => {
-  const IconSize = isPortrait ? _scaleHeight(15) : _scaleWidth(20);
+  const IconSize = {
+    width: WPX(99.03),
+    height: HPX(135.51),
+  };
 
   return {
     IconSize,
@@ -20,32 +18,24 @@ export const createNotificationPermissionsScreenStyles = (
       container: {
         flex: 1,
         backgroundColor: colors.BACKGROUND,
-        paddingHorizontal: _scaleWidth(6),
-        paddingVertical: _scaleHeight(3),
+        paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+        paddingVertical: SPACE.VERTICAL.CONTAINER_SPACING,
         justifyContent: 'space-between',
       },
-      topTint: {
-        marginVertical: _scaleHeight(2),
-      },
       content: {
-        // backgroundColor: colors.SURFACE_VARIANT,
         justifyContent: 'center',
         alignItems: 'center',
       },
       title: {
-        fontFamily: app_fonts.bold,
-        fontSize: _scaleFontSize(3.8),
         textAlign: 'center',
-        marginVertical: _scaleHeight(1),
+        marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
       },
       subtitle: {
-        fontFamily: app_fonts.regular,
-        fontSize: _scaleFontSize(2),
+        marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
         textAlign: 'center',
       },
       bottomButton: {
-        marginHorizontal: _scaleWidth(1),
-        marginVertical: _scaleHeight(3),
+        marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
       },
     }),
   };

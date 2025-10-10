@@ -1,38 +1,30 @@
-import { StyleSheet, I18nManager } from 'react-native';
-import {
-  _scaleWidth,
-  _scaleHeight,
-  _scaleFontSize,
-  _scaleBorderRadius,
-} from '@config/ui_config';
+import { _scaleWidth, HPX, WPX } from '@config/ui_config';
+import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
-import app_fonts from '@visuals/app_fonts';
+import { I18nManager, StyleSheet } from 'react-native';
 
 export const createPermissionsScreenStyles = (
   colors: ColorScheme,
   isRTL: boolean = I18nManager.isRTL,
   isDark: boolean = false,
 ) => {
-  const IconSize = _scaleWidth(8); // ~42px
-
   const styles = StyleSheet.create({
     container: {
       flex: 1,
-      padding: _scaleWidth(6),
+      paddingVertical: SPACE.VERTICAL.CONTAINER_SPACING,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       backgroundColor: colors.SURFACE_VARIANT,
     },
 
     headerTitle: {
-      fontFamily: app_fonts.bold,
-      fontSize: _scaleFontSize(3.8), // ~22
       textAlign: isRTL ? 'right' : 'left',
-      marginTop: _scaleHeight(1.5),
-      marginBottom: _scaleHeight(3),
+      marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
     },
 
     card: {
       overflow: 'hidden',
-      borderRadius: _scaleBorderRadius(2),
+      borderRadius: WPX(16),
       borderWidth: 1,
       borderColor: colors.OUTLINE,
       backgroundColor: colors.BACKGROUND,
@@ -41,7 +33,8 @@ export const createPermissionsScreenStyles = (
     listItem: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
       alignItems: 'center',
-      padding: _scaleWidth(5), // ~16
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      paddingVertical: SPACE.VERTICAL.CONTAINER_SPACING,
       backgroundColor: colors.BACKGROUND,
     },
 
@@ -51,14 +44,14 @@ export const createPermissionsScreenStyles = (
     },
 
     iconBg: {
-      width: _scaleHeight(5),
-      height: _scaleHeight(5),
-      borderRadius: _scaleBorderRadius(5),
+      width: HPX(42),
+      height: HPX(42),
+      borderRadius: HPX(20),
       backgroundColor: isDark ? colors.ON_BACKGROUND : colors.SURFACE_CONTAINER,
       alignItems: 'center',
       justifyContent: 'center',
-      marginRight: isRTL ? 0 : _scaleWidth(2),
-      marginLeft: isRTL ? _scaleWidth(2) : 0,
+      marginRight: isRTL ? 0 : WPX(12),
+      marginLeft: isRTL ? WPX(12) : 0,
     },
 
     texts: {
@@ -68,23 +61,19 @@ export const createPermissionsScreenStyles = (
     },
 
     itemTitle: {
-      fontFamily: app_fonts.medium,
-      fontSize: _scaleFontSize(2.2), // ~16
-      marginBottom: _scaleHeight(0.5),
+      marginBottom: HPX(2),
       textAlign: isRTL ? 'right' : 'left',
     },
 
     itemSubtitle: {
-      fontFamily: app_fonts.regular,
-      fontSize: _scaleFontSize(1.7), // ~14
       textAlign: isRTL ? 'right' : 'left',
     },
 
     bottomButton: {
-      marginVertical: _scaleHeight(3),
+      marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
       alignItems: 'center',
     },
   });
 
-  return { styles, IconSize };
+  return { styles };
 };
