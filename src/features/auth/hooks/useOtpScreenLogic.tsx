@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Alert } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import routes from '@routes/routes';
-import BottomSheet from '@gorhom/bottom-sheet';
+import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { navigate } from '@routes/navigation_handler';
 import { useVerifyOtpMutation } from '../services/auth_controller';
 import { getDeviceUniqueId } from '@core/utils/helper_functions';
@@ -25,8 +25,8 @@ export const useOtpScreenLogic = () => {
   const [isResending, setIsResending] = useState(false);
 
   // Refs for bottom sheets
-  const infoSheetRef = useRef<BottomSheet>(null);
-  const errorSheetRef = useRef<BottomSheet>(null);
+  const infoSheetRef = useRef<BottomSheetModal>(null);
+  const errorSheetRef = useRef<BottomSheetModal>(null);
 
   useEffect(() => {
     if (seconds > 0) {
@@ -170,19 +170,19 @@ export const useOtpScreenLogic = () => {
   };
 
   const openInfoSheet = useCallback(() => {
-    infoSheetRef.current?.expand();
+    infoSheetRef.current?.present();
   }, []);
 
   const openErrorSheet = useCallback(() => {
-    errorSheetRef.current?.expand();
+    errorSheetRef.current?.present();
   }, []);
 
   const handleCloseErrorSheet = useCallback(() => {
-    errorSheetRef.current?.close();
+    errorSheetRef.current?.dismiss();
   }, []);
 
   const handleCloseInfoSheet = useCallback(() => {
-    infoSheetRef.current?.close();
+    infoSheetRef.current?.dismiss();
   }, []);
 
   return {

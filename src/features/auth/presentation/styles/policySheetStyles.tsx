@@ -1,83 +1,65 @@
-import { StyleSheet } from 'react-native';
-import {
-  _scaleWidth,
-  _scaleHeight,
-  _scaleFontSize,
-  _scaleBorderRadius,
-  isPortrait,
-} from '@config/ui_config';
+import { _fontPX } from '@config/ui_config';
+import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
-import app_fonts from '@visuals/app_fonts';
+import { StyleSheet } from 'react-native';
 
 export const createPolicySheetStyles = (
   colors: ColorScheme,
   isRTL: boolean = false,
 ) =>
   StyleSheet.create({
-    content: {
+    container: {
       flex: 1,
-      paddingHorizontal: _scaleWidth(4),
-      paddingVertical: _scaleHeight(2),
     },
-    bottomSheetBackgroundStyle:{
-        backgroundColor:colors.BACKGROUND
+    bottomSheetBackgroundStyle: {
+      backgroundColor: colors.BACKGROUND,
     },
-    handleIndicatorStyles:{
-        backgroundColor:colors.OUTLINE,
-        width:'15%'
+    handleIndicatorStyles: {
+      backgroundColor: colors.OUTLINE,
+      width: '15%',
     },
     header: {
       flexDirection: 'row',
-      justifyContent: 'space-between',
+      width: '100%',
       alignItems: 'center',
-      paddingHorizontal: _scaleWidth(4),
-      marginBottom: _scaleHeight(3),
+      justifyContent: 'space-between',
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
     },
-    handleStyle:{
-        backgroundColor:colors.BACKGROUND
+    handleStyle: {
+      backgroundColor: colors.BACKGROUND,
     },
     sheetTitle: {
-      fontSize: _scaleFontSize(2),
-      fontFamily: app_fonts.regular,
+      flex: 1,
+      textAlign: 'center',
     },
     scrollContainer: {
-      paddingBottom: _scaleHeight(4),
-      paddingHorizontal: _scaleWidth(2),
+      paddingBottom: SPACE.VERTICAL.CONTAINER_SPACING,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
     heading: {
-      fontSize: _scaleFontSize(2.8),
-      fontFamily: app_fonts.bold,
-      marginBottom: _scaleHeight(1),
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
     },
     paragraph: {
-      fontSize: _scaleFontSize(1.8),
-      marginBottom: _scaleHeight(1.5),
-      fontFamily: app_fonts.regular,
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
     },
     sectionTitle: {
-      fontSize: _scaleFontSize(2.4),
-      fontFamily: app_fonts.bold,
-      marginTop: _scaleHeight(2),
-      marginBottom: _scaleHeight(1),
+      marginTop: SPACE.VERTICAL.LIST_SPACING,
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
     },
     listContainer: {
-      marginTop: _scaleHeight(1),
+      marginTop: SPACE.VERTICAL.LIST_SPACING,
     },
     bulletRow: {
       flexDirection: 'row',
       alignItems: 'flex-start',
-      marginBottom: _scaleHeight(1),
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
     },
     bullet: {
-      fontSize: _scaleFontSize(2),
-      marginRight: _scaleWidth(2),
+      fontSize: _fontPX(16),
+      marginRight: SPACE.HORIZONTAL.CONTAINER_SPACING,
     },
     bulletText: {
       flex: 1,
-      fontSize: _scaleFontSize(1.8),
-      fontFamily: app_fonts.regular,
-    },
-    iconSize: {
-      fontSize: _scaleFontSize(4),
     },
   });

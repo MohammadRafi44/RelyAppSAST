@@ -42,6 +42,7 @@ import WarningIcon from '../svgs/WarningIcon.svg';
 import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
 import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
 import ErrorIcon from '../svgs/ErrorIcon.svg';
+import InfoIcon from '@assets/svgs/InfoIcon.svg';  
 
 
 export {
@@ -89,4 +90,5 @@ export {
   SalaryCertIcon,
   SuccessGreenIcon,
   ErrorIcon,
+  InfoIcon,
 };
