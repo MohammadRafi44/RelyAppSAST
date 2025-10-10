@@ -171,21 +171,67 @@ export const useOtpScreenLogic = () => {
       const response = await resendSmsOtp({}).unwrap();
       
       console.log('[Resend SMS OTP] Response:', response);
+      console.log('[Resend SMS OTP] Response type:', typeof response);
+      console.log('[Resend SMS OTP] Response keys:', Object.keys(response || {}));
       
-      if (response.Message) {
+      // Check if response contains error details (even with 200 status)
+      if (response.ErrorDetails && response.ErrorDetails.Errors.length > 0) {
+        const firstError = response.ErrorDetails.Errors[0];
+        console.log('[Resend SMS OTP] Error from response data:', firstError.StepError);
+        setError(firstError.StepError);
+        showToast('error', firstError.StepError);
+        return;
+      }
+      
+      // Check if response indicates an error (like 500 with error message)
+      if (response.Message === "An unexpected error occurred.") {
+        console.log('[Resend SMS OTP] Server error detected from message');
+        setError('Server error. Please try again later.');
+        showToast('error', 'Server error. Please try again later.');
+        return;
+      }
+      
+      if (response.Message && !response.ErrorDetails) {
         console.log('[Resend SMS OTP] Success:', response.Message);
         setSeconds(30);
-          showToast('success', response.Message);
-         
+        showToast('success', response.Message);
       } else {
         console.log('[Resend SMS OTP] Unexpected response:', response);
-        
-        // showToast('error', 'Failed to resend OTP. Please try again.');
+        setError('Failed to resend OTP. Please try again.');
+        showToast('error', 'Failed to resend OTP. Please try again.');
       }
     } catch (error: any) {
       console.error('[Resend SMS OTP] Error:', error);
       
-      // Handle API errors
+      // Skip handling if error was already handled globally
+      if (error.handledGlobally) {
+        console.log('[Resend SMS OTP] Error handled globally, skipping local handling');
+        return;
+      }
+      
+      // Handle HTTP status errors (400, 500, etc.)
+      if (error.status) {
+        console.log('[Resend SMS OTP] HTTP Status Error:', error.status);
+        let errorMessage = 'Failed to resend OTP. Please try again.';
+        
+        if (error.status === 500) {
+          errorMessage = 'Server error. Please try again later.';
+        } else if (error.status === 400) {
+          errorMessage = 'Invalid request. Please try again.';
+        } else if (error.status === 401) {
+          errorMessage = 'Unauthorized. Please try again.';
+        } else if (error.status === 403) {
+          errorMessage = 'Access denied. Please try again.';
+        } else if (error.status === 404) {
+          errorMessage = 'Service not found. Please try again.';
+        }
+        
+        setError(errorMessage);
+        showToast('error', errorMessage);
+        return;
+      }
+      
+      // Handle API response errors (when status is 200 but has error details)
       if (error.data && error.data.ErrorDetails && error.data.ErrorDetails.Errors.length > 0) {
         const firstError = error.data.ErrorDetails.Errors[0];
         console.log('[Resend SMS OTP] Error from response:', firstError.StepError);
@@ -195,7 +241,13 @@ export const useOtpScreenLogic = () => {
         console.log('[Resend SMS OTP] Error message:', error.data.Message);
         setError(error.data.Message);
         showToast('error', error.data.Message);
-      } 
+      } else {
+        // Handle network errors or other unexpected errors
+        console.log('[Resend SMS OTP] Unknown error:', error);
+        const errorMessage = 'Network error. Please check your connection and try again.';
+        setError(errorMessage);
+        showToast('error', errorMessage);
+      }
     } finally {
       setIsResending(false);
     }
