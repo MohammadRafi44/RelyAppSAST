@@ -94,7 +94,7 @@ const Dialog: React.FC<DialogProps> = ({
               {buttons.map((button, index) => (
                 <TouchableOpacity
                   key={index}
-                  style={styles.button}
+                  style={[styles.button, index > 0 && styles.buttonSpacing]}
                   onPress={button.onPress}
                   activeOpacity={0.7}
                 >
@@ -137,7 +137,7 @@ const createDialogStyles = (colors: ColorScheme, isRTL: boolean) => {
     },
     content: {
       padding: _scaleWidth(6),
-      gap: _scaleHeight(2),
+      gap: _scaleHeight(3),
       backgroundColor: colors.SURFACE,
       borderTopLeftRadius: _scaleBorderRadius(3),
       borderTopRightRadius: _scaleBorderRadius(3),
@@ -147,6 +147,7 @@ const createDialogStyles = (colors: ColorScheme, isRTL: boolean) => {
       fontFamily: app_fonts.bold,
       fontSize: _scaleFontSize(2.7),
       lineHeight: _scaleFontSize(3),
+      marginBottom: _scaleHeight(1),
       textAlign: isRTL ? 'right' : 'left',
     },
     description: {
@@ -154,6 +155,7 @@ const createDialogStyles = (colors: ColorScheme, isRTL: boolean) => {
       fontSize: _scaleFontSize(2),
       lineHeight: _scaleFontSize(2.5),
       opacity: 0.8,
+      marginBottom: _scaleHeight(2),
       textAlign: isRTL ? 'right' : 'left',
     },
     actions: {
@@ -161,7 +163,8 @@ const createDialogStyles = (colors: ColorScheme, isRTL: boolean) => {
       justifyContent: isRTL ? 'flex-start' : 'flex-end',
       alignItems: 'center',
       paddingHorizontal: _scaleWidth(6),
-      paddingBottom: _scaleHeight(2),
+      paddingTop: _scaleHeight(1.5),
+      paddingBottom: _scaleHeight(2.5),
       backgroundColor: colors.SURFACE,
       borderBottomLeftRadius: _scaleBorderRadius(3),
       borderBottomRightRadius: _scaleBorderRadius(3),
@@ -169,6 +172,9 @@ const createDialogStyles = (colors: ColorScheme, isRTL: boolean) => {
     },
     button: {
       alignItems: 'center',
+    },
+    buttonSpacing: {
+      marginLeft: _scaleWidth(4),
     },
     buttonText: {
       fontFamily: app_fonts.medium,

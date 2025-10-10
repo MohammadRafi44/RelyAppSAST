@@ -22,6 +22,8 @@ export const PermissionsScreen: React.FC = () => {
     dialogContent,
     handleLocationPermission,
     handleBiometricPermission,
+    confirmEnableBiometric,
+    declineEnableBiometric,
     handleOpenSettings,
     handleCancelSettings,
     setShowLocationSettingsDialog,
@@ -114,16 +116,14 @@ export const PermissionsScreen: React.FC = () => {
         onBackdropPress={handleCancelSettings}
       />
 
-      {/* Biometric Dialog */}
+      {/* Biometric Dialog: Enable / Not Now */}
       <Dialog
         visible={showBiometricDialog}
         title={dialogContent.title}
         description={dialogContent.description}
         buttons={[
-          {
-            text: t('common.close'),
-            onPress: () => setShowBiometricDialog(false),
-          },
+          { text: t('permissions.biometric.notNow'), onPress: declineEnableBiometric },
+          { text: t('permissions.biometric.enable'), onPress: confirmEnableBiometric },
         ]}
         onBackdropPress={() => setShowBiometricDialog(false)}
       />
