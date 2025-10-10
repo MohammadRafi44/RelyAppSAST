@@ -23,7 +23,6 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       backgroundColor: colors.SURFACE_VARIANT,
     },
     content: {
-      paddingHorizontal: _scaleWidth(4),
       paddingTop: _scaleHeight(2),
       flexGrow: 1,
     },
@@ -38,6 +37,7 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       fontSize: _scaleFontSize(2),
       fontFamily: app_fonts.regular,
       textAlign: 'center',
+      color: colors.GRAY,
       lineHeight: _scaleFontSize(3),
     },
     bottomButtonContainer: {
@@ -170,5 +170,33 @@ export const createSalaryCertificateStyles = (colors: ColorScheme) =>
       borderRadius: _scaleBorderRadius(1),
       justifyContent: 'center',
       alignItems: 'center',
+    },
+    // Loading screen styles (same as DocumentDetailsScreen)
+    skeletonContainer: {
+      flex: 1,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      marginTop: _scaleHeight(1),
+    },
+    loadingContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: _scaleWidth(6),
+      paddingVertical: _scaleHeight(8),
+    },
+    loadingIndicator: {
+      marginBottom: _scaleHeight(3),
+    },
+    loadingTitle: {
+      fontSize: _scaleFontSize(2.4),
+      fontFamily: app_fonts.medium,
+      textAlign: 'center',
+      marginBottom: _scaleHeight(1),
+    },
+    loadingSubtitle: {
+      fontSize: _scaleFontSize(1.8),
+      fontFamily: app_fonts.regular,
+      textAlign: 'center',
+      opacity: 0.7,
     },
   });

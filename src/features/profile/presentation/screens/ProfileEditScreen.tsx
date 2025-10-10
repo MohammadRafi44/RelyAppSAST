@@ -7,7 +7,6 @@ import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import { ScrollView, TouchableOpacity } from 'react-native';
 import { PictureBottomSheet } from '@core/components';
-import {} from '@core/hooks';
 import { createProfileEditStyles } from '../styles';
 import { ProfileInfoCard, ProfileDataItem, ProfileAvatar } from '../components';
 import { useProfileEditScreenLogic } from '../../hooks/useProfileEditScreenLogic';
@@ -18,7 +17,6 @@ const ProfileEditScreen: React.FC = () => {
   const styles = createProfileEditStyles(colors, isRTL);
   const {
     profilePictureBottomSheetRef,
-    selectedImage,
     isSelecting,
     handleProfileImagePress,
     handlePersonalDetailsPress,
@@ -56,7 +54,6 @@ const ProfileEditScreen: React.FC = () => {
                 name={t('profile.personalData.name', 'Salem Haddad')}
                 size={styles.profileImage.width}
                 avatarBackgroundColor={colors.DEEP_PURPLE}
-                imageUri={selectedImage?.uri}
               />
               <TouchableOpacity
                 style={styles.editImageButton}

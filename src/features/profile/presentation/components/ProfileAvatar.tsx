@@ -1,24 +1,36 @@
-import React from 'react';
-import { Image } from 'react-native';
 import { ThemedText, ThemedView } from '@core/components';
 import { useAppTheme } from '@core/hooks';
+import { RootState } from '@core/state/root_reducer';
+import FastImage from '@d11/react-native-fast-image';
+import React from 'react';
+import { useSelector } from 'react-redux';
 import { createProfileAvatarStyles } from '../styles/ProfileAvatarStyles';
+import { useGetProfilePictureQuery } from '../../services/profile_controller';
 
 interface ProfileAvatarProps {
   name: string;
   size: number;
-  imageUri?: string;
   avatarBackgroundColor?: string;
 }
 
 export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   name,
   size,
-  imageUri,
   avatarBackgroundColor,
 }) => {
   const { colors } = useAppTheme();
   const styles = createProfileAvatarStyles(colors);
+  // TODO: Needs to be updated to the actual employee number
+  const employeeNumber =
+    '00020000000EACED00057708000110D932AAE7DF0000004AACED00057372000D6A6176612E73716C2E4461746514FA46683F3566970200007872000E6A6176612E7574696C2E44617465686A81014B597419030000787077080000019954F8900078';
+  const {
+    data: profilePictureData,
+    isLoading,
+    error,
+  } = useGetProfilePictureQuery({ employeeNumber });
+  const profilePictureUri = useSelector(
+    (state: RootState) => state.auth.profileImage,
+  );
 
   // Generate initials from name
   const getInitials = (fullName: string): string => {
@@ -33,10 +45,11 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   const initials = getInitials(name);
   const avatarSize = size;
 
-  if (imageUri) {
+  // Show profile picture from API if available, otherwise show initials
+  if (profilePictureUri) {
     return (
-      <Image
-        source={{ uri: imageUri }}
+      <FastImage
+        source={{ uri: profilePictureUri }}
         style={[
           styles.avatarImage,
           {

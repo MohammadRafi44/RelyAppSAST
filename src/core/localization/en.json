@@ -249,7 +249,10 @@
       "companyNameLabel": "Company Name",
       "companyNamePlaceholder": "Enter the recipient company name",
       "generateButton": "Generate certificate"
-    }
+    },
+    "certificateDownloadedSuccessfully": "Certificate downloaded succesfully!",
+    "loading": "Loading salary certificates...",
+    "pleaseWait": "Please wait while we fetch your documents"
   },
   "myDocuments": {
     "title": "My documents",
@@ -274,7 +277,12 @@
       "driversLicense": {
         "title": "Drivers License",
         "subtitle": "16 months to expire"
-      }
+      },
+      "documentDownloadedSuccessfully": "Document downloaded successfully",
+      "failedToDownloadDocument": "Failed to download document",
+      "failedToSaveDocument": "Failed to save document",
+      "loadingDocumentDetails": "Loading document details...",
+      "pleaseWait": "Please wait while we fetch your documents"
     },
     "certificates": {
       "salaryCertificate": {

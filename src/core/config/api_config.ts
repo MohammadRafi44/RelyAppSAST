@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { API_BASE_URLS, getCommonHeaders } from './api_constants';
 import { navigationRef } from '../routes/navigation_handler';
 import routes from '../routes/routes';
+import { API_TAGS } from './api_tags';
 
 // ✅ Global error handler for 500 errors
 const handleGlobalError = (error: any) => {
@@ -9,8 +10,7 @@ const handleGlobalError = (error: any) => {
   
   // Check for 500 server error
   if (error?.status === 500 || error?.originalStatus === 500) {
-    console.log('🚨 500 error detected, navigating to GlobalErrors screen');
-    
+    console.log('🚨 500 error detected, navigating to GlobalErrors screen');    
     // Navigate to GlobalErrors screen for technical issues
     (navigationRef.current as any)?.navigate(routes.GLOBAL_ERRORS_SCREEN, {
       issueType: 'technical',
@@ -133,5 +133,5 @@ export const HUMAN_RESOURCES_API = createApi({
   reducerPath: 'HUMAN_RESOURCES_API',
   baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL)), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
-  tagTypes: [''],
+  tagTypes: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE],
 });
