@@ -14,10 +14,13 @@ import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import routes from '@routes/routes';
 import { navigate } from '@routes/navigation_handler';
 import { ETextVariant } from '@visuals/app_fonts';
+import { useSelector } from 'react-redux';
+import { RootState } from '@reduxjs/toolkit/query';
 
 export const OnboardingScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
   const { colors } = useAppTheme();
+  const user = useSelector((state: RootState) => state.auth.employeeDetails);
   const styles = createOnboardingStyles(colors, isRTL);
 
   const privacyPolicySheetRef = useRef<BottomSheetModal>(null);
@@ -28,6 +31,15 @@ export const OnboardingScreen: React.FC = () => {
   };
   const handleTermsAndConditions = () => {
     tcSheetRef.current?.present();
+  };
+
+  const handleGetStarted = () => {
+    if(user){
+      navigate(routes.REAUTH_SCREEN);
+    }else{
+      navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN);
+    }
+
   };
 
   return (
@@ -82,7 +94,7 @@ export const OnboardingScreen: React.FC = () => {
           <ThemedButton
             text={t('login.cta')}
             style={styles.cta}
-            onPress={() => navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN)}
+            onPress={handleGetStarted}
           />
         </ThemedView>
         <PolicyBottomSheet

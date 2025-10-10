@@ -36,7 +36,12 @@ export const ReAuthScreen: React.FC = () => {
     handleCloseInfoSheet,
     infoSheetRef,
     errorSheetRef,
+    user,
+    handleLoginWithDifferent,
   } = useEmployeeIdLoginScreenLogic();
+
+
+  console.log('user in re auth screen', user);
 
   return (
     <ScreenWrapper>
@@ -58,7 +63,7 @@ export const ReAuthScreen: React.FC = () => {
                   size={ETextVariant.Size_07_Weight_500}
                   style={reAuthStyles.username}
                 >
-                  Hello Salem 👋
+                  {user.employeeDetails?.NameInfo.FirstName} {user.employeeDetails?.NameInfo.LastName} 👋
                 </ThemedText>
               </ThemedView>
 
@@ -86,14 +91,16 @@ export const ReAuthScreen: React.FC = () => {
                   <TextInput
                     style={styles.input}
                     keyboardType="number-pad"
-                    value={employeeId}
+                  
+                   
+                    value={employeeId || user.employeeDetails?.EmployeeNumber}
                     onChangeText={setEmployeeId}
                     placeholder={'XXXXXXXX'}
                     placeholderTextColor={colors.ON_SURFACE_VARIANT}
                     returnKeyType="done"
                     onFocus={() => setIsInputFocused(true)}
                     onBlur={() => setIsInputFocused(false)}
-                    editable={!isLoading}
+                    editable={false}
                   />
                 </ThemedView>
                 <TouchableOpacity
@@ -136,6 +143,7 @@ export const ReAuthScreen: React.FC = () => {
               {/* Login with different employee ID option */}
               <TouchableOpacity
                 style={reAuthStyles.loginWithDifferentContainer}
+                onPress={handleLoginWithDifferent}
               >
                 <ThemedText
                   size={ETextVariant.Size_04_Weight_500}
