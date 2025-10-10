@@ -7,13 +7,15 @@ import {
   ScreenHeader,
   BottomSheetModal,
   WrapperScreen,
+  FileItem,
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import Pdf from 'react-native-pdf';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { WarningIcon } from '@assets/svgs';
 import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
 import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
@@ -40,6 +42,10 @@ export const DocumentScreen: React.FC = () => {
     handleBackPress,
     handleDocumentPress,
     handleCloseWarningSheet,
+    warningRecords,
+    selectedWarningPdf,
+    isLoadingWarnings,
+    handleWarningFilePress,
   } = useDocumentScreenLogic();
 
   const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
@@ -90,35 +96,56 @@ export const DocumentScreen: React.FC = () => {
           //   </TouchableOpacity>
           // }
           ListFooterComponent={
-            <TouchableOpacity onPress={openWarningSheet}>
+            <View>
               <ThemedText
                 size={ETextVariant.Size_04_Weight_500}
                 style={styles.sectionTitle}
               >
                 {t('profile.sections.warnings', 'Warnings')}
               </ThemedText>
-              <ThemedView style={styles.warningBox2}>
-                <ThemedView style={styles.iconConatiner}>
-                  <ThemedView style={styles.iconBg} overrideTheme>
-                    <Ionicons name="warning-outline" size={24} />
-                  </ThemedView>
-                  <ThemedView>
-                    <ThemedText size={ETextVariant.Size_01_Weight_400}>
-                      19/08/2025
-                    </ThemedText>
-                    <ThemedText size={ETextVariant.Size_04_Weight_500}>
-                      Warning.pdf
-                    </ThemedText>
-                  </ThemedView>
+              
+              {/* Loading state for warnings */}
+              {isLoadingWarnings ? (
+                <ThemedView style={styles.warningLoadingContainer}>
+                  <ActivityIndicator size="small" color={colors.PRIMARY} />
+                  <ThemedText style={styles.warningLoadingText}>
+                    {t('myDocuments.warnings.loadingWarnings')}
+                  </ThemedText>
                 </ThemedView>
-                <Ionicons name="chevron-forward" size={24} />
-              </ThemedView>
-              <View style={styles.warningBox}>
-                <ThemedText style={styles.warningText}>
-                  {t('myDocuments.warnings.noWarning')}
-                </ThemedText>
-              </View>
-            </TouchableOpacity>
+              ) : warningRecords.length > 0 ? (
+                // Show warning files using FileItem components
+                <ThemedView style={styles.warningsSection}>
+                  {warningRecords.map((warning: any) => (
+                    <FileItem
+                      key={warning.id}
+                      fileName={warning.fileName}
+                      date={warning.generatedDate}
+                      icon={WarningIcon}
+                      onPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
+                      onDownloadPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
+                      isDownloading={false}
+                      disabled={false}
+                      styles={{
+                        fileItem: styles.warningFileItem,
+                        fileInfo: styles.warningFileInfo,
+                        fileIcon: styles.warningFileIcon,
+                        textColumn: styles.warningTextColumn,
+                        fileName: styles.warningFileName,
+                        fileDate: styles.warningFileDate,
+                        downloadButton: styles.warningDownloadButton,
+                      }}
+                    />
+                  ))}
+                </ThemedView>
+              ) : (
+                // No warnings found
+                <View style={styles.warningBox}>
+                  <ThemedText style={styles.warningText}>
+                    {t('myDocuments.warnings.noWarning')}
+                  </ThemedText>
+                </View>
+              )}
+            </View>
           }
         />
         <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
@@ -129,20 +156,20 @@ export const DocumentScreen: React.FC = () => {
               size={24}
             />
             <ThemedText size={ETextVariant.Size_04_Weight_400}>
-              Warning.pdf
+              {selectedWarningPdf ? 'Warning Document' : 'Warning.pdf'}
             </ThemedText>
 
             <AntDesign
               name={'download'}
               size={24}
-              onPress={() => handleDownload(pdfUrl)}
+              onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}
             />
           </ThemedView>
           <ThemedView style={styles.pdfStyle} overrideTheme>
             <Pdf
               trustAllCerts={false}
               source={{
-                uri: pdfUrl,
+                uri: selectedWarningPdf || pdfUrl,
                 cache: true,
               }}
               style={styles.pdf}
