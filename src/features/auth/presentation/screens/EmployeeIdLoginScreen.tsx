@@ -10,7 +10,6 @@ import {
   TextInput,
   TouchableOpacity,
 } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
 import { useEmployeeIdLoginScreenLogic } from '../../hooks/useEmployeeIdLoginScreenLogic';
 import { createEmployeeIdLoginStyles } from '../styles/employeeIdLoginStyles';
 import ArrowBack from '@component/ArrowBack';
@@ -132,7 +131,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
               text={
                 isLoading ? t('employeeId.sending') : t('employeeId.continue')
               }
-              disabled={!employeeId.trim() || isLoading}
+              disabled={!employeeId?.trim() || isLoading}
             />
             <InfoBottomSheet
               bottomSheetRef={infoSheetRef as any}
