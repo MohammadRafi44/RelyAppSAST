@@ -10,37 +10,15 @@ import { useAppLocalization, useAppTheme } from '@core/hooks';
 import BenefitList from '../components/BenefitList';
 import { createOnboardingStyles } from '../styles/onboardingStyles';
 import PolicyBottomSheet from '../components/PolicyBottomSheet';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
-import routes from '@routes/routes';
-import { navigate } from '@routes/navigation_handler';
 import { ETextVariant } from '@visuals/app_fonts';
-import { useSelector } from 'react-redux';
-import { RootState } from '@reduxjs/toolkit/query';
+import { useOnboardingScreenLogic } from '../../hooks/useOnboardingScreenLogic';
 
 export const OnboardingScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
   const { colors } = useAppTheme();
-  const user = useSelector((state: RootState) => state.auth.employeeDetails);
   const styles = createOnboardingStyles(colors, isRTL);
+  const { handleTermsAndConditions, handlePrivacyPolicy, handleGetStarted, privacyPolicySheetRef, tcSheetRef } = useOnboardingScreenLogic();
 
-  const privacyPolicySheetRef = useRef<BottomSheetModal>(null);
-  const tcSheetRef = useRef<BottomSheetModal>(null);
-
-  const handlePrivacyPolicy = () => {
-    privacyPolicySheetRef.current?.present();
-  };
-  const handleTermsAndConditions = () => {
-    tcSheetRef.current?.present();
-  };
-
-  const handleGetStarted = () => {
-    if(user){
-      navigate(routes.REAUTH_SCREEN);
-    }else{
-      navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN);
-    }
-
-  };
 
   return (
     <ScreenWrapper style={styles.container}>

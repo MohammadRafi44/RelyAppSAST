@@ -17,6 +17,7 @@ import {
 import { useEmployeeIdLoginScreenLogic } from '../../hooks/useEmployeeIdLoginScreenLogic';
 import { createEmployeeIdLoginStyles } from '../styles/employeeIdLoginStyles';
 import { createReAuthStyles } from '../styles/reAuthStyles';
+import { ProfileAvatar } from '../../../profile/presentation/components';
 export const ReAuthScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
@@ -58,7 +59,10 @@ export const ReAuthScreen: React.FC = () => {
             <ThemedView overrideTheme>
               {/* Profile Image and Username */}
               <ThemedView style={reAuthStyles.profileSection} overrideTheme>
-                <AvatarIcon />
+                <ProfileAvatar
+                name={user.employeeDetails?.NameInfo.FirstName + ' ' + user.employeeDetails?.NameInfo.LastName}
+                size={reAuthStyles.profileImage.width}
+                />
                 <ThemedText
                   size={ETextVariant.Size_07_Weight_500}
                   style={reAuthStyles.username}
@@ -137,7 +141,7 @@ export const ReAuthScreen: React.FC = () => {
                 text={
                   isLoading ? t('employeeId.sending') : t('userLogin.login')
                 }
-                disabled={!employeeId.trim() || isLoading}
+                disabled={isLoading || !user.employeeDetails?.EmployeeNumber} 
               />
 
               {/* Login with different employee ID option */}

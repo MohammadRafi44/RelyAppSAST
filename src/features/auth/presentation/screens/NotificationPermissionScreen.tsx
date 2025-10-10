@@ -9,16 +9,17 @@ import { ThemedView } from '@component/ThemedView';
 import { ThemedButton } from '@component/ThemedButton';
 import { ThemedText } from '@component/ThemedText';
 import Dialog from '@core/components/Dialog';
+import { ETextVariant } from '@visuals/app_fonts';
 
 export const NotificationPermissionsScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { isRTL } = useAppLocalization();
-  const { 
-    t, 
+  const {
+    t,
     showSettingsDialog,
     handleNotificationPermission,
     handleOpenSettings,
-    handleCancelSettings
+    handleCancelSettings,
   } = useNotificationPermissionsScreenLogic();
 
   const { IconSize, styles } = createNotificationPermissionsScreenStyles(
@@ -31,11 +32,19 @@ export const NotificationPermissionsScreen: React.FC = () => {
       <ArrowBack />
       <ThemedView style={styles.content}>
         <>
-          <NotificationIcon width={IconSize} height={IconSize} />
-          <ThemedText variant="onSurface" style={styles.title}>
+          <NotificationIcon width={IconSize.width} height={IconSize.height} />
+          <ThemedText
+            variant="onSurface"
+            style={styles.title}
+            size={ETextVariant.Size_07_Weight_500}
+          >
             {t('notificationPermissions.title')}
           </ThemedText>
-          <ThemedText variant="onSurfaceVariant" style={styles.subtitle}>
+          <ThemedText
+            variant="onSurfaceVariant"
+            style={styles.subtitle}
+            size={ETextVariant.Size_03_Weight_400}
+          >
             {t('notificationPermissions.subtitle')}
           </ThemedText>
         </>

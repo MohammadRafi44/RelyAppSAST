@@ -31,24 +31,23 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string></string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
 	<key>NSCameraUsageDescription</key>
-	<string>This app needs access to camera to take photos for your profile picture and documents.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app needs access to photo library to select images for your profile picture and documents.</string>
+	<string>This app needs access to camera to take photos for various features.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>This app uses Face ID for secure authentication.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>This app needs location access for attendance tracking.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>This app needs permission to save photos to your photo library.</string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIAppFonts</key>
 	<array>
-		<string>SSTArabicBold.ttf</string>
-		<string>SSTArabicLight.ttf</string>
-		<string>SSTArabicMedium.ttf</string>
-		<string>SSTArabicRoman.ttf</string>
+		<string>SST-Arabic-Regular.ttf</string>
+		<string>SST-Arabic-Bold.ttf</string>
+		<string>SST-Arabic-Light.ttf</string>
+		<string>MaterialIcons.ttf</string>
+		<string>MaterialCommunityIcons.ttf</string>
 		<string>AntDesign.ttf</string>
 		<string>Entypo.ttf</string>
 		<string>EvilIcons.ttf</string>
@@ -85,5 +84,10 @@
 	<false/>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+  <string>Need access to your location</string>
+  	<key>NSLocationWhenInUseUsageDescription</key>
+  <string>Need access to your location</string>
+
 </dict>
 </plist>
