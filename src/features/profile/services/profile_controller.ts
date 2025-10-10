@@ -8,7 +8,7 @@ import {
   EmployeeDetailsRequest,
   EmployeeDetailsResponse,
 } from '../types/api_types';
-import { setProfilePicture, setEmployeeDetails, setEmployeeDetailsLoading, setEmployeeDetailsError } from 'src/features/auth/state/auth_slice';
+import { setProfilePicture, setEmployeeDetails } from 'src/features/auth/state/auth_slice';
 import { convertBase64ToDataUrl } from '@core/utils/helper_functions';
 import { API_TAGS } from '@config/api_tags';
 
@@ -115,7 +115,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
        ) => {
          try {
            // Set loading state
-           dispatch(setEmployeeDetailsLoading(true));
+        
 
            const result = await baseQuery({
              url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
@@ -131,9 +131,8 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
            });
 
            if (result.error) {
-             // Set error state
-             dispatch(setEmployeeDetailsError(result.error?.message));
-             dispatch(setEmployeeDetailsLoading(false));
+            
+    
              return { error: result.error };
            }
 
@@ -141,15 +140,13 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
            // Dispatch employee details to auth state
            dispatch(setEmployeeDetails(responseData.Data));
-           console.log('responseData to be added to auth state', responseData);
-           dispatch(setEmployeeDetailsLoading(false));
+         
 
            return { data: responseData };
          } catch (error) {
            // Set error state
-           dispatch(setEmployeeDetailsError(String(error)));
-           dispatch(setEmployeeDetailsLoading(false));
-           return { error: { status: 'FETCH_ERROR', error: String(error) } };
+          
+           return { error};
          }
        },
        providesTags: [API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS]

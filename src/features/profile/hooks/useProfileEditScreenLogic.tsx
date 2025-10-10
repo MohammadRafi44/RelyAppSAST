@@ -31,16 +31,14 @@ export const useProfileEditScreenLogic = () => {
 
   // Get employee details from auth state
   const { 
-    employeeDetails, 
-    employeeDetailsLoading, 
-    employeeDetailsError 
+    employeeDetails
   } = useSelector((state: RootState) => state.auth);
 
   // Trigger API call to fetch employee details
   const { 
     data: employeeDetailsData, 
-    isLoading: isApiLoading,
-    error: apiError 
+    isLoading: employeeDetailsLoading,
+    error: employeeDetailsError 
   } = useGetEmployeeDetailsQuery({ 
     employeeNumber: '90035700', //TODO: Needs to be updated to the actual employee number
     details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] // Configurable details
@@ -92,8 +90,7 @@ export const useProfileEditScreenLogic = () => {
   console.log('selectedImage', selectedImage);
   console.log('employeeDetails (Auth)', employeeDetails);
   console.log('employeeDetailsData (API)', employeeDetailsData);
-  console.log('employeeDetailsLoading (Auth)', employeeDetailsLoading);
-  console.log('employeeDetailsError (Auth)', employeeDetailsError);
+ 
   const handleBackPress = () => {
     console.log('Back pressed');
     // Navigation.goBack();
@@ -185,7 +182,7 @@ export const useProfileEditScreenLogic = () => {
     // Employee details (from auth state)
     employeeDetailsData: employeeDetails, // Use auth state instead of API data
     isLoadingEmployeeDetails: employeeDetailsLoading,
-    employeeDetailsError,
+    employeeDetailsError: employeeDetailsError,
     
     // Employee details helper functions
     getFullName,

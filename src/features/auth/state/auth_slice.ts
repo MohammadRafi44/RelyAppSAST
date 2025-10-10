@@ -51,16 +51,8 @@ const authSlice = createSlice({
       state.employeeDetails = action.payload;
       state.employeeDetailsError = null;
     },
-    setEmployeeDetailsLoading: (state, action: PayloadAction<boolean>) => {
-      state.employeeDetailsLoading = action.payload;
-      if (action.payload) {
-        state.employeeDetailsError = null;
-      }
-    },
-    setEmployeeDetailsError: (state, action: PayloadAction<string>) => {
-      state.employeeDetailsError = action.payload;
-      state.employeeDetailsLoading = false;
-    },
+   
+
     clearEmployeeDetails: (state) => {
       state.employeeDetails = null;
       state.employeeDetailsError = null;
@@ -74,8 +66,6 @@ export const {
   setIsLoggedIn, 
   setProfilePicture,
   setEmployeeDetails,
-  setEmployeeDetailsLoading,
-  setEmployeeDetailsError,
   clearEmployeeDetails
 } = authSlice.actions;
 
