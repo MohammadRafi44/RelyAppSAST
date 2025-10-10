@@ -42,3 +42,21 @@ export interface OtpVerifyResponse {
   IsDownStreamError: boolean;
   IsPartialSuccess: boolean;
 }
+
+// Resend SMS OTP API Types
+export interface ResendSmsOtpRequest {
+  // No request body needed based on the API call
+}
+
+export interface ResendSmsOtpResponse {
+  Message: string;
+  Data: any | null;
+  ErrorDetails: {
+    Errors: Array<{
+      StepName: string;
+      StepError: string;
+    }>;
+  } | null;
+  IsDownStreamError: boolean;
+  IsPartialSuccess: boolean;
+}
