@@ -3,9 +3,13 @@ import {
   _scaleFontSize,
   _scaleHeight,
   _scaleWidth,
+  HPX,
+  WPX,
 } from '@config/ui_config';
+import { SPACE } from '@utils/designConstants';
 import app_fonts from '@visuals/app_fonts';
 import { ColorScheme } from '@visuals/colors';
+import { FONT } from '@visuals/typography';
 import { StyleSheet } from 'react-native';
 
 export const createEmployeeIdLoginStyles = (
@@ -18,31 +22,28 @@ export const createEmployeeIdLoginStyles = (
     },
     inner: {
       flex: 1,
-      padding: _scaleWidth(6),
+      paddingVertical: SPACE.VERTICAL.CONTAINER_SPACING,
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       justifyContent: 'space-between',
     },
     title: {
-      fontSize: _scaleFontSize(4),
-      fontFamily: app_fonts.medium,
-      marginBottom: _scaleHeight(1.5),
       textAlign: isRTL ? 'right' : 'left',
-      marginTop: _scaleHeight(2),
+      marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      marginVertical: SPACE.VERTICAL.LIST_SPACING
     },
     subtitle: {
-      fontSize: _scaleFontSize(1.8),
-      marginBottom: _scaleHeight(4),
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
       textAlign: isRTL ? 'right' : 'left',
     },
-    iconSize: {
-      fontSize: _scaleFontSize(4),
-    },
     inputWrapper: {
-      borderRadius: _scaleBorderRadius(1),
+      marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      borderRadius: WPX(16),
       borderColor: colors.OUTLINE,
       borderWidth: 1,
-      paddingHorizontal: _scaleWidth(3),
-      paddingVertical: _scaleHeight(1.2),
-      marginBottom: _scaleHeight(1),
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      alignItems: 'center',
+      height: HPX(62),
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
       backgroundColor: colors.BACKGROUND,
       flexDirection: isRTL ? 'row-reverse' : 'row',
     },
@@ -55,7 +56,6 @@ export const createEmployeeIdLoginStyles = (
       borderWidth: 1,
     },
     label: {
-      fontSize: _scaleFontSize(1.4),
       color: colors.ON_SURFACE_VARIANT,
       textAlign: isRTL ? 'right' : 'left',
     },
@@ -66,19 +66,19 @@ export const createEmployeeIdLoginStyles = (
     },
     input: {
       paddingVertical: 0,
-      fontSize: _scaleFontSize(2),
+      fontSize: FONT.Size_04_Weight_400.fontSize,
+      fontFamily: FONT.Size_04_Weight_400.fontFamily,
+      fontWeight: FONT.Size_04_Weight_400.fontWeight,
       color: colors.ON_BACKGROUND,
       textAlign: isRTL ? 'right' : 'left',
     },
     errorText: {
       color: colors.ERROR40,
-      marginBottom: _scaleHeight(2),
-      fontSize: _scaleFontSize(1.8),
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
       textAlign: isRTL ? 'right' : 'left',
     },
     link: {
       textDecorationLine: 'underline',
       color: colors.PRIMARY,
-      fontSize: _scaleFontSize(1.8),
     },
   });

@@ -5,6 +5,7 @@ import { useAppTheme } from '@core/hooks';
 import { createBenefitListStyles } from '../styles/benefitListStyles';
 import { ThemedText } from '@component/ThemedText';
 import { BellIcon, PayslipIcon, WorkIcon } from '@assets/svgs';
+import { ETextVariant } from '@visuals/app_fonts';
 
 const BenefitList = () => {
   const { t, isRTL } = useLocalization();
@@ -24,13 +25,11 @@ const BenefitList = () => {
           <ThemedView key={item.id} style={styles.featureItem} overrideTheme>
             <ThemedView style={styles.iconContainer} overrideTheme>
               <IconComponent
-                width={styles.iconSize.fontSize}
-                height={styles.iconSize.fontSize}
                 color={isDark ? colors.PRIMARY : colors.DEEP_PURPLE}
               />
             </ThemedView>
             <ThemedView style={styles.textContainer} overrideTheme>
-              <ThemedText style={styles.text}>{item.text}</ThemedText>
+              <ThemedText style={styles.text} size={ETextVariant.Size_03_Weight_500}>{item.text}</ThemedText>
             </ThemedView>
           </ThemedView>
         );

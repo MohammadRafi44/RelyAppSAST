@@ -1,13 +1,11 @@
-import { StyleSheet } from 'react-native';
 import {
-  _scaleWidth,
-  _scaleHeight,
   _scaleFontSize,
-  _scaleBorderRadius,
-  isPortrait,
+  HPX
 } from '@config/ui_config';
-import { ColorScheme } from '@visuals/colors';
+import { SPACE } from '@utils/designConstants';
 import app_fonts from '@visuals/app_fonts';
+import { ColorScheme } from '@visuals/colors';
+import { StyleSheet } from 'react-native';
 
 export const createOnboardingStyles = (
   colors: ColorScheme,
@@ -28,14 +26,10 @@ export const createOnboardingStyles = (
       backgroundColor: 'transparent',
     },
     titleText: {
-      fontFamily: app_fonts.regular,
-      marginTop: _scaleHeight(1),
-      fontSize: _scaleFontSize(4),
+      marginTop: HPX(13.96),
       alignSelf: 'center',
     },
     subtitleText: {
-      fontSize: _scaleFontSize(4),
-      fontFamily: app_fonts.medium,
       includeFontPadding: false,
       alignSelf: 'center',
     },
@@ -48,24 +42,17 @@ export const createOnboardingStyles = (
       justifyContent: 'center',
     },
     disclaimerText: {
-      fontSize: _scaleFontSize(1.8),
       width: '80%',
       alignSelf: 'center',
       textAlign: 'center',
-      marginVertical: _scaleHeight(3),
+      marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
       fontFamily: app_fonts.regular,
     },
     highlightedText: {
       color: colors.PRIMARY,
-      fontSize: _scaleFontSize(1.8),
       textDecorationLine: 'underline',
     },
     cta: {
-      // width: '90%',
-      // alignSelf: 'center',
-      marginHorizontal: _scaleWidth(4),
-    },
-    iconSize: {
-      fontSize: _scaleFontSize(8),
+      marginHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
   });
