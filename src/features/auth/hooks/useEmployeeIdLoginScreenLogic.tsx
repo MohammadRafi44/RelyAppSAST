@@ -63,7 +63,12 @@ export const useEmployeeIdLoginScreenLogic = () => {
     } catch (err: any) {
       console.error('OTP Generation Error:', err);
       
-      // Handle API errors - only show what we receive from backend
+      // Skip handling if error was already handled globally
+      if (err.handledGlobally) {
+        return;
+      }
+      
+      // Handle other API errors - only show what we receive from backend
       if (err.data && err.data.ErrorDetails && err.data.ErrorDetails.Errors.length > 0) {
         const firstError = err.data.ErrorDetails.Errors[0];
         setError(firstError.StepError);

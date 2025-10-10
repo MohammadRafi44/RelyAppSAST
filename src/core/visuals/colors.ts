@@ -111,6 +111,9 @@ export const baseColors = {
   RIGHT_BOTTOM_BLOOM: '#F3A0D8',
   DEEP_PURPLE: '#30004F',
   PROGRESS_COLOR: '#2EA0B0',
+
+  //Transparent
+  TRANSPARENT: 'transparent',
 };
 
 // Light theme colors
