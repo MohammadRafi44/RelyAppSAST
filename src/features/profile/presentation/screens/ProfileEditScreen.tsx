@@ -35,9 +35,9 @@ const ProfileEditScreen: React.FC = () => {
   const getEmployeeName = () => {
     if (isLoadingEmployeeDetails) return 'Loading...';
     if (employeeDetailsError) return '';
-    if (!employeeDetailsData?.Data?.NameInfo) return '';
+    if (!employeeDetailsData?.NameInfo) return '';
     
-    const { FirstName, LastName, MiddleName } = employeeDetailsData.Data.NameInfo;
+    const { FirstName, LastName, MiddleName } = employeeDetailsData.NameInfo;
     return [FirstName, MiddleName, LastName].filter(Boolean).join(' ') || '';
   };
 
@@ -45,20 +45,20 @@ const ProfileEditScreen: React.FC = () => {
   const getEmployeeRole = () => {
     if (isLoadingEmployeeDetails) return 'Loading...';
     if (employeeDetailsError) return '';
-    if (!employeeDetailsData?.Data?.WorkRelationshipInfo?.[0]?.Assignments?.[0]?.PositionName) {
+    if (!employeeDetailsData?.WorkRelationshipInfo?.[0]?.Assignments?.[0]?.PositionName) {
       return '';
     }
-    return employeeDetailsData.Data.WorkRelationshipInfo[0].Assignments[0].PositionName;
+    return employeeDetailsData.WorkRelationshipInfo[0].Assignments[0].PositionName;
   };
 
   // Helper function to get phone number
   const getPhoneNumber = () => {
     if (isLoadingEmployeeDetails) return 'Loading...';
     if (employeeDetailsError) return '';
-    if (!employeeDetailsData?.Data?.PhoneInfo?.[0]?.PhoneNumber) {
+    if (!employeeDetailsData?.PhoneInfo?.[0]?.PhoneNumber) {
       return '';
     }
-    return employeeDetailsData.Data.PhoneInfo[0].PhoneNumber;
+    return employeeDetailsData.PhoneInfo[0].PhoneNumber;
   };
 
 
@@ -130,8 +130,8 @@ const ProfileEditScreen: React.FC = () => {
               {t('profile.edit.idAndContact', 'ID and contact information')}
             </ThemedText>
             <ProfileInfoCard
-              emiratesId={isLoadingEmployeeDetails ? 'Loading...' : (employeeDetailsData?.Data?.EmiratesID || '')}
-              employeeId={isLoadingEmployeeDetails ? 'Loading...' : (employeeDetailsData?.Data?.EmployeeNumber || '')}
+              emiratesId={isLoadingEmployeeDetails ? 'Loading...' : (employeeDetailsData?.EmiratesID || '')}
+              employeeId={isLoadingEmployeeDetails ? 'Loading...' : (employeeDetailsData?.EmployeeNumber || '')}
               mobileNumber={getPhoneNumber()}
             />
           </ThemedView>

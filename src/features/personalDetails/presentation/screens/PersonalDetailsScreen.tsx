@@ -3,6 +3,7 @@ import ArrowBack from '@component/ArrowBack';
 import WrapperScreen from '@component/WrapperScreen';
 import { ThemedButton, ThemedText, ThemedView } from '@core/components';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
+import { formatDateToDDMMYYYY } from '@core/utils/helper_functions';
 import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import { ScrollView } from 'react-native';
@@ -10,11 +11,12 @@ import usePersonalDetailsScreenLogic from '../../hooks/usePersonalDetailsScreenL
 import { PersonalDetailsCard } from '../components';
 import { createPersonalDetailsStyles } from '../styles/PersonalDetailsStyles';
 
+
 const PersonalDetailsScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createPersonalDetailsStyles(colors, isRTL);
-  const { handleRequestCorrectionPress } = usePersonalDetailsScreenLogic();
+  const { handleRequestCorrectionPress, employeeDetails } = usePersonalDetailsScreenLogic();
 
   return (
     <WrapperScreen style={styles.container}>
@@ -45,20 +47,14 @@ const PersonalDetailsScreen: React.FC = () => {
         {/* Personal Details Card */}
         <ThemedView variant="surfaceVariant">
           <PersonalDetailsCard
-            title={t('personalDetails.titleValue', 'Mr')}
-            firstName={t('personalDetails.firstNameValue', 'Salem')}
-            lastName={t('personalDetails.lastNameValue', 'Haddad')}
-            bloodGroup={t('personalDetails.bloodGroupValue', 'O+')}
-            country={t('personalDetails.countryValue', 'Pakistan')}
-            dateOfJoining={t(
-              'personalDetails.dateOfJoiningValue',
-              '12/12/2024',
-            )}
-            passportNumber={t(
-              'personalDetails.passportNumberValue',
-              'F123456789',
-            )}
-            dateOfBirth={t('personalDetails.dateOfBirthValue', '12/03/1989')}
+            title={t('personalDetails.titleValue', '')}
+            firstName={employeeDetails?.NameInfo?.FirstName || ''}
+            lastName={employeeDetails?.NameInfo?.LastName || ''}
+            bloodGroup={employeeDetails?.BloodGroup || ''}
+            country={employeeDetails?.BirthCountry || ''}
+            dateOfJoining={formatDateToDDMMYYYY(employeeDetails?.JoiningDate)}
+            passportNumber={employeeDetails?.PassportNumber || ''}
+            dateOfBirth={formatDateToDDMMYYYY(employeeDetails?.BirthDate)}
           />
         </ThemedView>
       </ScrollView>

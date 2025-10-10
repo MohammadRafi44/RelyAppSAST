@@ -8,7 +8,7 @@ import {
   EmployeeDetailsRequest,
   EmployeeDetailsResponse,
 } from '../types/api_types';
-import { setProfilePicture } from 'src/features/auth/state/auth_slice';
+import { setProfilePicture, setEmployeeDetails, setEmployeeDetailsLoading, setEmployeeDetailsError } from 'src/features/auth/state/auth_slice';
 import { convertBase64ToDataUrl } from '@core/utils/helper_functions';
 import { API_TAGS } from '@config/api_tags';
 
@@ -102,47 +102,58 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
       },
       invalidatesTags: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE]
     }),
-    // Get Employee Details
-    getEmployeeDetails: builder.query<
-      EmployeeDetailsResponse,
-      EmployeeDetailsRequest
-    >({
-      queryFn: async (
-        { employeeNumber, details },
-        { getState, dispatch },
-        extraOptions,
-        baseQuery,
-      ) => {
-        try {
-          const result = await baseQuery({
-            url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Cache-Control': 'no-cache',
-              'Ocp-Apim-Subscription-Key': '8c7d760e030a4d5da3c56c0653ce14c8', // Employee details specific key
-            },
-            body: {
-              Details: details || ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'],
-            },
-          });
+     // Get Employee Details
+     getEmployeeDetails: builder.query<
+       EmployeeDetailsResponse,
+       EmployeeDetailsRequest
+     >({
+       queryFn: async (
+         { employeeNumber, details },
+         { getState, dispatch },
+         extraOptions,
+         baseQuery,
+       ) => {
+         try {
+           // Set loading state
+           dispatch(setEmployeeDetailsLoading(true));
 
-          if (result.error) {
-            return { error: result.error };
-          }
+           const result = await baseQuery({
+             url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
+             method: 'POST',
+             headers: {
+               'Content-Type': 'application/json',
+               'Cache-Control': 'no-cache',
+               'Ocp-Apim-Subscription-Key': '8c7d760e030a4d5da3c56c0653ce14c8', // Employee details specific key
+             },
+             body: {
+               Details: details || ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'],
+             },
+           });
 
-          const responseData = result.data as EmployeeDetailsResponse;
+           if (result.error) {
+             // Set error state
+             dispatch(setEmployeeDetailsError(result.error?.message));
+             dispatch(setEmployeeDetailsLoading(false));
+             return { error: result.error };
+           }
 
-          // Here you can dispatch to Redux if needed
-          // dispatch(setEmployeeDetails(responseData.Data));
+           const responseData = result.data as EmployeeDetailsResponse;
 
-          return { data: responseData };
-        } catch (error) {
-          return { error: { status: 'FETCH_ERROR', error: String(error) } };
-        }
-      },
-      providesTags: [API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS]
-    }),
+           // Dispatch employee details to auth state
+           dispatch(setEmployeeDetails(responseData.Data));
+           console.log('responseData to be added to auth state', responseData);
+           dispatch(setEmployeeDetailsLoading(false));
+
+           return { data: responseData };
+         } catch (error) {
+           // Set error state
+           dispatch(setEmployeeDetailsError(String(error)));
+           dispatch(setEmployeeDetailsLoading(false));
+           return { error: { status: 'FETCH_ERROR', error: String(error) } };
+         }
+       },
+       providesTags: [API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS]
+     }),
   }),
   overrideExisting: true,
 });
