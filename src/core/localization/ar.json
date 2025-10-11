@@ -316,6 +316,7 @@
       "noWarning": "You don't have any warning letter",
       "loadingWarnings": "Loading warnings...",
       "failedToLoadWarning": "Failed to load warning document",
+      "failedToDownloadWarning": "فشل في تحميل مستند التحذير",
       "passport": {
         "title": "Passport upload required",
         "subtitle": "Please upload a high-quality image of your passport."
