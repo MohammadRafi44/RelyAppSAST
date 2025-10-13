@@ -114,9 +114,6 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
          baseQuery,
        ) => {
          try {
-           // Set loading state
-        
-
            const result = await baseQuery({
              url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
              method: 'POST',
@@ -131,8 +128,6 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
            });
 
            if (result.error) {
-            
-    
              return { error: result.error };
            }
 
@@ -140,13 +135,11 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
            // Dispatch employee details to auth state
            dispatch(setEmployeeDetails(responseData.Data));
-         
+           console.log('Employee details response data to be added to auth state', responseData);
 
            return { data: responseData };
          } catch (error) {
-           // Set error state
-          
-           return { error};
+           return { error: { status: 'FETCH_ERROR', error: String(error) } };
          }
        },
        providesTags: [API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS]

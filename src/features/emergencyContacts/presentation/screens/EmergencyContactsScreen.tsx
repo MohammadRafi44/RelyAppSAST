@@ -17,13 +17,33 @@ import EmergencyContactFormSheet from '../components/EmergencyContactFormSheet';
 import ErrorSheet from '../components/ErrorSheet';
 import SuccessSheet from '../components/SuccessSheet';
 import { createEmergencyContactsScreenStyles } from '../styles/emergencyContactsScreenStyles';
+import { useEmergencyContactsLogic } from '../../hooks/useEmergencyContactsLogic';
 
 const EmergencyContactsScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { isRTL, t } = useAppLocalization();
   const styles = createEmergencyContactsScreenStyles(colors, isRTL);
 
-  // State for contacts
+      // Use the API hook
+      const {
+        uaeContact: apiUaeContact,
+        internationalContact: apiInternationalContact,
+        isLoading: apiIsLoading,
+        hasError: apiHasError,
+        errorMessage: apiErrorMessage,
+        isUpdatingContact,
+        isCreatingContact,
+        getContactFullName,
+        getContactPhoneNumber,
+        getContactCountryCode,
+        getContactRelationship,
+        getContactCountry,
+        hasContacts,
+        handleUpdateEmergencyContact,
+        handleCreateEmergencyContact,
+      } = useEmergencyContactsLogic();
+
+  // State for contacts (keeping for backward compatibility with form handling)
   const [uaeContact, setUaeContact] = useState<EmergencyContact | null>(null);
   const [internationalContact, setInternationalContact] =
     useState<EmergencyContact | null>(null);
@@ -73,6 +93,20 @@ const EmergencyContactsScreen: React.FC = () => {
     }
   };
 
+  // Helper function to convert API contact to form data
+  const convertApiContactToFormData = (apiContact: any): EmergencyContactFormData => {
+    const countryCode = apiContact.PhoneInfo?.[0]?.CountryCode || '';
+    return {
+      firstName: apiContact.NameInfo?.FirstName || '',
+      lastName: apiContact.NameInfo?.LastName || '',
+      country: apiContact.Country || '',
+      countryCode: countryCode,
+      prefix: countryCode ? `+${countryCode}` : '', // Add + prefix to country code
+      mobileNumber: apiContact.PhoneInfo?.[0]?.Number || '',
+      relationshipStatus: apiContact.RelationshipInfo?.[0]?.Status || '',
+    };
+  };
+
   const closeAllSheets = () => {
     successSheetRef.current?.dismiss();
     errorSheetRef.current?.dismiss();
@@ -82,36 +116,31 @@ const EmergencyContactsScreen: React.FC = () => {
     setIsLoading(true);
     closeAllSheets();
 
-    try {
-      // Simulate API call with random success/failure for demo
-      await new Promise<void>(resolve => setTimeout(resolve, 1000));
+        try {
+          if (isEditing && editingContact) {
+            // Update existing contact using real API
+            const currentApiContact = currentFormType === 'UAE' ? apiUaeContact : apiInternationalContact;
 
-      // Randomly simulate success or failure for demo
-      const isSuccess = Math.random() > 0.3;
+            if (!currentApiContact) {
+              throw new Error('Contact not found');
+            }
 
-      if (!isSuccess) {
-        throw new Error('Simulated API error');
-      }
+            const result = await handleUpdateEmergencyContact(currentApiContact, formData);
 
-      const contactData: EmergencyContact = {
-        id:
-          isEditing && editingContact
-            ? editingContact.id
-            : Date.now().toString(),
-        ...formData,
-        type: currentFormType,
-        createdAt:
-          isEditing && editingContact
-            ? editingContact.createdAt
-            : new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
+            if (!result.success) {
+              throw new Error(result.error);
+            }
+          } else {
+            // Add new contact using real API
+            const result = await handleCreateEmergencyContact(formData);
 
-      if (currentFormType === 'UAE') {
-        setUaeContact(contactData);
-      } else {
-        setInternationalContact(contactData);
-      }
+            if (!result.success) {
+              throw new Error(result.error);
+            }
+
+            // Note: The contact list will be automatically refreshed due to invalidatesTags
+            // No need to manually update local state
+          }
 
       // Close form
       if (currentFormType === 'UAE') {
@@ -166,6 +195,60 @@ const EmergencyContactsScreen: React.FC = () => {
     errorSheetRef.current?.dismiss();
   };
 
+  // Show loading state
+  if (apiIsLoading) {
+    return (
+      <WrapperScreen style={styles.container}>
+        <ThemedView style={styles.inner} overrideTheme>
+          <ThemedView style={styles.header} overrideTheme={true}>
+            <ArrowBack />
+            <ThemedView variant="surfaceVariant" style={styles.titleContainer}>
+              <ThemedText
+                style={styles.title}
+                size={ETextVariant.Size_07_Weight_500}
+              >
+                {t('emergencyContacts.title', 'Emergency contacts')}
+              </ThemedText>
+              <ThemedText
+                style={styles.subtitle}
+                size={ETextVariant.Size_03_Weight_400}
+              >
+                {t('emergencyContacts.loading', 'Loading emergency contacts...')}
+              </ThemedText>
+            </ThemedView>
+          </ThemedView>
+        </ThemedView>
+      </WrapperScreen>
+    );
+  }
+
+  // Show error state
+  if (apiHasError) {
+    return (
+      <WrapperScreen style={styles.container}>
+        <ThemedView style={styles.inner} overrideTheme>
+          <ThemedView style={styles.header} overrideTheme={true}>
+            <ArrowBack />
+            <ThemedView variant="surfaceVariant" style={styles.titleContainer}>
+              <ThemedText
+                style={styles.title}
+                size={ETextVariant.Size_07_Weight_500}
+              >
+                {t('emergencyContacts.title', 'Emergency contacts')}
+              </ThemedText>
+              <ThemedText
+                style={styles.subtitle}
+                size={ETextVariant.Size_03_Weight_400}
+              >
+                {t('emergencyContacts.error', 'Failed to load emergency contacts')}
+              </ThemedText>
+            </ThemedView>
+          </ThemedView>
+        </ThemedView>
+      </WrapperScreen>
+    );
+  }
+
   return (
     <WrapperScreen style={styles.container}>
       <ScrollView
@@ -202,7 +285,7 @@ const EmergencyContactsScreen: React.FC = () => {
             {t('emergencyContacts.uaeContact')}
           </ThemedText>
           <ThemedView style={styles.contactSection} overrideTheme={true}>
-            {uaeContact ? (
+            {apiUaeContact ? (
               <>
                 <ThemedView style={styles.contactCard} overrideTheme={true}>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -216,7 +299,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {uaeContact.firstName}
+                      {apiUaeContact.NameInfo?.FirstName || ''}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -230,7 +313,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {uaeContact.lastName}
+                      {apiUaeContact.NameInfo?.LastName || ''}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -244,7 +327,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {uaeContact.country}
+                      {getContactCountry(apiUaeContact)}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -258,7 +341,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {uaeContact.prefix} {uaeContact.mobileNumber}
+                      {getContactCountryCode(apiUaeContact)} {getContactPhoneNumber(apiUaeContact)}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView
@@ -275,13 +358,29 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {uaeContact.relationshipStatus}
+                      {getContactRelationship(apiUaeContact)}
                     </ThemedText>
                   </ThemedView>
                 </ThemedView>
                 <ThemedButton
                   text={t('emergencyContacts.editDetails')}
-                  onPress={() => handleEditContact(uaeContact)}
+                  onPress={() => {
+                    // Convert API contact to legacy format for editing
+                    const legacyContact: EmergencyContact = {
+                      id: apiUaeContact.ContactId,
+                      firstName: apiUaeContact.NameInfo?.FirstName || '',
+                      lastName: apiUaeContact.NameInfo?.LastName || '',
+                      country: getContactCountry(apiUaeContact),
+                      countryCode: getContactCountryCode(apiUaeContact),
+                      prefix: getContactCountryCode(apiUaeContact),
+                      mobileNumber: getContactPhoneNumber(apiUaeContact),
+                      relationshipStatus: getContactRelationship(apiUaeContact),
+                      type: 'UAE',
+                      createdAt: apiUaeContact.CreationDate,
+                      updatedAt: apiUaeContact.CreationDate,
+                    };
+                    handleEditContact(legacyContact);
+                  }}
                   style={styles.editButton}
                   textStyle={styles.editButtonText}
                   variant="outline"
@@ -319,7 +418,7 @@ const EmergencyContactsScreen: React.FC = () => {
             {t('emergencyContacts.internationalContact')}
           </ThemedText>
           <ThemedView style={styles.contactSection} overrideTheme={true}>
-            {internationalContact ? (
+            {apiInternationalContact ? (
               <>
                 <ThemedView style={styles.contactCard} overrideTheme={true}>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -333,7 +432,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {internationalContact.firstName}
+                      {apiInternationalContact.NameInfo?.FirstName || ''}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -347,7 +446,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {internationalContact.lastName}
+                      {apiInternationalContact.NameInfo?.LastName || ''}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -361,7 +460,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {internationalContact.country}
+                      {getContactCountry(apiInternationalContact)}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView style={styles.contactField} overrideTheme={true}>
@@ -375,8 +474,7 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {internationalContact.prefix}{' '}
-                      {internationalContact.mobileNumber}
+                      {getContactCountryCode(apiInternationalContact)} {getContactPhoneNumber(apiInternationalContact)}
                     </ThemedText>
                   </ThemedView>
                   <ThemedView
@@ -393,13 +491,29 @@ const EmergencyContactsScreen: React.FC = () => {
                       style={styles.contactValue}
                       size={ETextVariant.Size_03_Weight_500}
                     >
-                      {internationalContact.relationshipStatus}
+                      {getContactRelationship(apiInternationalContact)}
                     </ThemedText>
                   </ThemedView>
                 </ThemedView>
                 <ThemedButton
                   text={t('emergencyContacts.editDetails')}
-                  onPress={() => handleEditContact(internationalContact)}
+                  onPress={() => {
+                    // Convert API contact to legacy format for editing
+                    const legacyContact: EmergencyContact = {
+                      id: apiInternationalContact.ContactId,
+                      firstName: apiInternationalContact.NameInfo?.FirstName || '',
+                      lastName: apiInternationalContact.NameInfo?.LastName || '',
+                      country: getContactCountry(apiInternationalContact),
+                      countryCode: getContactCountryCode(apiInternationalContact),
+                      prefix: getContactCountryCode(apiInternationalContact),
+                      mobileNumber: getContactPhoneNumber(apiInternationalContact),
+                      relationshipStatus: getContactRelationship(apiInternationalContact),
+                      type: 'International',
+                      createdAt: apiInternationalContact.CreationDate,
+                      updatedAt: apiInternationalContact.CreationDate,
+                    };
+                    handleEditContact(legacyContact);
+                  }}
                   style={styles.editButton}
                   textStyle={styles.editButtonText}
                   variant="outline"
@@ -431,13 +545,13 @@ const EmergencyContactsScreen: React.FC = () => {
             bottomSheetRef={uaeFormRef}
             contactType="UAE"
             initialData={
-              isEditing && editingContact?.type === 'UAE'
-                ? editingContact
+              isEditing && editingContact?.type === 'UAE' && apiUaeContact
+                ? convertApiContactToFormData(apiUaeContact)
                 : undefined
             }
             onSubmit={handleFormSubmit}
             onCancel={handleFormCancel}
-            isLoading={isLoading}
+              isLoading={isLoading || isUpdatingContact || isCreatingContact}
           />
 
           {/* International Contact Form Bottom Sheet */}
@@ -445,13 +559,13 @@ const EmergencyContactsScreen: React.FC = () => {
             bottomSheetRef={internationalFormRef}
             contactType="International"
             initialData={
-              isEditing && editingContact?.type === 'International'
-                ? editingContact
+              isEditing && editingContact?.type === 'International' && apiInternationalContact
+                ? convertApiContactToFormData(apiInternationalContact)
                 : undefined
             }
             onSubmit={handleFormSubmit}
             onCancel={handleFormCancel}
-            isLoading={isLoading}
+              isLoading={isLoading || isUpdatingContact || isCreatingContact}
           />
 
           {/* Success Sheet */}
