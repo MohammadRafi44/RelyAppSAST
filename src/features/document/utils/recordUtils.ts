@@ -4,9 +4,25 @@
 
 // Utility function to validate file format
 export const isValidFileFormat = (fileName: string): boolean => {
-  const validFormats = ['jpg', 'jpeg', 'png', 'pdf', 'doc', 'docx'];
+  const validFormats = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx'];
   const fileExtension = fileName?.split('.').pop()?.toLowerCase();
   return fileExtension ? validFormats.includes(fileExtension) : false;
+};
+
+// Utility function to validate file size (2MB limit)
+export const isValidFileSize = (fileSize: number): boolean => {
+  const maxSizeInBytes = 2 * 1024 * 1024; // 2MB in bytes
+  return fileSize <= maxSizeInBytes;
+};
+
+// Utility function to validate maximum file count (2 files max)
+export const isValidFileCount = (fileCount: number): boolean => {
+  return fileCount <= 2;
+};
+
+// Utility function to get file size in MB
+export const getFileSizeInMB = (fileSize: number): number => {
+  return fileSize / (1024 * 1024);
 };
 
 export interface RecordData {

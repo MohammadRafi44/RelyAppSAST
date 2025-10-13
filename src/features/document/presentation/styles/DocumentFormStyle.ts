@@ -14,7 +14,7 @@ export const createDocumentFormStyles = (
     content: {
       flexGrow: 1,
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
-      paddingTop: HPX(2),
+      marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
       paddingBottom: HPX(12),
     },
     description: {

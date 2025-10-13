@@ -8,6 +8,7 @@ import {
   HPX,
 } from '@core/config/ui_config';
 import app_fonts from '@core/visuals/app_fonts';
+import { SPACE } from '@utils/designConstants';
 
 export const createDocumentDetailsStyles = (
   colors: ColorScheme,
@@ -21,12 +22,12 @@ export const createDocumentDetailsStyles = (
     skeletonContainer: {
       flex: 1,
       paddingHorizontal: _scaleWidth(4),
-      marginTop: _scaleHeight(1),
+      marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
     },
     content: {
       flexGrow: 1,
       paddingHorizontal: _scaleWidth(4),
-      paddingTop: _scaleHeight(2),
+      paddingTop: SPACE.VERTICAL.CONTAINER_SPACING,
       marginBottom: HPX(15),
     },
     filesSection: {
