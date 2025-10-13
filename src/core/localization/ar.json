@@ -227,7 +227,14 @@
     "providerValue": "هيلث بيرفكت 6",
     "cardValue": "054456794",
     "categoryValue": "التأمين الصحي",
-    "requestCorrection": "طلب تصحيح"
+    "requestCorrection": "طلب تصحيح",
+    "fullName": "الاسم الكامل",
+    "recordId": "رقم السجل",
+    "validFrom": "من تاريخ",
+    "validTo": "إلى تاريخ",
+    "noData": "لا يوجد بيانات تأمين صحي",
+    "loading": "جاري تحميل بيانات التأمين الصحي...",
+    "error": "فشل تحميل بيانات التأمين الصحي. يرجى المحاولة مرة أخرى."
   },
   "personalDetails": {
     "title": "التفاصيل الشخصية",

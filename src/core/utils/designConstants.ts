@@ -12,6 +12,7 @@ export const SPACE = {
     CONTAINER_SPACING: WPX(8)
   },
   RADIUS: {
+    DEFAULT: WPX(16),
     BUTTON_RADIUS: WPX(999),
   },
 };

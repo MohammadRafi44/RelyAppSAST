@@ -9,8 +9,13 @@ import { formatDateToDDMMYYYY } from "@core/utils/helper_functions";
 import { useGetProfilePictureQuery, useUpdateProfilePictureMutation, useGetEmployeeDetailsQuery } from "../services/profile_controller";
 
 export const useProfileEditScreenLogic = () => {
-  // TODO: Needs to be updated to the actual employee number
-  const employeeNumber = '00020000000EACED00057708000110D932AAE7DF0000004AACED00057372000D6A6176612E73716C2E4461746514FA46683F3566970200007872000E6A6176612E7574696C2E44617465686A81014B597419030000787077080000019954F8900078';
+  const employeeNumber = useSelector(
+    (state: RootState) => state.auth.employeeDetails?.EmployeeNumber,
+  ) || '';
+  
+  const employeeUniqueId = useSelector(
+    (state: RootState) => state.auth.employeeDetails?.EmployeeUniqueId,
+  ) || '';
   
   // Bottom sheet ref for profile picture selection
   const profilePictureBottomSheetRef = useRef<BottomSheet>(null);
@@ -27,7 +32,7 @@ export const useProfileEditScreenLogic = () => {
   } = useImageSelection();
 
   // Get current profile picture data to get photoId
-  const { data: profilePictureData } = useGetProfilePictureQuery({ employeeNumber });
+  const { data: profilePictureData } = useGetProfilePictureQuery({ employeeUniqueId });
 
   // Get employee details from auth state
   const { 
@@ -40,7 +45,7 @@ export const useProfileEditScreenLogic = () => {
     isLoading: employeeDetailsLoading,
     error: employeeDetailsError 
   } = useGetEmployeeDetailsQuery({ 
-    employeeNumber: '90029520', //TODO: Needs to be updated to the actual employee number
+    employeeNumber: employeeNumber,
     details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] // Configurable details
   });
   
@@ -151,7 +156,7 @@ export const useProfileEditScreenLogic = () => {
 
     try {
       await updateProfilePicture({
-        employeeNumber,
+        employeeUniqueId,
         photoId: profilePictureData.Data.Id.toString(),
         name: selectedImage.name || 'Profile Picture',
         content: selectedImage.base64, // ✅ Use base64 directly from useImageSelection

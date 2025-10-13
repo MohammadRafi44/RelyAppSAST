@@ -1,11 +1,15 @@
 import { navigate, navigationRef } from '@routes/navigation_handler';
 import routes from '@routes/routes';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { clearTokens } from '@core/utils/tokenStorage';
 import { logout } from '../../auth/state/auth_slice';
+import { RootState } from '@core/state/root_reducer';
 
 
 export const useProfileScreenLogic = () => {
+  const employeeDetails = useSelector(
+    (state: RootState) => state.auth.employeeDetails,
+  );
   const dispatch = useDispatch();
 
     
@@ -66,5 +70,6 @@ export const useProfileScreenLogic = () => {
     handleJobPortalPress,
     handleFloatingActionPress,
     handleLogoutPress,
+    employeeDetails,
   };
 };
