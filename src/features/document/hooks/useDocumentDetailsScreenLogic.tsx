@@ -20,7 +20,13 @@ import { useDownloadDocumentMutation } from '../service/document_controller';
 import { useDocumentState } from './useDocumentState';
 import { useSelector } from 'react-redux';
 import { RootState } from '@core/state/root_reducer';
-import { extractRecordFromApiResponse } from '../utils/recordUtils';
+import {
+  extractRecordFromApiResponse,
+  isValidFileFormat,
+  isValidFileSize,
+  getFileSizeInMB,
+} from '../utils/recordUtils';
+import { handleApiError } from '@core/utils/errorHandler';
 
 interface DocumentDetailsScreenLogicProps {
   route?: {
@@ -143,17 +149,38 @@ export const useDocumentDetailsScreenLogic = ({
   // Handle navigation when image is selected
   useEffect(() => {
     if (selectedImage && pendingNavigation) {
+      // Validate file format
+      const fileName = selectedImage.name || `document_${Date.now()}.jpg`;
+      if (!isValidFileFormat(fileName)) {
+        handleApiError(
+          { message: 'Invalid file format' },
+          'Supported file format(s): PNG, JPG/JPEG, GIF image or DOC/DOCX or PDF. Please select a valid file.',
+        );
+        return;
+      }
+
+      // Validate file size (2MB limit)
+      const fileSize = selectedImage.size || 0;
+      if (!isValidFileSize(fileSize)) {
+        handleApiError(
+          { message: 'File size too large' },
+          `File size must be maximum 2MB. Current file size: ${getFileSizeInMB(
+            fileSize,
+          ).toFixed(2)}MB`,
+        );
+        return;
+      }
+
       // Save captured image to state immediately
       if (selectedImage.base64) {
         // Ensure proper file extension and MIME type
-        const fileName = selectedImage.name || `document_${Date.now()}.jpg`;
         const mimeType = selectedImage.type || 'image/jpeg';
 
         const capturedImageData = {
           uri: selectedImage.uri,
           base64: selectedImage.base64,
           fileName: fileName.endsWith('.jpg') ? fileName : `${fileName}.jpg`,
-          fileSize: selectedImage.size || 0,
+          fileSize: fileSize,
           mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
         };
 

@@ -10,7 +10,13 @@ import routes from '@routes/routes';
 import BottomSheet from '@gorhom/bottom-sheet';
 import { useDocumentState } from './useDocumentState';
 import { handleApiError, handleApiSuccess } from '@core/utils/errorHandler';
-import { isValidFileFormat, CapturedImage } from '../utils/recordUtils';
+import {
+  isValidFileFormat,
+  isValidFileSize,
+  isValidFileCount,
+  getFileSizeInMB,
+  CapturedImage,
+} from '../utils/recordUtils';
 interface AdditionalDocumentPageScreenLogicProps {
   route?: {
     params?: {
@@ -189,21 +195,52 @@ export const useAdditionalDocumentPageScreenLogic = ({
     if (capturedImages.length === 0) {
       handleApiError(
         { message: 'No files uploaded' },
-        'File must be JPG, PNG, PDF or Doc format. Please upload the back page.',
+        'Please upload at least one file. Maximum 2 files allowed.',
       );
       return;
     }
 
-    // Validate file formats for all captured images
-    const invalidFiles = capturedImages.filter(image => {
+    // Validate maximum file count (2 files max)
+    if (!isValidFileCount(capturedImages.length)) {
+      handleApiError(
+        { message: 'Too many files' },
+        'Maximum up to 2 files could be uploaded. Please remove some files.',
+      );
+      return;
+    }
+
+    // Validate file formats and sizes for all captured images
+    const invalidFormatFiles = capturedImages.filter(image => {
       const fileName = image.fileName || `file_${Date.now()}.jpg`;
       return !isValidFileFormat(fileName);
     });
 
-    if (invalidFiles.length > 0) {
+    if (invalidFormatFiles.length > 0) {
       handleApiError(
         { message: 'Invalid file format' },
-        'File must be JPG, PNG, PDF or Doc format. Please check your uploaded files.',
+        'Supported file format(s): PNG, JPG/JPEG, GIF image or DOC/DOCX or PDF. Please check your uploaded files.',
+      );
+      return;
+    }
+
+    // Validate file sizes (2MB limit)
+    const oversizedFiles = capturedImages.filter(image => {
+      return !isValidFileSize(image.fileSize || 0);
+    });
+
+    if (oversizedFiles.length > 0) {
+      const fileSizes = oversizedFiles
+        .map(
+          file =>
+            `${file.fileName || 'Unknown file'}: ${getFileSizeInMB(
+              file.fileSize || 0,
+            ).toFixed(2)}MB`,
+        )
+        .join(', ');
+
+      handleApiError(
+        { message: 'File size too large' },
+        `Each file must be maximum 2MB. Oversized files: ${fileSizes}`,
       );
       return;
     }

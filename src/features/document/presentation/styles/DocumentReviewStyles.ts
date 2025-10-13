@@ -15,7 +15,8 @@ export const createDocumentReviewStyles = (
     content: {
       flexGrow: 1,
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
-      paddingTop: HPX(2),
+      marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      paddingBottom: HPX(12), // Extra padding for fixed buttons
     },
     mainContent: {
       flex: 1,
