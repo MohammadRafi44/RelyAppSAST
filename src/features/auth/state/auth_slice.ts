@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { EmployeeDetailData } from '../../profile/types/api_types';
+import { EmergencyContactsData } from '../../emergencyContacts/types/api_types';
 
 interface UserState {
   employeeId: string | null;
@@ -7,8 +8,7 @@ interface UserState {
   profileImage: string;
   isLoggedIn: boolean;
   employeeDetails: EmployeeDetailData | null;
-  employeeDetailsLoading: boolean;
-  employeeDetailsError: string | null;
+  emergencyContacts: EmergencyContactsData | null;
   permissions: {
     notifications: boolean;
     location: boolean;
@@ -22,8 +22,7 @@ const initialState: UserState = {
   profileImage: '',
   isLoggedIn: false,
   employeeDetails: null,
-  employeeDetailsLoading: false,
-  employeeDetailsError: null,
+  emergencyContacts: null,
   permissions: {
     notifications: false,
     location: false,
@@ -49,24 +48,24 @@ const authSlice = createSlice({
     },
     setEmployeeDetails: (state, action: PayloadAction<EmployeeDetailData>) => {
       state.employeeDetails = action.payload;
-      state.employeeDetailsError = null;
     },
-   
-
+    setEmergencyContacts: (state, action: PayloadAction<EmergencyContactsData>) => {
+      state.emergencyContacts = action.payload;
+    },
     clearEmployeeDetails: (state) => {
       state.employeeDetails = null;
-      state.employeeDetailsError = null;
-      state.employeeDetailsLoading = false;
+    },
+    clearEmergencyContacts: (state) => {
+      state.emergencyContacts = null;
     },
     logout: (state) => {
       // Reset all auth state to initial values
-      // state.employeeId = null;
-      // state.name = null;
-      // state.profileImage = '';
+      state.employeeId = null;
+      state.name = null;
+      state.profileImage = '';
       state.isLoggedIn = false;
-      // state.employeeDetails = null;
-      // state.employeeDetailsLoading = false;
-      // state.employeeDetailsError = null;
+      state.employeeDetails = null;
+      state.emergencyContacts = null;
       state.permissions = {
         notifications: false,
         location: false,
@@ -81,7 +80,9 @@ export const {
   setIsLoggedIn, 
   setProfilePicture,
   setEmployeeDetails,
+  setEmergencyContacts,
   clearEmployeeDetails,
+  clearEmergencyContacts,
   logout
 } = authSlice.actions;
 

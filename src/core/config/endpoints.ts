@@ -21,4 +21,10 @@ export const endPoints = {
     `/${employeeNumber}/profile-picture/${photoId}`,
   GET_EMPLOYEE_DETAILS: (employeeNumber: string) =>
     `/${employeeNumber}`,
+  GET_EMERGENCY_CONTACTS: (employeeNumber: string) =>
+    `/${employeeNumber}/contacts`,
+  UPDATE_EMERGENCY_CONTACT: (employeeNumber: string, contactId: string) =>
+    `/${employeeNumber}/contacts/${contactId}`,
+  CREATE_EMERGENCY_CONTACT: (employeeNumber: string) =>
+    `/${employeeNumber}/contacts/create`,
 };
