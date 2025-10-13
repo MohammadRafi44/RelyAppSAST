@@ -116,11 +116,6 @@ export const useDocumentFormLogic =
             // Test if clearInvalidImages function exists
             if (typeof clearInvalidImages === 'function') {
               clearInvalidImages();
-            } else {
-              console.error(
-                'clearInvalidImages is not a function:',
-                typeof clearInvalidImages,
-              );
             }
 
             // Transform form data to update payload using utility function

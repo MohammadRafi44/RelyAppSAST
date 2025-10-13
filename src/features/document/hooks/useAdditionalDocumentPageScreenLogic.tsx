@@ -62,6 +62,9 @@ export const useAdditionalDocumentPageScreenLogic = ({
   const [pendingNavigation, setPendingNavigation] = useState<string | null>(
     null,
   );
+  const [lastSelectionMethod, setLastSelectionMethod] = useState<string | null>(
+    null,
+  );
 
   const documentType = route?.params?.documentType;
   const onFinishUpload = route?.params?.onFinishUpload;
@@ -72,6 +75,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
+    clearSelectedImage,
   } = useImageSelection();
 
   // Save captured images from route params to state
@@ -91,10 +95,6 @@ export const useAdditionalDocumentPageScreenLogic = ({
           attachmentId: (image as any).attachmentId, // Type assertion for attachmentId
         };
 
-        console.log(
-          '💾 Saving additional captured image to state:',
-          capturedImageData,
-        );
         addImage(capturedImageData);
       });
     }
@@ -143,12 +143,16 @@ export const useAdditionalDocumentPageScreenLogic = ({
         isBackPicture: true, // Mark this as a back picture capture
 
         onRetake: () => {
+          // Clear the current selected image first
+          clearSelectedImage();
+          // Set pending navigation to the last selection method
+          setPendingNavigation(lastSelectionMethod);
           // Re-open the same selection method
-          if (pendingNavigation === 'camera') {
+          if (lastSelectionMethod === 'camera') {
             selectFromCamera();
-          } else if (pendingNavigation === 'gallery') {
+          } else if (lastSelectionMethod === 'gallery') {
             selectFromGallery();
-          } else if (pendingNavigation === 'files') {
+          } else if (lastSelectionMethod === 'files') {
             selectFromFiles();
           }
         },
@@ -158,11 +162,13 @@ export const useAdditionalDocumentPageScreenLogic = ({
   }, [
     selectedImage,
     pendingNavigation,
+    lastSelectionMethod,
     capturedImages,
     documentType,
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
+    clearSelectedImage,
     addImage,
     recordData?.Attachments,
     t,
@@ -226,9 +232,11 @@ export const useAdditionalDocumentPageScreenLogic = ({
     documentUpdateBottomSheetRef.current?.close();
     try {
       setPendingNavigation('camera');
+      setLastSelectionMethod('camera');
       await selectFromCamera();
     } catch (error) {
       setPendingNavigation(null);
+      setLastSelectionMethod(null);
     }
   }, [selectFromCamera, documentUpdateBottomSheetRef]);
 
@@ -236,9 +244,11 @@ export const useAdditionalDocumentPageScreenLogic = ({
     documentUpdateBottomSheetRef.current?.close();
     try {
       setPendingNavigation('gallery');
+      setLastSelectionMethod('gallery');
       await selectFromGallery();
     } catch (error) {
       setPendingNavigation(null);
+      setLastSelectionMethod(null);
     }
   }, [selectFromGallery, documentUpdateBottomSheetRef]);
 
@@ -246,9 +256,11 @@ export const useAdditionalDocumentPageScreenLogic = ({
     documentUpdateBottomSheetRef.current?.close();
     try {
       setPendingNavigation('files');
+      setLastSelectionMethod('files');
       await selectFromFiles();
     } catch (error) {
       setPendingNavigation(null);
+      setLastSelectionMethod(null);
     }
   }, [selectFromFiles, documentUpdateBottomSheetRef]);
 

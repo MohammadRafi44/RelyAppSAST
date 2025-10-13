@@ -110,11 +110,15 @@ export const useDocumentDetailsScreenLogic = ({
     selectFromGallery,
     selectFromFiles,
     isSelecting,
+    clearSelectedImage,
   } = useImageSelection();
 
   // Bottom sheet ref for document update
   const documentUpdateBottomSheetRef = useRef<BottomSheet | null>(null);
   const [pendingNavigation, setPendingNavigation] = useState<string | null>(
+    null,
+  );
+  const [lastSelectionMethod, setLastSelectionMethod] = useState<string | null>(
     null,
   );
 
@@ -153,24 +157,24 @@ export const useDocumentDetailsScreenLogic = ({
           mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
         };
 
-        console.log('💾 Saving captured image to state:', capturedImageData);
         addImage(capturedImageData);
       }
 
       navigate(routes.DOCUMENT_REVIEW_SCREEN, {
         capturedImage: selectedImage,
         documentType: documentData?.title || 'Document',
-        onConfirm: (image: any) => {
-          console.log('Document confirmed:', image);
-          // Handle document confirmation logic here
-        },
+
         onRetake: () => {
+          // Clear the current selected image first
+          clearSelectedImage();
+          // Set pending navigation to the last selection method
+          setPendingNavigation(lastSelectionMethod);
           // Re-open the same selection method
-          if (pendingNavigation === 'camera') {
+          if (lastSelectionMethod === 'camera') {
             selectFromCamera();
-          } else if (pendingNavigation === 'gallery') {
+          } else if (lastSelectionMethod === 'gallery') {
             selectFromGallery();
-          } else if (pendingNavigation === 'files') {
+          } else if (lastSelectionMethod === 'files') {
             selectFromFiles();
           }
         },
@@ -180,10 +184,12 @@ export const useDocumentDetailsScreenLogic = ({
   }, [
     selectedImage,
     pendingNavigation,
+    lastSelectionMethod,
     documentData?.title,
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
+    clearSelectedImage,
     addImage,
     recordData?.Attachments,
   ]);
@@ -196,7 +202,6 @@ export const useDocumentDetailsScreenLogic = ({
 
   // Navigation handlers
   const handleBackPress = () => {
-    console.log('Back pressed');
     goBack();
   };
 
@@ -228,8 +233,6 @@ export const useDocumentDetailsScreenLogic = ({
   const handleUpdateDocumentPress = () => {
     if (documentUpdateBottomSheetRef.current) {
       documentUpdateBottomSheetRef.current.snapToIndex(0);
-    } else {
-      console.log('Bottom sheet ref is null!');
     }
   };
 
@@ -243,10 +246,12 @@ export const useDocumentDetailsScreenLogic = ({
     documentUpdateBottomSheetRef.current?.close();
     try {
       setPendingNavigation('camera');
+      setLastSelectionMethod('camera');
       await selectFromCamera();
     } catch (error) {
       console.error('Error selecting from camera:', error);
       setPendingNavigation(null);
+      setLastSelectionMethod(null);
     }
   };
 
@@ -254,10 +259,12 @@ export const useDocumentDetailsScreenLogic = ({
     documentUpdateBottomSheetRef.current?.close();
     try {
       setPendingNavigation('gallery');
+      setLastSelectionMethod('gallery');
       await selectFromGallery();
     } catch (error) {
       console.error('Error selecting from gallery:', error);
       setPendingNavigation(null);
+      setLastSelectionMethod(null);
     }
   };
 
@@ -265,10 +272,12 @@ export const useDocumentDetailsScreenLogic = ({
     documentUpdateBottomSheetRef.current?.close();
     try {
       setPendingNavigation('files');
+      setLastSelectionMethod('files');
       await selectFromFiles();
     } catch (error) {
       console.error('Error selecting from files:', error);
       setPendingNavigation(null);
+      setLastSelectionMethod(null);
     }
   };
 
@@ -281,15 +290,9 @@ export const useDocumentDetailsScreenLogic = ({
           recordType: recordType as DocumentType,
         }).unwrap();
 
-        console.log('✅ Employee record fetched successfully:', result);
-
         // Extract record data and save to Redux state
         const extractedRecordData = extractRecordFromApiResponse(result);
         if (extractedRecordData) {
-          console.log(
-            '💾 Saving record data to Redux state:',
-            extractedRecordData,
-          );
           saveRecordData(extractedRecordData, employeeNumber);
         } else {
           console.warn('⚠️ No record data found in API response');
