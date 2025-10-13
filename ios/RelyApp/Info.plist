@@ -43,6 +43,10 @@
 	<string>This app needs access to your photo library to select images for document uploads.</string>
 	<key>NSDocumentsFolderUsageDescription</key>
 	<string>This app needs access to your documents folder to select files for document uploads.</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UIAppFonts</key>
