@@ -55,19 +55,9 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
 
   const [errors, setErrors] = useState<Partial<EmergencyContactFormData>>({});
   const isInitializedRef = useRef(false);
-  const previousInitialDataRef = useRef<EmergencyContactFormData | undefined>(undefined);
 
-  // Update form data when initialData changes, but only when modal opens or data actually changes
   useEffect(() => {
-    // Check if initialData has actually changed by comparing key fields
-    const hasDataChanged = !previousInitialDataRef.current || 
-      previousInitialDataRef.current.firstName !== initialData?.firstName ||
-      previousInitialDataRef.current.lastName !== initialData?.lastName ||
-      previousInitialDataRef.current.country !== initialData?.country ||
-      previousInitialDataRef.current.mobileNumber !== initialData?.mobileNumber ||
-      previousInitialDataRef.current.relationshipStatus !== initialData?.relationshipStatus;
-    
-    if (!isInitializedRef.current || hasDataChanged) {
+    if (!isInitializedRef.current) {
       if (initialData) {
         setFormData({
           firstName: initialData.firstName || '',
@@ -79,7 +69,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
           relationshipStatus: initialData.relationshipStatus || '',
         });
       } else {
-        // Reset form when no initial data
         setFormData({
           firstName: '',
           lastName: '',
@@ -90,12 +79,8 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
           relationshipStatus: '',
         });
       }
-      // Clear errors when data changes
       setErrors({});
-      
-      // Update refs
       isInitializedRef.current = true;
-      previousInitialDataRef.current = initialData;
     }
   }, [initialData, contactType]);
 
@@ -104,17 +89,13 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
     value: string,
   ) => {
     setFormData(prev => ({ ...prev, [field]: value }));
-    // Clear error when user starts typing
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
     }
   };
 
-  // Reset form state when modal is dismissed
   const handleCancel = () => {
-    // Reset the initialization flag so form can be re-initialized next time
     isInitializedRef.current = false;
-    previousInitialDataRef.current = undefined;
     onCancel();
   };
 
@@ -129,7 +110,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
       countryCode: country.code,
       prefix: country.prefix,
     }));
-    // Clear country and prefix errors
     if (errors.country) {
       setErrors(prev => ({ ...prev, country: undefined }));
     }
@@ -167,7 +147,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
       );
     }
 
-    // If either prefix or mobile number has error, show error for mobile number field
     if (newErrors.prefix || newErrors.mobileNumber) {
       newErrors.mobileNumber = newErrors.prefix || newErrors.mobileNumber;
       delete newErrors.prefix;
@@ -186,9 +165,7 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   const handleSubmit = () => {
     if (validateForm()) {
       onSubmit(formData);
-      // Reset the initialization flag after successful submit
       isInitializedRef.current = false;
-      previousInitialDataRef.current = undefined;
     }
   };
 
@@ -203,12 +180,9 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
 
   const onChange = (index: number) => {
     if (index === -1) {
-      console.log('index', index);
       Keyboard.dismiss();
       setErrors({});
-      // Reset the initialization flag when modal is dismissed
       isInitializedRef.current = false;
-      previousInitialDataRef.current = undefined;
     }
   };
 
@@ -253,7 +227,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
           onChangeText={value => handleInputChange('firstName', value)}
           placeholder={t('emergencyContacts.firstName')}
           error={errors.firstName}
-          // style={styles.textInput} // can pass it as prop
         />
 
         <FloatingLabelInput

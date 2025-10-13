@@ -120,14 +120,14 @@ export const useEmergencyContactsLogic = () => {
         LastName: formData.lastName,
       }],
       contactRelationships: [{
-        Id: contact.RelationshipInfo[0]?.Id || 0,
+        Id: contact.RelationshipInfo[0]?.Id ,
         Type: formData.relationshipStatus,
         LegislationCode: 'AE',
         IsEmergencyContact: true,
         IsPrimaryContact: false,
       }],
       phones: [{
-        Id: contact.PhoneInfo[0]?.Id || 0,
+        Id: contact.PhoneInfo[0]?.Id,
         Type: 'Work Mobile Phone',
         CountryCode: formData.prefix.replace(/\D/g, ''), // Extract numeric part from prefix (e.g., '+971' -> '971')
         AreaCode: null,
