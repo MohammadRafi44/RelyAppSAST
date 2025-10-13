@@ -1,11 +1,15 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { ScrollView, View, Text, ActivityIndicator } from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import React, { useRef, useState } from 'react';
+import { ScrollView, View, ActivityIndicator } from 'react-native';
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { ScreenHeader } from '@core/components/ScreenHeader';
-import { ThemedText, ThemedView, ThemedIconButton, ThemedButton, FileItem } from '@core/components';
+import {
+  ThemedText,
+  ThemedView,
+  ThemedIconButton,
+  FileItem,
+} from '@core/components';
 import WrapperScreen from '@core/components/WrapperScreen';
-import { AddIconCircle, DocCertificateIcon, SalaryCertIcon } from '@assets/svgs';
+import { AddIconCircle, SalaryCertIcon } from '@assets/svgs';
 import { useSalaryCertificateScreenLogic } from '../../hooks';
 import CommonBottomSheet from '@component/CommonBottomSheet';
 import { useAppTheme } from '@core/hooks';
@@ -35,7 +39,7 @@ export const SalaryCertificateScreen: React.FC<
     isApiLoading,
     apiError,
     downloadDocument,
-    isDownloading
+    isDownloading,
   } = useSalaryCertificateScreenLogic({ route });
 
   // Bottom sheet ref
@@ -45,25 +49,39 @@ export const SalaryCertificateScreen: React.FC<
   const [companyName, setCompanyName] = useState('');
 
   // Get salary certificates from API data
-  const salaryCertificates = employeeRecord?.Data?.Records?.map((record: any, recordIndex: number) => ({
-    id: record.RecordId || recordIndex.toString(),
-    fileName: record.Attachments?.[0]?.Name || `Salary Certificate ${recordIndex + 1}`,
-    companyName: record.CompanyName || 'Company',
-    generatedDate: record.UpdatedDate ? new Date(record.UpdatedDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
-    recordId: record.RecordId,
-    attachments: record.Attachments || [],
-  })) || [];
+  const salaryCertificates =
+    employeeRecord?.Data?.Records?.map((record: any, recordIndex: number) => ({
+      id: record.RecordId || recordIndex.toString(),
+      fileName:
+        record.Attachments?.[0]?.Name ||
+        `Salary Certificate ${recordIndex + 1}`,
+      companyName: record.CompanyName || 'Company',
+      generatedDate: record.UpdatedDate
+        ? new Date(record.UpdatedDate).toISOString().split('T')[0]
+        : new Date().toISOString().split('T')[0],
+      recordId: record.RecordId,
+      attachments: record.Attachments || [],
+    })) || [];
 
   // Download function using real API
-  const handleDownloadCertificate = async (recordId: string, attachmentId: string) => {
+  const handleDownloadCertificate = async (
+    recordId: string,
+    attachmentId: string,
+  ) => {
     console.log('Downloading certificate:', recordId, attachmentId);
     try {
       const result = await downloadDocument(recordId, attachmentId, false); // isForPreview = false for actual download
-      
+
       if (result?.success && result?.data) {
-        const downloadSuccess = await handleFileDownload(result, `salary_certificate_${recordId}.pdf`);
+        const downloadSuccess = await handleFileDownload(
+          result,
+          `salary_certificate_${recordId}.pdf`,
+        );
         if (downloadSuccess) {
-          showToast('success', t('salaryCertificate.certificateDownloadedSuccessfully'));
+          showToast(
+            'success',
+            t('salaryCertificate.certificateDownloadedSuccessfully'),
+          );
         }
       } else {
         showToast('error', t('salaryCertificate.generationFailed'));
@@ -73,7 +91,6 @@ export const SalaryCertificateScreen: React.FC<
       showToast('error', t('salaryCertificate.generationFailed'));
     }
   };
-
 
   // Handle button press - open bottom sheet
   const handleButtonPress = () => {
@@ -95,7 +112,6 @@ export const SalaryCertificateScreen: React.FC<
       showToast('success', t('salaryCertificate.generatedSuccessfully'));
     }
   };
-
 
   // Handle loading state with activity loader
   if (isApiLoading) {
@@ -145,7 +161,10 @@ export const SalaryCertificateScreen: React.FC<
             showsVerticalScrollIndicator={false}
           >
             <ThemedView style={styles.emptyStateContainer} overrideTheme>
-              <ThemedText variant="onSurfaceVariant" style={styles.emptyStateText}>
+              <ThemedText
+                variant="onSurfaceVariant"
+                style={styles.emptyStateText}
+              >
                 {t('salaryCertificate.emptyState')}
               </ThemedText>
             </ThemedView>
@@ -164,7 +183,7 @@ export const SalaryCertificateScreen: React.FC<
               }
               style={styles.generateButton}
             />
-            
+
             {/* Debug Button - Only for development */}
             {/* {__DEV__ && (
               <ThemedButton
@@ -194,17 +213,25 @@ export const SalaryCertificateScreen: React.FC<
 
           {/* Document Files Section - Render real API data */}
           <ThemedView style={styles.filesSection} overrideTheme>
-            {
-            
-            salaryCertificates.map((certificate: any) => (
+            {salaryCertificates.map((certificate: any) => (
               <FileItem
                 key={certificate.id}
                 fileName={certificate.fileName}
                 date={certificate.generatedDate}
                 description={certificate.companyName}
                 icon={SalaryCertIcon}
-                onPress={() => handleDownloadCertificate(certificate.recordId, certificate.attachments?.[0]?.UniqueAttchmentId)}
-                onDownloadPress={() => handleDownloadCertificate(certificate.recordId, certificate.attachments?.[0]?.UniqueAttchmentId)}
+                onPress={() =>
+                  handleDownloadCertificate(
+                    certificate.recordId,
+                    certificate.attachments?.[0]?.UniqueAttchmentId,
+                  )
+                }
+                onDownloadPress={() =>
+                  handleDownloadCertificate(
+                    certificate.recordId,
+                    certificate.attachments?.[0]?.UniqueAttchmentId,
+                  )
+                }
                 isDownloading={isDownloading}
                 disabled={isDownloading}
                 styles={{
@@ -218,8 +245,7 @@ export const SalaryCertificateScreen: React.FC<
                   downloadButton: styles.downloadButton,
                 }}
               />
-            ))
-            }
+            ))}
           </ThemedView>
         </ScrollView>
         {/* Generate Document Button - Fixed at Bottom */}
@@ -236,7 +262,7 @@ export const SalaryCertificateScreen: React.FC<
             }
             style={styles.generateButton}
           />
-          
+
           {/* Debug Button - Only for development */}
           {/* {__DEV__ && (
             <ThemedButton
@@ -256,14 +282,15 @@ export const SalaryCertificateScreen: React.FC<
           label: t('salaryCertificate.bottomSheet.companyNameLabel'),
           value: companyName,
           onChangeText: setCompanyName,
-          placeholder: t('salaryCertificate.bottomSheet.companyNamePlaceholder'),
+          placeholder: t(
+            'salaryCertificate.bottomSheet.companyNamePlaceholder',
+          ),
         }}
         buttonLabel={t('salaryCertificate.bottomSheet.generateButton')}
         onButtonPress={handleGenerateFromSheet}
         isGenerating={isGenerating}
         loadingText={t('salaryCertificate.generating')}
       />
-
     </WrapperScreen>
   );
 };

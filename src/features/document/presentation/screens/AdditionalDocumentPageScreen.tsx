@@ -132,7 +132,7 @@ export const AdditionalDocumentPageScreen: React.FC<
             <ThemedText
               variant="onPrimary"
               style={styles.finishButtonText}
-              size={ETextVariant.Size_05_Weight_500}
+              size={ETextVariant.Size_04_Weight_500}
             >
               {t('additionalDocumentPage.finishUploadButton')}
             </ThemedText>
