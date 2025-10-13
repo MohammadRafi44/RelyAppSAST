@@ -5,12 +5,16 @@ import { useGetEmergencyContactsQuery, useUpdateEmergencyContactMutation, useCre
 import { EmergencyContactData, UpdateEmergencyContactRequest, CreateEmergencyContactRequest } from "../types/api_types";
 
 export const useEmergencyContactsLogic = () => {
-  const employeeNumber = '90029806'; // This should come from auth state or props
-
+ 
   const { emergencyContacts } = useSelector(
     (state: RootState) => state.auth
   );
 
+  const { employeeDetails } = useSelector(
+    (state: RootState) => state.auth
+  );
+
+  const employeeNumber = employeeDetails?.EmployeeNumber || '';
   const {
     data: emergencyContactsData,
     isLoading: isApiLoading,
@@ -104,6 +108,7 @@ export const useEmergencyContactsLogic = () => {
     }
   ): UpdateEmergencyContactRequest => {
     return {
+      Id: employeeDetails?.EmployeeId?.toString() || '',
       contactId: contact.ContactId,
       employeeNumber: contact.EmployeeNumber, // Use the employee number from the contact data
       birthDate: contact.CreationDate, // Using creation date as birth date for now
@@ -146,6 +151,7 @@ export const useEmergencyContactsLogic = () => {
     }
   ): any => {
     return {
+      Id: employeeDetails?.EmployeeId,
       employeeNumber: employeeNumber,
   
       names: [{
@@ -157,14 +163,14 @@ export const useEmergencyContactsLogic = () => {
       contactRelationships: [{
         Type: formData.relationshipStatus,
       }],
-      // phones: [{
-      //   Type: 'Work Mobile Phone',
-      //   CountryCode: formData.prefix.replace(/\D/g, ''), // Extract numeric part from prefix (e.g., '+971' -> '971')
-      //   PhoneNumber: formData.prefix.replace(/\D/g, '') + formData.mobileNumber.replace(/\D/g, ''), // Remove all non-digits
-      //   PrimaryFlag: true,
-      //   AreaCode: formData.prefix.replace(/\D/g, ''), // Use same numeric country code for area code
-      //   Extension: '220', // Default extension - should be configurable
-      // }],
+      phones: [{
+        Type: 'Work Mobile Phone',
+        CountryCode: formData.prefix.replace(/\D/g, ''), // Extract numeric part from prefix (e.g., '+971' -> '971')
+        PhoneNumber: formData.prefix.replace(/\D/g, '') + formData.mobileNumber.replace(/\D/g, ''), // Remove all non-digits
+        PrimaryFlag: true,
+        AreaCode: formData.prefix.replace(/\D/g, ''), // Use same numeric country code for area code
+        Extension: '220', // Default extension - should be configurable
+      }],
     };
   };
 
@@ -209,6 +215,7 @@ export const useEmergencyContactsLogic = () => {
   ) => {
     try {
       const createData = convertFormDataToCreateApiFormat(formData);
+      console.log('Create data:', createData);
       const result = await createEmergencyContact(createData).unwrap();
       console.log('Emergency contact created successfully:', result);
       return { success: true, data: result };

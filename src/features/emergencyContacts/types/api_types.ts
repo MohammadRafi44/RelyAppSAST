@@ -69,6 +69,7 @@ export interface ErrorStep {
 
 // Update Emergency Contact API Types
 export interface UpdateEmergencyContactRequest {
+  Id: string;
   contactId: string;
   employeeNumber: string;
   birthDate: string;
@@ -113,6 +114,7 @@ export interface UpdateEmergencyContactResponse {
 
 // Create Emergency Contact API Types
 export interface CreateEmergencyContactRequest {
+  Id: string;
   employeeNumber: string;
   correspondenceLanguage: string;
   birthDate: string;

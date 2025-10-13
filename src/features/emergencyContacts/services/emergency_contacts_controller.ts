@@ -62,7 +62,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
       UpdateEmergencyContactRequest
     >({
       queryFn: async (
-        { contactId, employeeNumber, birthDate, birthCountry, creationDate, names, contactRelationships, phones },
+        { Id, contactId, employeeNumber, birthDate, birthCountry, creationDate, names, contactRelationships, phones },
         { getState, dispatch },
         extraOptions,
         baseQuery,
@@ -79,7 +79,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           };
           
           console.log('[Update Emergency Contact] Request Body:', JSON.stringify(requestBody, null, 2));
-          console.log('[Update Emergency Contact] URL:', endPoints.UPDATE_EMERGENCY_CONTACT(employeeNumber, contactId));
+          console.log('[Update Emergency Contact] URL:', endPoints.UPDATE_EMERGENCY_CONTACT(Id, contactId));
           
           const result = await baseQuery({
             url: endPoints.UPDATE_EMERGENCY_CONTACT(employeeNumber, contactId),
@@ -112,26 +112,21 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           CreateEmergencyContactRequest
         >({
           queryFn: async (
-            { employeeNumber, correspondenceLanguage, birthDate, dateOfDeath, birthCountry, birthRegion, birthTown, names, contactRelationships, phones },
+            {Id, employeeNumber, correspondenceLanguage, birthDate, dateOfDeath, birthCountry, birthRegion, birthTown, names, contactRelationships, phones },
             { getState, dispatch },
             extraOptions,
             baseQuery,
           ) => {
             try {
               const requestBody = {
-                CorrespondenceLanguage: correspondenceLanguage,
-                BirthDate: birthDate,
-                DateOfDeath: dateOfDeath,
-                BirthCountry: birthCountry,
-                BirthRegion: birthRegion,
-                BirthTown: birthTown,
+                
                 names: names,
                 contactRelationships: contactRelationships,
                 phones: phones,
               };
               
               console.log('[Create Emergency Contact] Request Body:', JSON.stringify(requestBody, null, 2));
-              console.log('[Create Emergency Contact] URL:', endPoints.CREATE_EMERGENCY_CONTACT(employeeNumber));
+              console.log('[Create Emergency Contact] URL:', endPoints.CREATE_EMERGENCY_CONTACT(Id));
               
               const result = await baseQuery({
                 url: endPoints.CREATE_EMERGENCY_CONTACT(employeeNumber),
