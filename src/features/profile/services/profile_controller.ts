@@ -26,14 +26,14 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
       ProfilePictureRequest
     >({
       queryFn: async (
-        { employeeNumber },
+        { employeeUniqueId },
         { getState, dispatch },
         extraOptions,
         baseQuery,
       ) => {
         try {
           const result = await baseQuery({
-            url: endPoints.GET_PROFILE_PICTURE(employeeNumber),
+            url: endPoints.GET_PROFILE_PICTURE(employeeUniqueId),
             method: 'POST',
             headers: {
               'Cache-Control': 'no-cache',
@@ -65,14 +65,14 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
       UpdateProfilePictureRequest
     >({
       queryFn: async (
-        { employeeNumber, photoId, name, content },
+        { employeeUniqueId, photoId, name, content },
         { getState, dispatch },
         extraOptions,
         baseQuery,
       ) => {
         try {
           const result = await baseQuery({
-            url: endPoints.UPDATE_PROFILE_PICTURE(employeeNumber, photoId),
+            url: endPoints.UPDATE_PROFILE_PICTURE(employeeUniqueId, photoId),
             method: 'PATCH',
             headers: {
               'Content-Type': 'application/json',

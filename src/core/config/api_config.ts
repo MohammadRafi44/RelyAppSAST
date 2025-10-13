@@ -182,5 +182,8 @@ export const HUMAN_RESOURCES_API = createApi({
     createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL),
   ), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
-  tagTypes: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE],
+  tagTypes: [
+    API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE,
+    API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS,
+  ],
 });

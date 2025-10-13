@@ -19,7 +19,7 @@ export interface ProfilePictureResponse {
 
 // Profile Picture API Request
 export interface ProfilePictureRequest {
-  employeeNumber: string;
+  employeeUniqueId: string;
 }
 
 // Profile Picture Hook Props
@@ -38,7 +38,7 @@ export interface UseProfilePictureReturn {
 
 // Update Profile Picture API Request
 export interface UpdateProfilePictureRequest {
-  employeeNumber: string;
+  employeeUniqueId: string;
   photoId: string;
   name: string;
   content: string; // Base64 encoded image

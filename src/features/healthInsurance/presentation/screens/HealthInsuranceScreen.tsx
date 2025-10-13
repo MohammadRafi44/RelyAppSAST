@@ -8,7 +8,7 @@ import {
 } from '@core/components';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, ActivityIndicator } from 'react-native';
 import { HealthInsuranceCard } from '../components/HealthInsuranceCard';
 import { createHealthInsuranceStyles } from '../styles/HealthInsuranceStyles';
 import ArrowBack from '@component/ArrowBack';
@@ -19,7 +19,62 @@ const HealthInsuranceScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
   const styles = createHealthInsuranceStyles(colors, isRTL);
-  const { handleRequestCorrectionPress } = useHealthInsuranceScreenLogic();
+  const {
+    handleRequestCorrectionPress,
+    healthInsuranceData,
+    isHealthInsuranceLoading,
+    healthInsuranceError,
+  } = useHealthInsuranceScreenLogic();
+
+  const renderContent = () => {
+    if (isHealthInsuranceLoading) {
+      return (
+        <ThemedView style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={colors.PRIMARY} />
+          <ThemedText
+            style={styles.loadingText}
+            size={ETextVariant.Size_03_Weight_400}
+          >
+            {t('healthInsurance.loading', 'Loading health insurance data...')}
+          </ThemedText>
+        </ThemedView>
+      );
+    }
+
+    if (healthInsuranceError) {
+      return (
+        <ThemedView style={styles.errorContainer}>
+          <ThemedText
+            style={styles.errorText}
+            size={ETextVariant.Size_03_Weight_400}
+          >
+            {t(
+              'healthInsurance.error',
+              'Failed to load health insurance data. Please try again.',
+            )}
+          </ThemedText>
+        </ThemedView>
+      );
+    }
+    if (!healthInsuranceData) {
+      return (
+        <WrapperScreen style={styles.errorContainer}>
+          <ThemedText
+            style={styles.errorText}
+            size={ETextVariant.Size_03_Weight_400}
+          >
+            {t('healthInsurance.noData', 'No health insurance data available')}
+          </ThemedText>
+        </WrapperScreen>
+      );
+    }
+
+    return (
+      <ThemedView variant="surfaceVariant">
+        <HealthInsuranceCard healthInsuranceData={healthInsuranceData} />
+      </ThemedView>
+    );
+  };
 
   return (
     <WrapperScreen style={styles.container}>
@@ -47,17 +102,7 @@ const HealthInsuranceScreen: React.FC = () => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* Insurance Data Card */}
-        <ThemedView variant="surfaceVariant">
-          <HealthInsuranceCard
-            providerName={t(
-              'healthInsurance.providerValue',
-              'Health perfect 6',
-            )}
-            cardNumber={t('healthInsurance.cardValue', '054456794')}
-            category={t('healthInsurance.categoryValue', 'Health insurance')}
-          />
-        </ThemedView>
+        {renderContent()}
       </ScrollView>
 
       {/* Request Correction Button */}
@@ -66,6 +111,7 @@ const HealthInsuranceScreen: React.FC = () => {
           text={t('healthInsurance.requestCorrection', 'Request correction')}
           onPress={handleRequestCorrectionPress}
           leftComponent={<AddIconCircle color={colors.WHITE} />}
+          disabled={isHealthInsuranceLoading}
         />
       </ThemedView>
     </WrapperScreen>

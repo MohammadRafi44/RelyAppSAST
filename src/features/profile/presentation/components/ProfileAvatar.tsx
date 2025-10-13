@@ -24,13 +24,15 @@ export const ProfileAvatar: React.FC<ProfileAvatarProps> = ({
   const { colors } = useAppTheme();
   const styles = createProfileAvatarStyles(colors);
   // TODO: Needs to be updated to the actual employee number
-  const employeeNumber =
-    '00020000000EACED00057708000110D932AAE7DF0000004AACED00057372000D6A6176612E73716C2E4461746514FA46683F3566970200007872000E6A6176612E7574696C2E44617465686A81014B597419030000787077080000019954F8900078';
+  const employeeUniqueId =
+    useSelector(
+      (state: RootState) => state.auth.employeeDetails?.EmployeeUniqueId,
+    ) || '';
   const {
     data: profilePictureData,
     isLoading,
     error,
-  } = useGetProfilePictureQuery({ employeeNumber });
+  } = useGetProfilePictureQuery({ employeeUniqueId });
   const profilePictureUri = useSelector(
     (state: RootState) => state.auth.profileImage,
   );
