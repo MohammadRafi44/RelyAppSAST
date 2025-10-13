@@ -36,7 +36,7 @@ export const useDocumentScreenLogic = () => {
   const employeeIdFromState = useSelector(
     (state: RootState) => state.auth.employeeId,
   );
-  const employeeId = employeeIdFromState || '90018700'; // Fallback to your employee ID
+  const employeeId = employeeIdFromState || '90029520'; // Fallback to your employee ID
 
   // API hooks
   const [
