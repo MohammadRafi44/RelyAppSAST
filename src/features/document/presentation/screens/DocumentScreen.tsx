@@ -171,17 +171,17 @@ export const DocumentScreen: React.FC = () => {
               style={styles.pdf}
               onError={err => console.log('PDF error:', err)}
             />
-            {selectedWarningPdf ? (
+            {pdfUrl ? (
               <>
                 <ThemedText style={{ padding: 10, backgroundColor: colors.SURFACE }}>
-                  PDF Data Type: {typeof selectedWarningPdf}
+                  PDF Data Type: {typeof pdfUrl}
                 </ThemedText>
                 <Pdf
                   trustAllCerts={false}
                   source={
-                    typeof selectedWarningPdf === 'string'
-                      ? { uri: selectedWarningPdf, cache: true }
-                      : selectedWarningPdf
+                    typeof pdfUrl === 'string'
+                      ? { uri: pdfUrl, cache: true }
+                      : pdfUrl
                   }
                   style={styles.pdf}
                   onError={err => {
