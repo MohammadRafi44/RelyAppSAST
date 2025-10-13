@@ -54,34 +54,30 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   });
 
   const [errors, setErrors] = useState<Partial<EmergencyContactFormData>>({});
-  const isInitializedRef = useRef(false);
 
   useEffect(() => {
-    if (!isInitializedRef.current) {
-      if (initialData) {
-        setFormData({
-          firstName: initialData.firstName || '',
-          lastName: initialData.lastName || '',
-          country: initialData.country || (contactType === 'UAE' ? 'United Arab Emirates' : ''),
-          countryCode: initialData.countryCode || (contactType === 'UAE' ? 'AE' : ''),
-          prefix: initialData.prefix || (contactType === 'UAE' ? '+971' : ''),
-          mobileNumber: initialData.mobileNumber || '',
-          relationshipStatus: initialData.relationshipStatus || '',
-        });
-      } else {
-        setFormData({
-          firstName: '',
-          lastName: '',
-          country: contactType === 'UAE' ? 'United Arab Emirates' : '',
-          countryCode: contactType === 'UAE' ? 'AE' : '',
-          prefix: contactType === 'UAE' ? '+971' : '',
-          mobileNumber: '',
-          relationshipStatus: '',
-        });
-      }
-      setErrors({});
-      isInitializedRef.current = true;
+    if (initialData) {
+      setFormData({
+        firstName: initialData.firstName || '',
+        lastName: initialData.lastName || '',
+        country: initialData.country || (contactType === 'UAE' ? 'United Arab Emirates' : ''),
+        countryCode: initialData.countryCode || (contactType === 'UAE' ? 'AE' : ''),
+        prefix: initialData.prefix || (contactType === 'UAE' ? '+971' : ''),
+        mobileNumber: initialData.mobileNumber || '',
+        relationshipStatus: initialData.relationshipStatus || '',
+      });
+    } else {
+      setFormData({
+        firstName: '',
+        lastName: '',
+        country: contactType === 'UAE' ? 'United Arab Emirates' : '',
+        countryCode: contactType === 'UAE' ? 'AE' : '',
+        prefix: contactType === 'UAE' ? '+971' : '',
+        mobileNumber: '',
+        relationshipStatus: '',
+      });
     }
+    setErrors({});
   }, [initialData, contactType]);
 
   const handleInputChange = (
@@ -95,7 +91,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   };
 
   const handleCancel = () => {
-    isInitializedRef.current = false;
     onCancel();
   };
 
@@ -165,7 +160,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   const handleSubmit = () => {
     if (validateForm()) {
       onSubmit(formData);
-      isInitializedRef.current = false;
     }
   };
 
@@ -182,7 +176,6 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
     if (index === -1) {
       Keyboard.dismiss();
       setErrors({});
-      isInitializedRef.current = false;
     }
   };
 
