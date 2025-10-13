@@ -8,11 +8,12 @@ import { getDeviceUniqueId } from '@core/utils/helper_functions';
 import { OtpVerifyResponse } from '../types/api_types';
 import { storeTokens, TokenData } from '@core/utils/tokenStorage';
 import { showToast } from '@utils/toastService';
+import { useLazyGetEmployeeDetailsQuery } from '../../profile/services/profile_controller';
 
 export const useOtpScreenLogic = () => {
   const route = useRoute<any>();
 
-  const { otpId, phoneNumber } = route.params || {};
+  const { otpId, phoneNumber, employeeNumber } = route.params || {};
 
   const [otpCode, setOtpCode] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -20,7 +21,7 @@ export const useOtpScreenLogic = () => {
   // API mutations
   const [verifyOtp, { isLoading }] = useVerifyOtpMutation();
   const [resendSmsOtp, { isLoading: isResendingOtp }] = useResendSmsOtpMutation();
-
+  const [getEmployeeDetails,{isLoading: isGettingEmployeeDetails, error: getEmployeeDetailsError}] = useLazyGetEmployeeDetailsQuery({ });
   // Resend countdown
   const [seconds, setSeconds] = useState(30);
   const [isResending, setIsResending] = useState(false);
@@ -65,6 +66,7 @@ export const useOtpScreenLogic = () => {
           IsDownStreamError: false,
           IsPartialSuccess: false
         };
+        await getEmployeeDetails({ employeeNumber: employeeNumber, details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] });
 
         // Store tokens
         await storeTokens(mockResponse?.Data as TokenData);
@@ -100,6 +102,7 @@ export const useOtpScreenLogic = () => {
         
         // Store tokens
         await storeTokens(response.data.Data);
+        await getEmployeeDetails({ employeeNumber: employeeNumber, details: ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'] });
         console.log('[OTP Verification] Tokens stored successfully');
         
         navigate(routes.NOTIFICATION_PERMISSION_SCREEN);

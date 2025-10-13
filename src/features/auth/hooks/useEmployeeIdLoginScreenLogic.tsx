@@ -66,7 +66,7 @@ export const useEmployeeIdLoginScreenLogic = () => {
 
       if (response.Data && response.Data.OtpId) {
         // Success - navigate to OTP screen with OtpId
-        navigate(routes.OTP_SCREEN, { otpId: response.Data.OtpId });
+        navigate(routes.OTP_SCREEN, { otpId: response.Data.OtpId, employeeNumber: employeeId.trim() });
       }
     } catch (err: any) {
       console.error('OTP Generation Error:', err);
