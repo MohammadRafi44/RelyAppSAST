@@ -16,8 +16,10 @@ export const createHealthInsuranceStyles = (
       backgroundColor: colors.SURFACE_VARIANT,
     },
     scrollContent: {
+      flexGrow: 1,
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       paddingTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      backgroundColor: colors.SURFACE_VARIANT,
     },
     buttonContainer: {
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
@@ -36,6 +38,27 @@ export const createHealthInsuranceStyles = (
     subtitle: {
       color: colors.ON_SURFACE_VARIANT,
       textAlign: isRTL ? 'right' : 'left',
+    },
+    loadingContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
+    loadingText: {
+      color: colors.ON_SURFACE_VARIANT,
+      marginTop: SPACE.VERTICAL.LIST_SPACING,
+      textAlign: 'center',
+    },
+    errorContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.SURFACE_VARIANT,
+    },
+    errorText: {
+      color: colors.ERROR,
+      textAlign: 'center',
     },
   });
 };

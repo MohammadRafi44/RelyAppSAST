@@ -1,7 +1,12 @@
+import { InfoIcon } from '@assets/svgs';
+import { WrapperScreen } from '@component';
+import ArrowBack from '@component/ArrowBack';
+import InfoBottomSheet from '@component/InfoBottomSheet';
 import { ThemedButton } from '@component/ThemedButton';
 import { ThemedText } from '@component/ThemedText';
 import { ThemedView } from '@component/ThemedView';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
+import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import {
   KeyboardAvoidingView,
@@ -12,11 +17,6 @@ import {
 } from 'react-native';
 import { useEmployeeIdLoginScreenLogic } from '../../hooks/useEmployeeIdLoginScreenLogic';
 import { createEmployeeIdLoginStyles } from '../styles/employeeIdLoginStyles';
-import ArrowBack from '@component/ArrowBack';
-import ScreenWrapper from '@component/ScreenWrapper';
-import InfoBottomSheet from '@component/InfoBottomSheet';
-import { ETextVariant } from '@visuals/app_fonts';
-import { InfoIcon } from '@assets/svgs';
 
 export const EmployeeIdLoginScreen: React.FC = () => {
   const { colors } = useAppTheme();
@@ -39,7 +39,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
   } = useEmployeeIdLoginScreenLogic();
 
   return (
-    <ScreenWrapper>
+    <WrapperScreen>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -151,6 +151,6 @@ export const EmployeeIdLoginScreen: React.FC = () => {
           </ThemedView>
         </ScrollView>
       </KeyboardAvoidingView>
-    </ScreenWrapper>
+    </WrapperScreen>
   );
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { TouchableOpacity, Keyboard } from 'react-native';
 import {
   BottomSheetModal,
@@ -54,6 +54,50 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   });
 
   const [errors, setErrors] = useState<Partial<EmergencyContactFormData>>({});
+  const isInitializedRef = useRef(false);
+  const previousInitialDataRef = useRef<EmergencyContactFormData | undefined>(undefined);
+
+  // Update form data when initialData changes, but only when modal opens or data actually changes
+  useEffect(() => {
+    // Check if initialData has actually changed by comparing key fields
+    const hasDataChanged = !previousInitialDataRef.current || 
+      previousInitialDataRef.current.firstName !== initialData?.firstName ||
+      previousInitialDataRef.current.lastName !== initialData?.lastName ||
+      previousInitialDataRef.current.country !== initialData?.country ||
+      previousInitialDataRef.current.mobileNumber !== initialData?.mobileNumber ||
+      previousInitialDataRef.current.relationshipStatus !== initialData?.relationshipStatus;
+    
+    if (!isInitializedRef.current || hasDataChanged) {
+      if (initialData) {
+        setFormData({
+          firstName: initialData.firstName || '',
+          lastName: initialData.lastName || '',
+          country: initialData.country || (contactType === 'UAE' ? 'United Arab Emirates' : ''),
+          countryCode: initialData.countryCode || (contactType === 'UAE' ? 'AE' : ''),
+          prefix: initialData.prefix || (contactType === 'UAE' ? '+971' : ''),
+          mobileNumber: initialData.mobileNumber || '',
+          relationshipStatus: initialData.relationshipStatus || '',
+        });
+      } else {
+        // Reset form when no initial data
+        setFormData({
+          firstName: '',
+          lastName: '',
+          country: contactType === 'UAE' ? 'United Arab Emirates' : '',
+          countryCode: contactType === 'UAE' ? 'AE' : '',
+          prefix: contactType === 'UAE' ? '+971' : '',
+          mobileNumber: '',
+          relationshipStatus: '',
+        });
+      }
+      // Clear errors when data changes
+      setErrors({});
+      
+      // Update refs
+      isInitializedRef.current = true;
+      previousInitialDataRef.current = initialData;
+    }
+  }, [initialData, contactType]);
 
   const handleInputChange = (
     field: keyof EmergencyContactFormData,
@@ -64,6 +108,14 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
     }
+  };
+
+  // Reset form state when modal is dismissed
+  const handleCancel = () => {
+    // Reset the initialization flag so form can be re-initialized next time
+    isInitializedRef.current = false;
+    previousInitialDataRef.current = undefined;
+    onCancel();
   };
 
   const handleCountrySelect = (country: {
@@ -134,6 +186,9 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   const handleSubmit = () => {
     if (validateForm()) {
       onSubmit(formData);
+      // Reset the initialization flag after successful submit
+      isInitializedRef.current = false;
+      previousInitialDataRef.current = undefined;
     }
   };
 
@@ -151,6 +206,9 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
       console.log('index', index);
       Keyboard.dismiss();
       setErrors({});
+      // Reset the initialization flag when modal is dismissed
+      isInitializedRef.current = false;
+      previousInitialDataRef.current = undefined;
     }
   };
 
@@ -169,7 +227,7 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
     >
       <BottomSheetScrollView style={styles.formContainer}>
         <ThemedView style={styles.header} overrideTheme={true}>
-          <TouchableOpacity onPress={onCancel} style={styles.closeButton}>
+          <TouchableOpacity onPress={handleCancel} style={styles.closeButton}>
             <CloseIcon color={colors.ON_SURFACE_VARIANT} />
           </TouchableOpacity>
           <ThemedView style={styles.headerTop} overrideTheme={true}>

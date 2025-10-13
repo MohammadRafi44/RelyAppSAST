@@ -217,7 +217,14 @@
     "providerValue": "Health perfect 6",
     "cardValue": "054456794",
     "categoryValue": "Health insurance",
-    "requestCorrection": "Request correction"
+    "requestCorrection": "Request correction",
+    "fullName": "Full Name",
+    "recordId": "Record ID",
+    "validFrom": "Valid From",
+    "validTo": "Valid To",
+    "noData": "No health insurance data available",
+    "loading": "Loading health insurance data...",
+    "error": "Failed to load health insurance data. Please try again."
   },
   "personalDetails": {
     "title": "Personal details",

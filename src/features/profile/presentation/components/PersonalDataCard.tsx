@@ -14,9 +14,13 @@ import { RedirectIconComp } from './RedirectIconComp';
 
 interface PersonalDataCardProps {
   onPress?: () => void;
+  name?: string;
+  role?: string;
 }
 
 export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
+  name='',
+  role='',
   onPress,
 }) => {
   const { colors, isDark } = useAppTheme();
@@ -37,16 +41,16 @@ export const PersonalDataCard: React.FC<PersonalDataCardProps> = ({
       <ThemedView style={styles.profileInfo} overrideTheme={true}>
         <ThemedView style={styles.profileImageContainer} overrideTheme={true}>
           <ProfileAvatar
-            name={t('profile.personalData.name', 'Salem Haddad')}
+            name={name}
             size={styles.profileImage.width}
           />
         </ThemedView>
         <ThemedView style={styles.profileDetails} overrideTheme={true}>
           <ThemedText variant="onSurface" style={styles.profileName}>
-            {t('profile.personalData.name', 'Salem Haddad')}
+            {name}
           </ThemedText>
           <ThemedText variant="onSurfaceVariant" style={styles.profileRole}>
-            {t('profile.personalData.role', 'Technician')}
+            {role}
           </ThemedText>
         </ThemedView>
       </ThemedView>
