@@ -14,7 +14,8 @@ export const endPoints = {
     isForPreview: boolean = false,
   ) =>
     `/documents/${documentId}/download/${attachmentId}?isForPreview=${isForPreview}`,
-    CREATE_EMPLOYEE_RECORD: (employeeNumber: string) =>`/${employeeNumber}/documents`,
+  CREATE_EMPLOYEE_RECORD: (employeeNumber: string) =>
+    `/${employeeNumber}/documents`,
   GET_PROFILE_PICTURE: (employeeNumber: string) =>
     `/${employeeNumber}/profile-picture`,
   UPDATE_PROFILE_PICTURE: (employeeNumber: string, photoId: string) =>
@@ -27,4 +28,6 @@ export const endPoints = {
     `/${employeeNumber}/contacts/${contactId}`,
   CREATE_EMERGENCY_CONTACT: (employeeNumber: string) =>
     `/${employeeNumber}/contacts/create`,
+  UPDATE_RECORD_DETAIL: (employeeId: string, documentId: string) =>
+    `/${employeeId}/documents/${documentId}`,
 };

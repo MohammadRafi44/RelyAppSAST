@@ -151,5 +151,6 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 export const { 
   useGetProfilePictureQuery, 
   useUpdateProfilePictureMutation,
-  useGetEmployeeDetailsQuery 
+  useGetEmployeeDetailsQuery,
+  useLazyGetEmployeeDetailsQuery
 } = extendedApi;

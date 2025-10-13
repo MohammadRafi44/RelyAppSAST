@@ -1,9 +1,4 @@
-import {
-  CameraIcon,
-  DriveIcon,
-  GalleryIcon,
-  PaperClipIcon,
-} from '@assets/svgs';
+import { CameraIcon, GalleryIcon, PaperClipIcon } from '@assets/svgs';
 import { ThemedText, ThemedView } from '@core/components';
 import { HPX, WPX } from '@core/config/ui_config';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
@@ -39,7 +34,6 @@ const PictureBottomSheet: React.FC<Props> = ({
   onCameraPress,
   onGalleryPress,
   onFilesPress,
-  onDrivePress,
   isSelecting = false,
 }) => {
   const { colors } = useAppTheme();

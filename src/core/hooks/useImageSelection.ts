@@ -1,6 +1,5 @@
 import { useState, useCallback } from 'react';
-import { Alert, Platform, Linking } from 'react-native';
-import { useAppLocalization } from '@core/hooks';
+import { Platform } from 'react-native';
 import { check, request, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import {
   launchCamera,
@@ -10,6 +9,7 @@ import {
   PhotoQuality,
 } from 'react-native-image-picker';
 import { pick, types } from '@react-native-documents/picker';
+import { handleApiError } from '@core/utils/errorHandler';
 
 interface ImageSelectionResult {
   uri: string;
@@ -30,7 +30,6 @@ interface UseImageSelectionReturn {
 }
 
 export const useImageSelection = (): UseImageSelectionReturn => {
-  const { t } = useAppLocalization();
   const [selectedImage, setSelectedImage] =
     useState<ImageSelectionResult | null>(null);
   const [isSelecting, setIsSelecting] = useState(false);
@@ -58,19 +57,9 @@ export const useImageSelection = (): UseImageSelectionReturn => {
       }
 
       if (result === RESULTS.BLOCKED || result === RESULTS.UNAVAILABLE) {
-        Alert.alert(
-          t('permissions.camera.title', 'Camera Permission Required'),
-          t(
-            'permissions.camera.message',
-            'Please enable camera permission in settings to take photos.',
-          ),
-          [
-            { text: t('common.cancel', 'Cancel'), style: 'cancel' },
-            {
-              text: t('permissions.openSettings', 'Open Settings'),
-              onPress: () => Linking.openSettings(),
-            },
-          ],
+        handleApiError(
+          { message: 'Camera permission blocked' },
+          'Camera permission is required. Please enable it in settings to take photos.',
         );
         return false;
       }
@@ -86,38 +75,21 @@ export const useImageSelection = (): UseImageSelectionReturn => {
     try {
       if (Platform.OS === 'ios') {
         const permission = PERMISSIONS.IOS.PHOTO_LIBRARY;
-        console.log('iOS - Checking permission:', permission);
         const result = await check(permission);
-        console.log('iOS - Permission check result:', result);
 
         if (result === RESULTS.GRANTED) {
           return true;
         }
 
         if (result === RESULTS.DENIED) {
-          console.log('iOS - Requesting permission:', permission);
           const requestResult = await request(permission);
-          console.log('iOS - Permission request result:', requestResult);
           return requestResult === RESULTS.GRANTED;
         }
 
         if (result === RESULTS.BLOCKED || result === RESULTS.UNAVAILABLE) {
-          Alert.alert(
-            t(
-              'permissions.photoLibrary.title',
-              'Photo Library Permission Required',
-            ),
-            t(
-              'permissions.photoLibrary.message',
-              'Please enable photo library permission in settings to select images.',
-            ),
-            [
-              { text: t('common.cancel', 'Cancel'), style: 'cancel' },
-              {
-                text: t('permissions.openSettings', 'Open Settings'),
-                onPress: () => Linking.openSettings(),
-              },
-            ],
+          handleApiError(
+            { message: 'Photo library permission blocked' },
+            'Photo library permission is required. Please enable it in settings to select images.',
           );
           return false;
         }
@@ -128,52 +100,33 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         const permissions = [
           PERMISSIONS.ANDROID.READ_MEDIA_IMAGES,
           PERMISSIONS.ANDROID.READ_EXTERNAL_STORAGE,
+          PERMISSIONS.ANDROID.WRITE_EXTERNAL_STORAGE,
         ];
 
         for (const permission of permissions) {
           try {
-            console.log('Android - Checking permission:', permission);
             const result = await check(permission);
-            console.log('Android - Permission check result:', result);
 
             if (result === RESULTS.GRANTED) {
               return true;
             }
 
             if (result === RESULTS.DENIED) {
-              console.log('Android - Requesting permission:', permission);
               const requestResult = await request(permission);
-              console.log(
-                'Android - Permission request result:',
-                requestResult,
-              );
+
               if (requestResult === RESULTS.GRANTED) {
                 return true;
               }
             }
           } catch (error) {
-            console.log('Permission not available:', permission, error);
             continue; // Try next permission
           }
         }
 
-        // If all permissions failed, show settings dialog
-        Alert.alert(
-          t(
-            'permissions.photoLibrary.title',
-            'Photo Library Permission Required',
-          ),
-          t(
-            'permissions.photoLibrary.message',
-            'Please enable photo library permission in settings to select images.',
-          ),
-          [
-            { text: t('common.cancel', 'Cancel'), style: 'cancel' },
-            {
-              text: t('permissions.openSettings', 'Open Settings'),
-              onPress: () => Linking.openSettings(),
-            },
-          ],
+        // If all permissions failed, show error
+        handleApiError(
+          { message: 'Photo library permission blocked' },
+          'Photo library permission is required. Please enable it in settings to select images.',
         );
         return false;
       }
@@ -206,18 +159,13 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         setIsSelecting(false);
 
         if (response.didCancel) {
-          console.log('User cancelled camera');
           return;
         }
 
         if (response.errorMessage) {
-          console.error('Camera error:', response.errorMessage);
-          Alert.alert(
-            t('common.error', 'Error'),
-            t(
-              'profilePicture.cameraError',
-              'Failed to take photo. Please try again.',
-            ),
+          handleApiError(
+            { message: 'Camera error' },
+            'Failed to take photo. Please try again.',
           );
           return;
         }
@@ -236,28 +184,21 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         }
       });
     } catch (error) {
-      console.error('Error selecting from camera:', error);
       setIsSelecting(false);
-      Alert.alert(
-        t('common.error', 'Error'),
-        t(
-          'profilePicture.cameraError',
-          'Failed to take photo. Please try again.',
-        ),
+      handleApiError(
+        { message: 'Camera error' },
+        'Failed to take photo. Please try again.',
       );
     }
-  }, [t]);
+  }, []);
 
   const selectFromGallery = useCallback(async () => {
     try {
       setIsSelecting(true);
-      console.log('selectFromGallery - Starting gallery selection');
 
       const hasPermission = await requestPhotoLibraryPermission();
-      console.log('Gallery permission result:', hasPermission);
 
       if (!hasPermission) {
-        console.log('Gallery permission denied');
         setIsSelecting(false);
         return;
       }
@@ -271,27 +212,19 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         selectionLimit: 1,
       };
 
-      console.log('Launching image library with options:', options);
-
       // Add a small delay to ensure UI is ready
       setTimeout(() => {
         launchImageLibrary(options, (response: ImagePickerResponse) => {
-          console.log('Gallery response:', response);
           setIsSelecting(false);
 
           if (response.didCancel) {
-            console.log('User cancelled gallery selection');
             return;
           }
 
           if (response.errorMessage) {
-            console.error('Gallery error:', response.errorMessage);
-            Alert.alert(
-              t('common.error', 'Error'),
-              t(
-                'profilePicture.galleryError',
-                'Failed to select image from gallery. Please try again.',
-              ),
+            handleApiError(
+              { message: 'Gallery error' },
+              'Failed to select image from gallery. Please try again.',
             );
             return;
           }
@@ -313,20 +246,12 @@ export const useImageSelection = (): UseImageSelectionReturn => {
     } catch (error) {
       console.error('Error selecting from gallery:', error);
       setIsSelecting(false);
-      Alert.alert(
-        t('common.error', 'Error'),
-        t(
-          'profilePicture.galleryError',
-          'Failed to select image from gallery. Please try again.',
-        ),
-      );
     }
-  }, [t]);
+  }, []);
 
   const selectFromFiles = useCallback(async () => {
     try {
       setIsSelecting(true);
-      console.log('selectFromFiles - Starting file selection');
 
       const options = {
         type: [types.images], // Only allow image files
@@ -334,25 +259,21 @@ export const useImageSelection = (): UseImageSelectionReturn => {
         copyTo: 'cachesDirectory', // Copy file to app's cache directory
       };
 
-      console.log('Launching document picker with options:', options);
-
       const result = await pick(options);
-      console.log('Document picker result:', result);
 
       if (result && result.length > 0) {
         const file = result[0];
-        console.log('Selected file:', file);
 
         // Convert file to base64
         try {
           const response = await fetch(file.uri);
           const blob = await response.blob();
           const reader = new FileReader();
-          
+
           reader.onloadend = () => {
             const base64Data = reader.result as string;
             const base64Content = base64Data.split(',')[1]; // Remove data:image/jpeg;base64, prefix
-            
+
             setSelectedImage({
               uri: file.uri,
               type: file.type || 'image/jpeg',
@@ -362,7 +283,7 @@ export const useImageSelection = (): UseImageSelectionReturn => {
             });
             setIsSelecting(false);
           };
-          
+
           reader.readAsDataURL(blob);
         } catch (error) {
           console.error('Error converting file to base64:', error);
@@ -377,19 +298,15 @@ export const useImageSelection = (): UseImageSelectionReturn => {
 
       // Check if user cancelled
       if (error && error.message === 'user canceled the document picker') {
-        console.log('User cancelled file selection');
         return;
       }
 
-      Alert.alert(
-        t('common.error', 'Error'),
-        t(
-          'profilePicture.filesError',
-          'Failed to select file. Please try again.',
-        ),
+      handleApiError(
+        { message: 'File selection error' },
+        'Failed to select file. Please try again.',
       );
     }
-  }, [t]);
+  }, []);
 
   const selectFromDrive = useCallback(async () => {
     try {
@@ -397,13 +314,9 @@ export const useImageSelection = (): UseImageSelectionReturn => {
 
       // For now, we'll simulate drive selection
       // In a real implementation, you would integrate with Google Drive API or similar
-      Alert.alert(
-        t('profilePicture.drive', 'Drive'),
-        t(
-          'profilePicture.driveNotImplemented',
-          'Cloud storage functionality will be implemented with Google Drive API integration',
-        ),
-        [{ text: t('common.ok', 'OK') }],
+      handleApiError(
+        { message: 'Drive not implemented' },
+        'Cloud storage functionality will be implemented with Google Drive API integration',
       );
 
       // Simulate drive selection for demo
@@ -419,15 +332,12 @@ export const useImageSelection = (): UseImageSelectionReturn => {
     } catch (error) {
       console.error('Error selecting from drive:', error);
       setIsSelecting(false);
-      Alert.alert(
-        t('common.error', 'Error'),
-        t(
-          'profilePicture.driveError',
-          'Failed to select image from cloud storage. Please try again.',
-        ),
+      handleApiError(
+        { message: 'Drive error' },
+        'Failed to select image from cloud storage. Please try again.',
       );
     }
-  }, [t]);
+  }, []);
 
   return {
     selectedImage,
