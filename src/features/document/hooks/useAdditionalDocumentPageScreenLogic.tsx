@@ -1,14 +1,16 @@
 import {
   useAppTheme,
   useAppLocalization,
-  useImageSelection
+  useImageSelection,
 } from '@core/hooks';
 import { goBack, navigate } from '@routes/navigation_handler';
 import { createAdditionalDocumentPageStyles } from '../presentation/styles';
-import { useCallback, useState, useRef } from 'react';
-import { Alert } from 'react-native';
+import { useCallback, useState, useRef, useEffect } from 'react';
 import routes from '@routes/routes';
 import BottomSheet from '@gorhom/bottom-sheet';
+import { useDocumentState } from './useDocumentState';
+import { handleApiError, handleApiSuccess } from '@core/utils/errorHandler';
+import { isValidFileFormat, CapturedImage } from '../utils/recordUtils';
 interface AdditionalDocumentPageScreenLogicProps {
   route?: {
     params?: {
@@ -17,6 +19,8 @@ interface AdditionalDocumentPageScreenLogicProps {
         name?: string;
         type?: string;
         size?: number;
+        base64?: string;
+        attachmentId?: number;
       }>;
       documentType?: string;
       onFinishUpload?: (images: any[]) => void;
@@ -47,6 +51,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
   const { colors } = useAppTheme();
   const { isRTL, t } = useAppLocalization();
   const styles = createAdditionalDocumentPageStyles(colors, isRTL);
+  const { addImage, currentRecord: recordData } = useDocumentState();
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [capturedImages, setCapturedImages] = useState<any[]>(
@@ -54,10 +59,12 @@ export const useAdditionalDocumentPageScreenLogic = ({
   );
 
   const documentUpdateBottomSheetRef = useRef<BottomSheet | null>(null);
+  const [pendingNavigation, setPendingNavigation] = useState<string | null>(
+    null,
+  );
 
   const documentType = route?.params?.documentType;
   const onFinishUpload = route?.params?.onFinishUpload;
-  const onAddMorePages = route?.params?.onAddMorePages;
 
   const {
     selectedImage,
@@ -65,29 +72,132 @@ export const useAdditionalDocumentPageScreenLogic = ({
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
-    clearSelectedImage,
   } = useImageSelection();
+
+  // Save captured images from route params to state
+  useEffect(() => {
+    if (route?.params?.capturedImages) {
+      route.params.capturedImages.forEach((image, index) => {
+        // Ensure proper file extension and MIME type
+        const fileName = image.name || `back_page_${index}_${Date.now()}.jpg`;
+        const mimeType = image.type || 'image/jpeg';
+
+        const capturedImageData: CapturedImage = {
+          uri: image.uri,
+          base64: (image as any).base64 || '', // Type assertion for base64
+          fileName: fileName.endsWith('.jpg') ? fileName : `${fileName}.jpg`,
+          fileSize: image.size || 0,
+          mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
+          attachmentId: (image as any).attachmentId, // Type assertion for attachmentId
+        };
+
+        console.log(
+          '💾 Saving additional captured image to state:',
+          capturedImageData,
+        );
+        addImage(capturedImageData);
+      });
+    }
+  }, [route?.params?.capturedImages, addImage]);
+
+  // Handle navigation when image is selected
+  useEffect(() => {
+    if (selectedImage && pendingNavigation) {
+      // Validate file format before processing
+      const fileName = selectedImage.name || `back_page_${Date.now()}.jpg`;
+
+      if (!isValidFileFormat(fileName)) {
+        handleApiError(
+          { message: 'Invalid file format' },
+          'File must be JPG, PNG, PDF or Doc format. Please select a valid file.',
+        );
+        setPendingNavigation(null);
+        return;
+      }
+
+      // Save captured image to Redux state immediately
+      if (selectedImage.base64) {
+        // Ensure proper file extension and MIME type
+        const mimeType = selectedImage.type || 'image/jpeg';
+
+        const capturedImageData = {
+          uri: selectedImage.uri,
+          base64: selectedImage.base64,
+          fileName: fileName.endsWith('.jpg') ? fileName : `${fileName}.jpg`,
+          fileSize: selectedImage.size || 0,
+          mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
+        };
+
+        addImage(capturedImageData);
+      }
+
+      // Add the new image to the captured images array
+      const newImages = [...capturedImages, selectedImage];
+      setCapturedImages(newImages);
+
+      // Get second attachment ID from recordData if available (for back page)
+      // Navigate to DocumentReviewScreen for the new image
+      navigate(routes.DOCUMENT_REVIEW_SCREEN, {
+        capturedImage: selectedImage,
+        documentType: documentType || 'Document',
+        isBackPicture: true, // Mark this as a back picture capture
+
+        onRetake: () => {
+          // Re-open the same selection method
+          if (pendingNavigation === 'camera') {
+            selectFromCamera();
+          } else if (pendingNavigation === 'gallery') {
+            selectFromGallery();
+          } else if (pendingNavigation === 'files') {
+            selectFromFiles();
+          }
+        },
+      });
+      setPendingNavigation(null);
+    }
+  }, [
+    selectedImage,
+    pendingNavigation,
+    capturedImages,
+    documentType,
+    selectFromCamera,
+    selectFromGallery,
+    selectFromFiles,
+    addImage,
+    recordData?.Attachments,
+    t,
+  ]);
 
   const handleBackPress = useCallback(() => {
     goBack();
   }, []);
 
   const handleUploadBackPagePress = useCallback(() => {
-    console.log('---->>>> handleUploadBackPagePress called');
-    console.log('Bottom sheet ref:', documentUpdateBottomSheetRef.current);
     if (documentUpdateBottomSheetRef.current) {
-      console.log('Expanding bottom sheet...');
       documentUpdateBottomSheetRef.current.expand();
-    } else {
-      console.log('Bottom sheet ref is null!');
     }
   }, [documentUpdateBottomSheetRef]);
 
   const handleFinishUploadPress = useCallback(async () => {
+    // Check if user has uploaded any images
     if (capturedImages.length === 0) {
-      Alert.alert(
-        t('additionalDocumentPage.errorTitle'),
-        t('additionalDocumentPage.noImagesError'),
+      handleApiError(
+        { message: 'No files uploaded' },
+        'File must be JPG, PNG, PDF or Doc format. Please upload the back page.',
+      );
+      return;
+    }
+
+    // Validate file formats for all captured images
+    const invalidFiles = capturedImages.filter(image => {
+      const fileName = image.fileName || `file_${Date.now()}.jpg`;
+      return !isValidFileFormat(fileName);
+    });
+
+    if (invalidFiles.length > 0) {
+      handleApiError(
+        { message: 'Invalid file format' },
+        'File must be JPG, PNG, PDF or Doc format. Please check your uploaded files.',
       );
       return;
     }
@@ -97,136 +207,50 @@ export const useAdditionalDocumentPageScreenLogic = ({
     try {
       if (onFinishUpload) {
         await onFinishUpload(capturedImages);
+        handleApiSuccess('Back page uploaded successfully');
       }
 
-      Alert.alert(
-        t('additionalDocumentPage.successTitle'),
-        t('additionalDocumentPage.successMessage'),
-        [
-          {
-            text: 'OK',
-            onPress: () => {
-              goBack();
-            },
-          },
-        ],
-      );
-    } catch (error) {
-      console.error('Error finishing upload:', error);
-      Alert.alert(
-        t('additionalDocumentPage.errorTitle'),
-        t('additionalDocumentPage.errorMessage'),
-        [{ text: 'OK' }],
-      );
+      // Navigate to document form with all captured images
+      navigate(routes.DOCUMENT_FORM, {
+        capturedImages: capturedImages,
+        documentType: documentType,
+      });
+    } catch (error: any) {
+      handleApiError(error, 'Failed to upload back page. Please try again.');
     } finally {
       setIsProcessing(false);
     }
-  }, [capturedImages, onFinishUpload, t]);
+  }, [capturedImages, onFinishUpload, documentType]);
 
   const handleCameraPress = useCallback(async () => {
     documentUpdateBottomSheetRef.current?.close();
     try {
+      setPendingNavigation('camera');
       await selectFromCamera();
-      if (selectedImage) {
-        // Add the new image to the captured images array
-        const newImages = [...capturedImages, selectedImage];
-        setCapturedImages(newImages);
-
-        // Navigate to DocumentReviewScreen for the new image
-        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
-          capturedImage: selectedImage,
-          documentType: documentType || 'Document',
-          isBackPicture: true, // Mark this as a back picture capture
-          onConfirm: (image: any) => {
-            console.log('Additional page confirmed:', image);
-            // The image is already added to capturedImages state
-          },
-          onRetake: () => {
-            // Re-open camera for retake
-            selectFromCamera();
-          },
-        });
-      }
     } catch (error) {
-      console.error('Error selecting from camera:', error);
+      setPendingNavigation(null);
     }
-  }, [
-    selectFromCamera,
-    selectedImage,
-    capturedImages,
-    documentType,
-    documentUpdateBottomSheetRef,
-  ]);
+  }, [selectFromCamera, documentUpdateBottomSheetRef]);
 
   const handleGalleryPress = useCallback(async () => {
     documentUpdateBottomSheetRef.current?.close();
     try {
+      setPendingNavigation('gallery');
       await selectFromGallery();
-      if (selectedImage) {
-        // Add the new image to the captured images array
-        const newImages = [...capturedImages, selectedImage];
-        setCapturedImages(newImages);
-
-        // Navigate to DocumentReviewScreen for the new image
-        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
-          capturedImage: selectedImage,
-          documentType: documentType || 'Document',
-          isBackPicture: true, // Mark this as a back picture capture
-          onConfirm: (image: any) => {
-            console.log('Additional page confirmed:', image);
-            // The image is already added to capturedImages state
-          },
-          onRetake: () => {
-            // Re-open gallery for retake
-            selectFromGallery();
-          },
-        });
-      }
     } catch (error) {
-      console.error('Error selecting from gallery:', error);
+      setPendingNavigation(null);
     }
-  }, [
-    selectFromGallery,
-    selectedImage,
-    capturedImages,
-    documentType,
-    documentUpdateBottomSheetRef,
-  ]);
+  }, [selectFromGallery, documentUpdateBottomSheetRef]);
 
   const handleFilesPress = useCallback(async () => {
     documentUpdateBottomSheetRef.current?.close();
     try {
+      setPendingNavigation('files');
       await selectFromFiles();
-      if (selectedImage) {
-        // Add the new image to the captured images array
-        const newImages = [...capturedImages, selectedImage];
-        setCapturedImages(newImages);
-
-        // Navigate to DocumentReviewScreen for the new image
-        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
-          capturedImage: selectedImage,
-          documentType: documentType || 'Document',
-          isBackPicture: true, // Mark this as a back picture capture
-          onConfirm: (image: any) => {
-            console.log('Additional page confirmed:', image);
-            // The image is already added to capturedImages state
-          },
-          onRetake: () => {
-            // Re-open files for retake
-            selectFromFiles();
-          },
-        });
-      }
     } catch (error) {
-      console.error('Error selecting from files:', error);
+      setPendingNavigation(null);
     }
-  }, [
-    selectFromFiles,
-    selectedImage,
-    capturedImages,
-    documentType,
-    documentUpdateBottomSheetRef,
-  ]);
+  }, [selectFromFiles, documentUpdateBottomSheetRef]);
 
   return {
     styles,

@@ -15,10 +15,9 @@ export const createDocumentFormStyles = (
       flexGrow: 1,
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       paddingTop: HPX(2),
-      paddingBottom: HPX(12), // Extra padding for fixed button
+      paddingBottom: HPX(12),
     },
     description: {
-      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       marginTop: HPX(10),
       marginBottom: HPX(24),
       textAlign: isRTL ? 'right' : 'left',
@@ -32,14 +31,28 @@ export const createDocumentFormStyles = (
     button: {
       width: '100%',
       backgroundColor: colors.PRIMARY,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     buttonText: {
       fontSize: _fontPX(16),
+      textAlign: 'center',
     },
     disabledButton: {
       opacity: 0.76,
     },
     disabledButtonText: {
       color: colors.WHITE,
+      fontSize: _fontPX(16),
+    },
+    loadingButton: {
+      opacity: 0.8,
+    },
+    errorText: {
+      fontSize: _fontPX(16),
+      color: colors.ERROR50,
+      textAlign: 'center',
+      marginTop: HPX(20),
     },
   });

@@ -4,8 +4,9 @@ import {
   useImageSelection,
 } from '@core/hooks';
 import { goBack, navigate } from '@routes/navigation_handler';
-import { useCallback, useEffect, useRef } from 'react';
-import { BottomSheetModal } from '@gorhom/bottom-sheet';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import BottomSheet from '@gorhom/bottom-sheet';
+import routes from '@routes/routes';
 import {
   documentDetailsData,
   getDocumentKey,
@@ -16,8 +17,10 @@ import { createDocumentDetailsStyles } from '../presentation/styles';
 import { DocumentType } from '@core/types/DocumentType';
 import { useGetEmployeeRecordMutation } from '@core/services/employeeService';
 import { useDownloadDocumentMutation } from '../service/document_controller';
-import { extractDocumentIds } from '../utils/documentUtils';
-import routes from '@routes/routes';
+import { useDocumentState } from './useDocumentState';
+import { useSelector } from 'react-redux';
+import { RootState } from '@core/state/root_reducer';
+import { extractRecordFromApiResponse } from '../utils/recordUtils';
 
 interface DocumentDetailsScreenLogicProps {
   route?: {
@@ -40,6 +43,11 @@ interface DocumentDetailsScreenLogic {
   // Handlers
   handleBackPress: () => void;
   handleCollectButton: () => void;
+  handleUpdateDocumentPress: () => void;
+  handleEditDocument: () => void;
+  handleCameraPress: () => void;
+  handleGalleryPress: () => void;
+  handleFilesPress: () => void;
   fetchEmployeeRecord: (
     employeeNumber: string,
     recordType: DocumentType,
@@ -74,19 +82,8 @@ interface DocumentDetailsScreenLogic {
   downloadError: any;
 
   // Image Selection State
-  selectedImage: any;
+  documentUpdateBottomSheetRef: React.RefObject<BottomSheet | null>;
   isSelecting: boolean;
-  clearSelectedImage: () => void;
-  selectFromCamera: () => Promise<void>;
-  selectFromGallery: () => Promise<void>;
-  selectFromFiles: () => Promise<void>;
-
-  // Bottom Sheet State
-  documentUpdateBottomSheetRef: React.RefObject<BottomSheetModal | null>;
-  handleUpdateDocumentPress: () => void;
-  handleCameraPress: () => Promise<void>;
-  handleGalleryPress: () => Promise<void>;
-  handleFilesPress: () => Promise<void>;
 }
 
 export const useDocumentDetailsScreenLogic = ({
@@ -95,18 +92,32 @@ export const useDocumentDetailsScreenLogic = ({
   const { colors } = useAppTheme();
   const { isRTL } = useAppLocalization();
   const styles = createDocumentDetailsStyles(colors, isRTL);
+  const {
+    saveRecordData,
+    addImage,
+    currentRecord: recordData,
+  } = useDocumentState();
 
-  // Bottom sheet ref for document update selection
-  const documentUpdateBottomSheetRef = useRef<BottomSheetModal>(null);
+  // Get employee ID from Redux state with fallback
+  const employeeId = useSelector(
+    (state: RootState) => state.auth.employeeDetails?.EmployeeNumber,
+  );
 
+  // Image selection hook
   const {
     selectedImage,
-    isSelecting,
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
-    clearSelectedImage,
+    isSelecting,
   } = useImageSelection();
+
+  // Bottom sheet ref for document update
+  const documentUpdateBottomSheetRef = useRef<BottomSheet | null>(null);
+  const [pendingNavigation, setPendingNavigation] = useState<string | null>(
+    null,
+  );
+
   // API hooks
   const [
     getEmployeeRecord,
@@ -125,8 +136,63 @@ export const useDocumentDetailsScreenLogic = ({
   // Check if document data is not found
   const isDocumentNotFound = !documentData;
 
+  // Handle navigation when image is selected
+  useEffect(() => {
+    if (selectedImage && pendingNavigation) {
+      // Save captured image to state immediately
+      if (selectedImage.base64) {
+        // Ensure proper file extension and MIME type
+        const fileName = selectedImage.name || `document_${Date.now()}.jpg`;
+        const mimeType = selectedImage.type || 'image/jpeg';
+
+        const capturedImageData = {
+          uri: selectedImage.uri,
+          base64: selectedImage.base64,
+          fileName: fileName.endsWith('.jpg') ? fileName : `${fileName}.jpg`,
+          fileSize: selectedImage.size || 0,
+          mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
+        };
+
+        console.log('💾 Saving captured image to state:', capturedImageData);
+        addImage(capturedImageData);
+      }
+
+      navigate(routes.DOCUMENT_REVIEW_SCREEN, {
+        capturedImage: selectedImage,
+        documentType: documentData?.title || 'Document',
+        onConfirm: (image: any) => {
+          console.log('Document confirmed:', image);
+          // Handle document confirmation logic here
+        },
+        onRetake: () => {
+          // Re-open the same selection method
+          if (pendingNavigation === 'camera') {
+            selectFromCamera();
+          } else if (pendingNavigation === 'gallery') {
+            selectFromGallery();
+          } else if (pendingNavigation === 'files') {
+            selectFromFiles();
+          }
+        },
+      });
+      setPendingNavigation(null);
+    }
+  }, [
+    selectedImage,
+    pendingNavigation,
+    documentData?.title,
+    selectFromCamera,
+    selectFromGallery,
+    selectFromFiles,
+    addImage,
+    recordData?.Attachments,
+  ]);
+
   // Extract document IDs from API response
-  const documentIds = employeeRecord ? extractDocumentIds(employeeRecord) : [];
+  const documentIds =
+    employeeRecord && employeeRecord.documents
+      ? employeeRecord.documents.map((doc: { id: string }) => doc.id)
+      : [];
 
   // Navigation handlers
   const handleBackPress = () => {
@@ -160,85 +226,49 @@ export const useDocumentDetailsScreenLogic = ({
 
   // Update document handler - now opens bottom sheet
   const handleUpdateDocumentPress = () => {
-    console.log('---->>>> handleUpdateDocumentPress called');
-    console.log('Bottom sheet ref:', documentUpdateBottomSheetRef.current);
-
     if (documentUpdateBottomSheetRef.current) {
-      console.log('Presenting bottom sheet...');
-      documentUpdateBottomSheetRef.current.present();
+      documentUpdateBottomSheetRef.current.snapToIndex(0);
     } else {
       console.log('Bottom sheet ref is null!');
     }
   };
 
+  // Edit document handler - navigates to DocumentForm
+  const handleEditDocument = () => {
+    navigate(routes.DOCUMENT_FORM);
+  };
+
   // Document update selection handlers
   const handleCameraPress = async () => {
-    documentUpdateBottomSheetRef.current?.dismiss();
+    documentUpdateBottomSheetRef.current?.close();
     try {
+      setPendingNavigation('camera');
       await selectFromCamera();
-      // Navigate to DocumentReviewScreen after successful selection
-      if (selectedImage) {
-        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
-          capturedImage: selectedImage,
-          documentType: documentData?.title || 'Document',
-          onConfirm: (image: any) => {
-            console.log('Document confirmed:', image);
-            // Handle document confirmation logic here
-          },
-          onRetake: () => {
-            //open camera again
-            selectFromCamera();
-          },
-        });
-      }
     } catch (error) {
       console.error('Error selecting from camera:', error);
+      setPendingNavigation(null);
     }
   };
 
   const handleGalleryPress = async () => {
-    documentUpdateBottomSheetRef.current?.dismiss();
+    documentUpdateBottomSheetRef.current?.close();
     try {
+      setPendingNavigation('gallery');
       await selectFromGallery();
-      // Navigate to DocumentReviewScreen after successful selection
-      if (selectedImage) {
-        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
-          capturedImage: selectedImage,
-          documentType: documentData?.title || 'Document',
-          onConfirm: (image: any) => {
-            console.log('Document confirmed:', image);
-            // Handle document confirmation logic here
-          },
-          onRetake: () => {
-            selectFromGallery();
-          },
-        });
-      }
     } catch (error) {
       console.error('Error selecting from gallery:', error);
+      setPendingNavigation(null);
     }
   };
 
   const handleFilesPress = async () => {
-    documentUpdateBottomSheetRef.current?.dismiss();
+    documentUpdateBottomSheetRef.current?.close();
     try {
+      setPendingNavigation('files');
       await selectFromFiles();
-      // Navigate to DocumentReviewScreen after successful selection
-      if (selectedImage) {
-        navigate(routes.DOCUMENT_REVIEW_SCREEN, {
-          capturedImage: selectedImage,
-          documentType: documentData?.title || 'Document',
-          onConfirm: (image: any) => {
-            console.log('Document confirmed:', image);
-            // Handle document confirmation logic here
-          },
-          onRetake: () => {
-            handleFilesPress();
-          },
-        });
-      }
     } catch (error) {
       console.error('Error selecting from files:', error);
+      setPendingNavigation(null);
     }
   };
 
@@ -247,18 +277,31 @@ export const useDocumentDetailsScreenLogic = ({
     async (employeeNumber: string, recordType: string) => {
       try {
         const result = await getEmployeeRecord({
-          employeeNumber,
+          employeeNumber: employeeNumber || '90018700',
           recordType: recordType as DocumentType,
         }).unwrap();
 
         console.log('✅ Employee record fetched successfully:', result);
+
+        // Extract record data and save to Redux state
+        const extractedRecordData = extractRecordFromApiResponse(result);
+        if (extractedRecordData) {
+          console.log(
+            '💾 Saving record data to Redux state:',
+            extractedRecordData,
+          );
+          saveRecordData(extractedRecordData, employeeNumber);
+        } else {
+          console.warn('⚠️ No record data found in API response');
+        }
+
         return result;
       } catch (error: any) {
         console.error('❌ Error fetching employee record:', error);
         throw error;
       }
     },
-    [getEmployeeRecord],
+    [getEmployeeRecord, saveRecordData],
   );
 
   const downloadDocument = useCallback(
@@ -267,12 +310,6 @@ export const useDocumentDetailsScreenLogic = ({
       attachmentId: string,
       isForPreview: boolean = false,
     ) => {
-      console.log('📥 Downloading document:', {
-        recordId,
-        attachmentId,
-        isForPreview,
-      });
-
       try {
         const result = await downloadDocumentMutation({
           documentId: recordId,
@@ -280,7 +317,6 @@ export const useDocumentDetailsScreenLogic = ({
           isForPreview: isForPreview,
         }).unwrap();
 
-        console.log('✅ Document downloaded successfully:', result);
         return result;
       } catch (error: any) {
         console.error('❌ Error downloading document:', error);
@@ -328,14 +364,12 @@ export const useDocumentDetailsScreenLogic = ({
             recordType = DocumentType.WORK_PERMIT;
         }
 
-        // Auto-fetch the record with default employee number
-        await fetchEmployeeRecord('90029520', recordType);
-        console.log(
-          '✅ Auto-fetch completed for:',
-          recordType,
-          'Employee:',
-          '90029520',
-        );
+        // Auto-fetch the record with employee ID from Redux state
+        if (!employeeId) {
+          console.error('❌ No employee ID found in Redux state');
+          return;
+        }
+        await fetchEmployeeRecord(employeeId, recordType);
       } catch (error: any) {
         console.error('❌ Auto-fetch failed:', error);
       }
@@ -343,7 +377,7 @@ export const useDocumentDetailsScreenLogic = ({
 
     // Call the auto-fetch function
     autoFetchRecord();
-  }, [route?.params?.documentType, fetchEmployeeRecord]);
+  }, [route?.params?.documentType, fetchEmployeeRecord, employeeId]);
 
   return {
     // Data
@@ -358,6 +392,11 @@ export const useDocumentDetailsScreenLogic = ({
     // Handlers
     handleBackPress,
     handleCollectButton,
+    handleUpdateDocumentPress,
+    handleEditDocument,
+    handleCameraPress,
+    handleGalleryPress,
+    handleFilesPress,
     fetchEmployeeRecord,
     downloadDocument,
 
@@ -374,18 +413,9 @@ export const useDocumentDetailsScreenLogic = ({
     // Download State
     isDownloading,
     downloadError,
-    selectedImage,
-    isSelecting,
-    clearSelectedImage,
-    selectFromCamera,
-    selectFromGallery,
-    selectFromFiles,
 
-    // Bottom Sheet State
+    // Image Selection State
     documentUpdateBottomSheetRef,
-    handleUpdateDocumentPress,
-    handleCameraPress,
-    handleGalleryPress,
-    handleFilesPress,
+    isSelecting,
   };
 };

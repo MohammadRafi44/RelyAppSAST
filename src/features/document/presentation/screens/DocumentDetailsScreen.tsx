@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { ScrollView, ActivityIndicator } from 'react-native';
 import { ScreenHeader } from '@core/components/ScreenHeader';
 import {
   ThemedText,
@@ -54,12 +54,20 @@ const getDocumentIcon = (
 
   return iconMap[documentType] || DownloadIcon;
 };
-async function handleDownloadDocument(downloadDocument: (recordId: string, attachmentId: string, isForPreview: boolean) => Promise<any>, record: any, attachment: any) {
+async function handleDownloadDocument(
+  downloadDocument: (
+    recordId: string,
+    attachmentId: string,
+    isForPreview: boolean,
+  ) => Promise<any>,
+  record: any,
+  attachment: any,
+) {
   try {
     const result = await downloadDocument(
       record.RecordId,
       attachment.UniqueAttchmentId,
-      true
+      true,
     );
 
     console.log('📥 Download result:', result);
@@ -68,10 +76,18 @@ async function handleDownloadDocument(downloadDocument: (recordId: string, attac
       // For preview, we'll just download the file and show success message
       // The file will be saved and can be opened from the device's file manager
       // Determine file extension based on content type
-      const fileExtension = result.contentType?.includes('image/') ? 'jpg' : 'pdf';
-      const downloadSuccess = await handleFileDownload(result, `preview_${attachment.Name || 'document'}.${fileExtension}`);
+      const fileExtension = result.contentType?.includes('image/')
+        ? 'jpg'
+        : 'pdf';
+      const downloadSuccess = await handleFileDownload(
+        result,
+        `preview_${attachment.Name || 'document'}.${fileExtension}`,
+      );
       if (downloadSuccess) {
-        showToast('success', t('myDocuments.documents.documentDownloadedSuccessfully'));
+        showToast(
+          'success',
+          t('myDocuments.documents.documentDownloadedSuccessfully'),
+        );
       }
     } else {
       showToast('error', t('myDocuments.documents.failedToDownloadDocument'));
@@ -219,13 +235,23 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
                   (attachment: any, attachmentIndex: number) => (
                     <FileItem
                       key={`${recordIndex}-${attachmentIndex}`}
-                      fileName={attachment.Name || `Document ${attachmentIndex + 1}`}
+                      fileName={
+                        attachment.Name || `Document ${attachmentIndex + 1}`
+                      }
                       icon={DocumentIcon}
                       onPress={async () => {
-                        await handleDownloadDocument(downloadDocument, record, attachment);
+                        await handleDownloadDocument(
+                          downloadDocument,
+                          record,
+                          attachment,
+                        );
                       }}
                       onDownloadPress={async () => {
-                        await handleDownloadDocument(downloadDocument, record, attachment);
+                        await handleDownloadDocument(
+                          downloadDocument,
+                          record,
+                          attachment,
+                        );
                       }}
                       isDownloading={isDownloading}
                       disabled={isDownloading}
@@ -388,5 +414,3 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
     </WrapperScreen>
   );
 };
-
-

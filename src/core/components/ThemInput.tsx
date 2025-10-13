@@ -1,19 +1,12 @@
 import { ThemedView } from '@component/ThemedView';
-import {
-  _scaleBorderRadius,
-  _scaleHeight,
-  _scaleWidth,
-  height,
-  HPX,
-  width,
-  WPX,
-} from '@config/ui_config';
+import { HPX, WPX } from '@config/ui_config';
 import { useAppTheme } from '@core/hooks';
-import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
 import { SPACE } from '@utils/designConstants';
+import { ColorScheme } from '@visuals/colors';
 import { FONT } from '@visuals/typography';
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Text, TextInput, View } from 'react-native';
+import { Animated, TextInput } from 'react-native';
+import { ThemedText } from './ThemedText';
 
 interface FloatingLabelInputProps {
   label: string;
@@ -90,7 +83,7 @@ export const ThemeInput: React.FC<FloatingLabelInputProps> = ({
     <ThemedView style={styles.container} overrideTheme>
       <ThemedView style={styles.inputWrapper} overrideTheme>
         <Animated.Text style={labelStyle}>{label}</Animated.Text>
-        <BottomSheetTextInput
+        <TextInput
           style={inputStyle}
           value={value}
           onChangeText={onChangeText}
@@ -104,12 +97,16 @@ export const ThemeInput: React.FC<FloatingLabelInputProps> = ({
           onBlur={() => setIsFocused(false)}
         />
       </ThemedView>
-      {error && <Text style={styles.errorText}>{error}</Text>}
+
+      {/* Fixed space for error message - always rendered to prevent layout shift */}
+      <ThemedView style={styles.errorContainer} overrideTheme>
+        {error && <ThemedText style={styles.errorText}>{error}</ThemedText>}
+      </ThemedView>
     </ThemedView>
   );
 };
 
-const createFloatingLabelInputStyles = (colors: any) => ({
+const createFloatingLabelInputStyles = (colors: ColorScheme) => ({
   container: {
     marginBottom: SPACE.VERTICAL.LIST_SPACING,
   },
@@ -138,10 +135,16 @@ const createFloatingLabelInputStyles = (colors: any) => ({
     height: HPX(100),
     textAlignVertical: 'top' as const,
   },
+  errorContainer: {
+    height: HPX(22), // Fixed height for error space
+    justifyContent: 'flex-start' as const,
+    paddingTop: HPX(4),
+    backgroundColor: colors.SURFACE_VARIANT,
+  },
   errorText: {
     fontSize: FONT.Size_02_Weight_400.fontSize,
     fontFamily: FONT.Size_02_Weight_400.fontFamily,
     color: colors.ERROR50,
-    marginTop: HPX(8),
+    marginLeft: WPX(4),
   },
 });

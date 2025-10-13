@@ -3,25 +3,30 @@ import { API_BASE_URLS, getCommonHeaders } from './api_constants';
 import { navigationRef } from '../routes/navigation_handler';
 import routes from '../routes/routes';
 import { API_TAGS } from './api_tags';
+import { handleApiError } from '../utils/errorHandler';
 
 // ✅ Global error handler for 500 errors
 const handleGlobalError = (error: any) => {
   console.log('🔍 Checking for 500 error:', error);
-  
+
   // Check for 500 server error (HTTP status)
   if (error?.status === 500 || error?.originalStatus === 500) {
-    console.log('🚨 500 HTTP error detected, navigating to GlobalErrors screen');    
+    console.log(
+      '🚨 500 HTTP error detected, navigating to GlobalErrors screen',
+    );
     navigateToGlobalErrors();
     return true;
   }
-  
+
   // Check for 500 error in response data (when server returns 200 with error message)
-  if (error?.data && error.data.Message === "An unexpected error occurred.") {
-    console.log('🚨 500 server error detected in response data, navigating to GlobalErrors screen');
+  if (error?.data && error.data.Message === 'An unexpected error occurred.') {
+    console.log(
+      '🚨 500 server error detected in response data, navigating to GlobalErrors screen',
+    );
     navigateToGlobalErrors();
     return true;
   }
-  
+
   return false; // Error was not handled globally
 };
 
@@ -30,7 +35,8 @@ const navigateToGlobalErrors = () => {
   (navigationRef.current as any)?.navigate(routes.GLOBAL_ERRORS_SCREEN, {
     issueType: 'technical',
     title: 'We are experiencing technical issues',
-    subtitle: 'Apologies for the inconvenience. Please try again after sometime',
+    subtitle:
+      'Apologies for the inconvenience. Please try again after sometime',
     buttonText: 'Try Again',
     onButtonPress: () => {
       // Navigate back to the previous screen or dashboard
@@ -94,13 +100,13 @@ const createBaseQueryWithRetry = (baseUrl: string) => {
       }
 
       console.log(`❌ All ${maxRetries} attempts failed`);
-      
+
       // Check if this is a 500 error and handle it globally
       if (handleGlobalError(lastError)) {
         // If handled  , throw a special error that won't be caught by individual hooks
         throw { ...lastError, handledGlobally: true };
       }
-      
+
       throw lastError;
     },
   });
@@ -110,30 +116,40 @@ const createBaseQueryWithRetry = (baseUrl: string) => {
 const baseQueryWithErrorHandling = (baseQuery: any) => {
   return async (args: any, api: any, extraOptions: any) => {
     const result = await baseQuery(args, api, extraOptions);
-    
+
     // Check for 500 errors in the result
     if (result.error && handleGlobalError(result.error)) {
       // Mark as handled globally so individual hooks don't process it
       return { ...result, error: { ...result.error, handledGlobally: true } };
     }
-    
+
     // Check for 500 errors in successful responses (when server returns 200 with error message)
-    if (result.data && result.data.Message === "An unexpected error occurred.") {
-      console.log('🚨 500 server error detected in successful response, converting to error');
+    if (
+      result.data &&
+      result.data.Message === 'An unexpected error occurred.'
+    ) {
+      console.log(
+        '🚨 500 server error detected in successful response, converting to error',
+      );
       const errorResult = {
         error: {
           status: 500,
           data: result.data,
-          handledGlobally: true
-        }
+          handledGlobally: true,
+        },
       };
-      
+
       // Handle the error globally
       handleGlobalError(errorResult.error);
-      
+
       return errorResult;
     }
-    
+
+    // Handle non-500 errors with toast notifications
+    if (result.error && !result.error.handledGlobally) {
+      handleApiError(result.error);
+    }
+
     return result;
   };
 };
@@ -144,21 +160,27 @@ export const HUMAN_RESOURCES_BASE_URL = API_BASE_URLS.HUMAN_RESOURCES;
 
 export const AGFS_COMMUNICATION_API = createApi({
   reducerPath: 'AGFS_COMMUNICATION_API',
-  baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(AGFS_COMMUNICATION_API_BASE_URL)), // ✅ Using retry logic + global error handling
+  baseQuery: baseQueryWithErrorHandling(
+    createBaseQueryWithRetry(AGFS_COMMUNICATION_API_BASE_URL),
+  ), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [''],
 });
 
 export const COMMUNICATION_OTP_API = createApi({
   reducerPath: 'COMMUNICATION_OTP_API',
-  baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(COMMUNICATION_OTP_BASE_URL)), // ✅ Using retry logic + global error handling
+  baseQuery: baseQueryWithErrorHandling(
+    createBaseQueryWithRetry(COMMUNICATION_OTP_BASE_URL),
+  ), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [''],
 });
 
 export const HUMAN_RESOURCES_API = createApi({
   reducerPath: 'HUMAN_RESOURCES_API',
-  baseQuery: baseQueryWithErrorHandling(createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL)), // ✅ Using retry logic + global error handling
+  baseQuery: baseQueryWithErrorHandling(
+    createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL),
+  ), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE],
 });

@@ -27,11 +27,15 @@ export const useDocumentScreenLogic = () => {
 
   // Warning records state
   const [warningRecords, setWarningRecords] = useState<any[]>([]);
-  const [selectedWarningPdf, setSelectedWarningPdf] = useState<string | null>(null);
+  const [selectedWarningPdf, setSelectedWarningPdf] = useState<string | null>(
+    null,
+  );
   const [isLoadingWarnings, setIsLoadingWarnings] = useState(false);
 
   // Get employee ID from Redux state with fallback
-  const employeeIdFromState = useSelector((state: RootState) => state.auth.employeeId);
+  const employeeIdFromState = useSelector(
+    (state: RootState) => state.auth.employeeId,
+  );
   const employeeId = employeeIdFromState || '90018700'; // Fallback to your employee ID
 
   // API hooks
@@ -58,17 +62,19 @@ export const useDocumentScreenLogic = () => {
         recordType: DocumentType.DISCIPLINARY_FINAL_WARNING_LETTER,
       }).unwrap();
 
-      console.log('✅ Warning records fetched successfully:', result);
-      console.log('📊 Records found:', result?.Data?.Records?.length || 0);
-
       if (result?.Data?.Records) {
-        const warnings = result.Data.Records.map((record: any, recordIndex: number) => ({
-          id: record.RecordId || recordIndex.toString(),
-          fileName: record.Attachments?.[0]?.Name || `Warning ${recordIndex + 1}`,
-          generatedDate: record.UpdatedDate ? new Date(record.UpdatedDate).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
-          recordId: record.RecordId,
-          attachments: record.Attachments || [],
-        }));
+        const warnings = result.Data.Records.map(
+          (record: any, recordIndex: number) => ({
+            id: record.RecordId || recordIndex.toString(),
+            fileName:
+              record.Attachments?.[0]?.Name || `Warning ${recordIndex + 1}`,
+            generatedDate: record.UpdatedDate
+              ? new Date(record.UpdatedDate).toISOString().split('T')[0]
+              : new Date().toISOString().split('T')[0],
+            recordId: record.RecordId,
+            attachments: record.Attachments || [],
+          }),
+        );
         setWarningRecords(warnings);
       } else {
         setWarningRecords([]);
@@ -96,55 +102,61 @@ export const useDocumentScreenLogic = () => {
   }, []);
 
   // Handle warning file press - download and show in bottom sheet
-  const handleWarningFilePress = useCallback(async (recordId: string, attachmentId: string) => {
-    try {
-      console.log('🔄 Downloading warning document:', { recordId, attachmentId });
-      
-      const result = await downloadDocumentMutation({
-        documentId: recordId,
-        attachmentId: attachmentId,
-        isForPreview: true,
-      }).unwrap();
+  const handleWarningFilePress = useCallback(
+    async (recordId: string, attachmentId: string) => {
+      try {
+        console.log('🔄 Downloading warning document:', {
+          recordId,
+          attachmentId,
+        });
 
-      console.log('📄 Download result:', result);
+        const result = await downloadDocumentMutation({
+          documentId: recordId,
+          attachmentId: attachmentId,
+          isForPreview: true,
+        }).unwrap();
 
-      if (result?.success && result?.data) {
-        console.log('✅ Setting PDF URL:', result.data);
-        console.log('📊 Data type:', typeof result.data);
-        console.log('📊 Data keys:', Object.keys(result.data || {}));
-        
-        // Handle blob data from API response
-        if (result.data._data) {
-          console.log('📄 Processing blob data:', result.data._data);
-          
-          // For now, let's try to use the blob data directly
-          // The PDF component might be able to handle the blob object
-          try {
-            // Try to use the blob data as-is first
-            console.log('📄 Using blob data directly');
-            setSelectedWarningPdf(result.data._data);
-            warningSheetRef.current?.snapToIndex(0);
-          } catch (error) {
-            console.log('❌ Error using blob directly:', error);
-            console.log('🔄 Using fallback test PDF');
+        console.log('📄 Download result:', result);
+
+        if (result?.success && result?.data) {
+          console.log('✅ Setting PDF URL:', result.data);
+          console.log('📊 Data type:', typeof result.data);
+          console.log('📊 Data keys:', Object.keys(result.data || {}));
+
+          // Handle blob data from API response
+          if (result.data._data) {
+            console.log('📄 Processing blob data:', result.data._data);
+
+            // For now, let's try to use the blob data directly
+            // The PDF component might be able to handle the blob object
+            try {
+              // Try to use the blob data as-is first
+              console.log('📄 Using blob data directly');
+              setSelectedWarningPdf(result.data._data);
+              warningSheetRef.current?.snapToIndex(0);
+            } catch (error) {
+              console.log('❌ Error using blob directly:', error);
+              console.log('🔄 Using fallback test PDF');
+              setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
+              warningSheetRef.current?.snapToIndex(0);
+            }
+          } else {
+            console.log('❌ No blob data found, using fallback');
             setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
             warningSheetRef.current?.snapToIndex(0);
           }
         } else {
-          console.log('❌ No blob data found, using fallback');
+          console.log('❌ Download failed - no data in result');
           setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
           warningSheetRef.current?.snapToIndex(0);
         }
-      } else {
-        console.log('❌ Download failed - no data in result');
-        setSelectedWarningPdf('http://www.orimi.com/pdf-test.pdf');
-        warningSheetRef.current?.snapToIndex(0);
+      } catch (error) {
+        console.error('❌ Warning download error:', error);
+        showToast('error', t('myDocuments.warnings.failedToLoadWarning'));
       }
-    } catch (error) {
-      console.error('❌ Warning download error:', error);
-      showToast('error', t('myDocuments.warnings.failedToLoadWarning'));
-    }
-  }, [downloadDocumentMutation]);
+    },
+    [downloadDocumentMutation],
+  );
 
   // ✅ Using the utility function from DocumentType enum
 

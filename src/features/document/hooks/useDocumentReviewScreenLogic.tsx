@@ -1,10 +1,16 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useAppTheme, useAppLocalization } from '@core/hooks';
 import { goBack, navigate } from '@routes/navigation_handler';
 import routes from '@routes/routes';
 import { createDocumentReviewStyles } from '../presentation/styles';
 import { ColorScheme } from '@visuals/colors';
+import { useDocumentState } from './useDocumentState';
+import {
+  CapturedImage,
+  getAttachmentIdForPosition,
+} from '../utils/recordUtils';
+import { handleApiError, handleApiSuccess } from '@core/utils/errorHandler';
 
 interface DocumentReviewScreenLogicProps {
   route?: {
@@ -14,6 +20,7 @@ interface DocumentReviewScreenLogicProps {
         name?: string;
         type?: string;
         size?: number;
+        base64?: string;
       };
       documentType?: string;
       onConfirm?: (image: any) => void;
@@ -50,11 +57,45 @@ export const useDocumentReviewScreenLogic = ({
 
   const [isProcessing, setIsProcessing] = useState(false);
 
+  // Get document state
+  const { currentRecord: recordData, addImage } = useDocumentState();
+
   const capturedImage = route?.params?.capturedImage;
   const documentType = route?.params?.documentType;
   const onConfirm = route?.params?.onConfirm;
   const onRetake = route?.params?.onRetake;
   const isBackPicture = route?.params?.isBackPicture;
+
+  // Get attachmentId from Redux state using utility function
+  const getAttachmentId = useCallback(() => {
+    if (!recordData) return null;
+
+    const position = isBackPicture ? 'back' : 'front';
+    return getAttachmentIdForPosition(recordData, position);
+  }, [recordData, isBackPicture]);
+
+  // Process and save captured image to state when component mounts
+  useEffect(() => {
+    if (capturedImage) {
+      try {
+        // Ensure proper file extension and MIME type
+        const fileName = capturedImage.name || `document_${Date.now()}.jpg`;
+        const mimeType = capturedImage.type || 'image/jpeg';
+
+        const capturedImageData: CapturedImage = {
+          uri: capturedImage.uri,
+          base64: (capturedImage as any).base64 || '', // Type assertion for base64
+          fileName: fileName.endsWith('.jpg') ? fileName : `${fileName}.jpg`,
+          fileSize: capturedImage.size || 0,
+          mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
+        };
+
+        addImage(capturedImageData);
+      } catch (error: any) {
+        handleApiError(error, 'Failed to process captured image');
+      }
+    }
+  }, [capturedImage, addImage, getAttachmentId]);
 
   const handleBackPress = useCallback(() => {
     goBack();
@@ -84,6 +125,7 @@ export const useDocumentReviewScreenLogic = ({
           capturedImages: [capturedImage],
           documentType: documentType,
         });
+        handleApiSuccess('Back page captured successfully');
       } else {
         // If this is initial document capture, go to AdditionalDocumentPageScreen
         navigate(routes.ADDITIONAL_DOCUMENT_PAGE_SCREEN, {
@@ -91,16 +133,18 @@ export const useDocumentReviewScreenLogic = ({
           documentType: documentType,
           onFinishUpload: (images: any[]) => {
             console.log('All document pages uploaded:', images);
-            // Handle the final upload logic here
+            handleApiSuccess('All document pages uploaded successfully');
           },
           onAddMorePages: () => {
             console.log('Add more pages requested');
             // Handle adding more pages logic here
           },
         });
+        handleApiSuccess('Front page captured successfully');
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error confirming document:', error);
+      handleApiError(error, 'Failed to confirm document. Please try again.');
       Alert.alert(
         t('documentReview.errorTitle'),
         t('documentReview.errorMessage'),
@@ -109,7 +153,7 @@ export const useDocumentReviewScreenLogic = ({
     } finally {
       setIsProcessing(false);
     }
-  }, [capturedImage, onConfirm, t]);
+  }, [capturedImage, onConfirm, t, isBackPicture, documentType]);
 
   const handleRetakePress = useCallback(() => {
     if (onRetake) {

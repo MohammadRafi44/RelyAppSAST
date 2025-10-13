@@ -3,6 +3,7 @@ import authSlice from '../../features/auth/state/auth_slice';
 import dashboardSlice from '../../features/dashboard/state/dashboardSlice';
 import themeSlice from './themeSlice';
 import languageSlice from './languageSlice';
+import documentReducer from '../../features/document/state/documentState';
 import common_types from '@core/types/common_types';
 import {
   AGFS_COMMUNICATION_API,
@@ -16,6 +17,7 @@ const appReducer = combineReducers({
   dashboardSlice: dashboardSlice,
   theme: themeSlice,
   language: languageSlice,
+  document: documentReducer,
   [AGFS_COMMUNICATION_API.reducerPath]: AGFS_COMMUNICATION_API.reducer,
   [COMMUNICATION_OTP_API.reducerPath]: COMMUNICATION_OTP_API.reducer,
   [HUMAN_RESOURCES_API.reducerPath]: HUMAN_RESOURCES_API.reducer,

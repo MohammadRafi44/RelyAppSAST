@@ -7,10 +7,14 @@ import {
   ScreenHeader,
   BottomSheetModal,
   WrapperScreen,
-  FileItem,
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
-import { FlatList, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import {
+  FlatList,
+  TouchableOpacity,
+  View,
+  ActivityIndicator,
+} from 'react-native';
 import Pdf from 'react-native-pdf';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Fontisto from 'react-native-vector-icons/Fontisto';
@@ -21,7 +25,6 @@ import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
-import { navigate } from '@routes/navigation_handler';
 
 // Custom FileItem component with simple right arrow
 const WarningFileItem: React.FC<{
@@ -31,7 +34,7 @@ const WarningFileItem: React.FC<{
   styles: any;
 }> = ({ fileName, date, onPress, styles }) => {
   const { colors } = useAppTheme();
-  
+
   return (
     <TouchableOpacity
       style={[styles.warningFileItem, { backgroundColor: colors.WHITE }]}
@@ -52,7 +55,11 @@ const WarningFileItem: React.FC<{
         </View>
       </View>
       <View style={styles.warningDownloadButton}>
-        <Ionicons name="chevron-forward" size={20} color={colors.ON_SURFACE_VARIANT} />
+        <Ionicons
+          name="chevron-forward"
+          size={20}
+          color={colors.ON_SURFACE_VARIANT}
+        />
       </View>
     </TouchableOpacity>
   );
@@ -72,7 +79,6 @@ export const DocumentScreen: React.FC = () => {
   const sections = getSections(t as TFunction<'translation'>);
   const {
     warningSheetRef,
-    openWarningSheet,
     handleDownload,
     handleBackPress,
     handleDocumentPress,
@@ -138,7 +144,7 @@ export const DocumentScreen: React.FC = () => {
               >
                 {t('profile.sections.warnings', 'Warnings')}
               </ThemedText>
-              
+
               {/* Loading state for warnings */}
               {isLoadingWarnings ? (
                 <ThemedView style={styles.warningLoadingContainer}>
@@ -155,7 +161,12 @@ export const DocumentScreen: React.FC = () => {
                       key={warning.id}
                       fileName={warning.fileName}
                       date={warning.generatedDate}
-                      onPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
+                      onPress={() =>
+                        handleWarningFilePress(
+                          warning.recordId,
+                          warning.attachments?.[0]?.UniqueAttchmentId,
+                        )
+                      }
                       styles={styles}
                     />
                   ))}
@@ -179,20 +190,28 @@ export const DocumentScreen: React.FC = () => {
             <ThemedText size={ETextVariant.Size_04_Weight_400}>
               {selectedWarningPdf ? 'Warning Document' : 'Warning.pdf'}
             </ThemedText>
-            <TouchableOpacity onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}>
-              <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
+            <TouchableOpacity
+              onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}
+            >
+              <AntDesign
+                name={'download'}
+                size={24}
+                color={colors.ON_SURFACE}
+              />
             </TouchableOpacity>
           </ThemedView>
           <ThemedView style={styles.pdfStyle} overrideTheme>
             {selectedWarningPdf ? (
               <>
-                <ThemedText style={{ padding: 10, backgroundColor: colors.SURFACE }}>
+                <ThemedText
+                  style={{ padding: 10, backgroundColor: colors.SURFACE }}
+                >
                   PDF Data Type: {typeof selectedWarningPdf}
                 </ThemedText>
                 <Pdf
                   trustAllCerts={false}
                   source={
-                    typeof selectedWarningPdf === 'string' 
+                    typeof selectedWarningPdf === 'string'
                       ? { uri: selectedWarningPdf, cache: true }
                       : selectedWarningPdf
                   }
@@ -201,12 +220,16 @@ export const DocumentScreen: React.FC = () => {
                     console.log('❌ PDF error:', err);
                   }}
                   onLoadComplete={(numberOfPages, filePath) => {
-                    console.log('✅ PDF loaded successfully:', numberOfPages, filePath);
+                    console.log(
+                      '✅ PDF loaded successfully:',
+                      numberOfPages,
+                      filePath,
+                    );
                   }}
                   onPageChanged={(page, numberOfPages) => {
                     console.log('📄 PDF page changed:', page, numberOfPages);
                   }}
-                  onLoadProgress={(percent) => {
+                  onLoadProgress={percent => {
                     console.log('📊 PDF load progress:', percent);
                   }}
                 />

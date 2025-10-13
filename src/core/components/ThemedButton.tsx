@@ -153,11 +153,11 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
   };
 
   const getButtonContent = () => {
-    const textColor = disabled 
+    const textColor = disabled
       ? colors.ON_PRIMARY // White text when disabled
-      : overrideTheme && customTextColor 
-        ? customTextColor 
-        : undefined;
+      : overrideTheme && customTextColor
+      ? customTextColor
+      : undefined;
 
     if (isLoading) {
       return (

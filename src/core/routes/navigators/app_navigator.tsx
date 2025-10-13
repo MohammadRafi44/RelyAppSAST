@@ -13,7 +13,6 @@ const Navigation: React.FC = () => {
   const [hasAccessToken, setHasAccessToken] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-
   useEffect(() => {
     const checkToken = async () => {
       try {
@@ -28,7 +27,7 @@ const Navigation: React.FC = () => {
     };
 
     checkToken();
-  }, []);
+  }, [isLoggedIn]);
 
   // Watch for changes in isLoggedIn state to update token state
   useEffect(() => {
@@ -44,8 +43,15 @@ const Navigation: React.FC = () => {
 
   // Use Redux state as primary check - if user is logged out, show auth navigator
   const shouldShowMainNavigator = isLoggedIn && hasAccessToken;
-  
-  console.log('App Navigator - isLoggedIn:', isLoggedIn, 'hasAccessToken:', hasAccessToken, 'shouldShowMainNavigator:', shouldShowMainNavigator);
+
+  console.log(
+    'App Navigator - isLoggedIn:',
+    isLoggedIn,
+    'hasAccessToken:',
+    hasAccessToken,
+    'shouldShowMainNavigator:',
+    shouldShowMainNavigator,
+  );
 
   return (
     <NavigationContainer

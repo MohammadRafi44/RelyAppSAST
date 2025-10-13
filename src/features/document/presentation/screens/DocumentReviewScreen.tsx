@@ -20,6 +20,7 @@ interface DocumentReviewScreenProps {
       documentType?: string;
       onConfirm?: (image: any) => void;
       onRetake?: () => void;
+      isBackPicture?: boolean;
     };
   };
 }
