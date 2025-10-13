@@ -49,7 +49,6 @@ export const DocumentScreen: React.FC = () => {
   } = useDocumentScreenLogic();
 
   const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
-
   return (
     <WrapperScreen>
       <ThemedView style={styles.container} overrideTheme>
@@ -165,7 +164,8 @@ export const DocumentScreen: React.FC = () => {
             <Pdf
               trustAllCerts={false}
               source={{
-                uri: selectedWarningPdf || pdfUrl,
+                // uri: selectedWarningPdf || pdfUrl,
+                uri: pdfUrl,
                 cache: true,
               }}
               style={styles.pdf}
