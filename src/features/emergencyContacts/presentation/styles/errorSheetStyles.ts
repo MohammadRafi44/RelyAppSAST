@@ -6,6 +6,7 @@ import { StyleSheet } from 'react-native';
 export const createErrorSheetStyles = (
   colors: ColorScheme,
   isRTL: boolean = false,
+  bottom: number = 0,
 ) =>
   StyleSheet.create({
     container: {
@@ -15,6 +16,7 @@ export const createErrorSheetStyles = (
     content: {
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       paddingTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      paddingBottom: SPACE.VERTICAL.CONTAINER_SPACING + bottom,
     },
     errorIcon: {
       width: HPX(56),
@@ -27,14 +29,14 @@ export const createErrorSheetStyles = (
     },
     title: {
       color: colors.ON_BACKGROUND,
-      marginVertical:SPACE.VERTICAL.CONTAINER_SPACING,
+      marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
     },
     subtitle: {
       color: colors.ON_SURFACE_VARIANT,
       marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
     },
     button: {
-      marginVertical:SPACE.VERTICAL.CONTAINER_SPACING,
+      marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
       width: '100%',
     },
     bottomSheetBackground: {

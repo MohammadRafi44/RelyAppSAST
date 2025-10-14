@@ -36,6 +36,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
     handleCloseInfoSheet,
     infoSheetRef,
     errorSheetRef,
+    handleEmployeeIdChange,
   } = useEmployeeIdLoginScreenLogic();
 
   return (
@@ -93,7 +94,7 @@ export const EmployeeIdLoginScreen: React.FC = () => {
                     style={styles.input}
                     keyboardType="number-pad"
                     value={employeeId}
-                    onChangeText={setEmployeeId}
+                    onChangeText={handleEmployeeIdChange}
                     placeholder={'XXXXXXXX'}
                     placeholderTextColor={colors.ON_SURFACE_VARIANT}
                     // returnKeyType="done"

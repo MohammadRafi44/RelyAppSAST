@@ -7,11 +7,12 @@ import { OtpGenerateResponse } from '../types/api_types';
 import { useSelector } from 'react-redux';
 import { RootState } from '@core/state/root_reducer';
 
-
 export const useEmployeeIdLoginScreenLogic = () => {
   const [isInputFocused, setIsInputFocused] = useState(false);
   const user = useSelector((state: RootState) => state.auth);
-  const [employeeId, setEmployeeId] = useState(user.employeeDetails?.EmployeeNumber);
+  const [employeeId, setEmployeeId] = useState(
+    user.employeeDetails?.EmployeeNumber,
+  );
   const [error, setError] = useState<string | null>(null);
 
   // API mutation
@@ -24,6 +25,11 @@ export const useEmployeeIdLoginScreenLogic = () => {
   const handleLoginWithDifferent = useCallback(() => {
     navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN);
   }, []);
+  const handleEmployeeIdChange = (text: string) => {
+    //accept only numbers
+    let number = text.replace(/[^0-9]/g, '');
+    setEmployeeId(number);
+  };
 
   /**
    * Bottom sheet handlers
@@ -53,8 +59,8 @@ export const useEmployeeIdLoginScreenLogic = () => {
 
     try {
       setError(null);
-      const response: OtpGenerateResponse = await generateOtp({ 
-        employeeNumber: employeeId.trim() 
+      const response: OtpGenerateResponse = await generateOtp({
+        employeeNumber: employeeId.trim(),
       }).unwrap();
 
       if (response.ErrorDetails && response.ErrorDetails.Errors.length > 0) {
@@ -66,18 +72,25 @@ export const useEmployeeIdLoginScreenLogic = () => {
 
       if (response.Data && response.Data.OtpId) {
         // Success - navigate to OTP screen with OtpId
-        navigate(routes.OTP_SCREEN, { otpId: response.Data.OtpId, employeeNumber: employeeId.trim() });
+        navigate(routes.OTP_SCREEN, {
+          otpId: response.Data.OtpId,
+          employeeNumber: employeeId.trim(),
+        });
       }
     } catch (err: any) {
       console.error('OTP Generation Error:', err);
-      
+
       // Skip handling if error was already handled globally
       if (err.handledGlobally) {
         return;
       }
-      
+
       // Handle other API errors - only show what we receive from backend
-      if (err.data && err.data.ErrorDetails && err.data.ErrorDetails.Errors.length > 0) {
+      if (
+        err.data &&
+        err.data.ErrorDetails &&
+        err.data.ErrorDetails.Errors.length > 0
+      ) {
         const firstError = err.data.ErrorDetails.Errors[0];
         setError(firstError.StepError);
       } else if (err.data && err.data.Message) {
@@ -102,5 +115,6 @@ export const useEmployeeIdLoginScreenLogic = () => {
     errorSheetRef,
     user,
     handleLoginWithDifferent,
+    handleEmployeeIdChange,
   };
 };

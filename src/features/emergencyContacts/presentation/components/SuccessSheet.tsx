@@ -11,6 +11,7 @@ import {
 import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import { createSuccessSheetStyles } from '../styles/successSheetStyles';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 interface SuccessSheetProps {
   bottomSheetRef: React.RefObject<BottomSheetModal | null>;
@@ -25,9 +26,10 @@ const SuccessSheet: React.FC<SuccessSheetProps> = ({
   subtitle,
   onClose,
 }) => {
+  const { bottom } = useSafeAreaInsets();
   const { colors } = useAppTheme();
   const { isRTL, t } = useAppLocalization();
-  const styles = createSuccessSheetStyles(colors, isRTL);
+  const styles = createSuccessSheetStyles(colors, isRTL, bottom);
 
   const renderBackdrop = (props: any) => (
     <BottomSheetBackdrop
