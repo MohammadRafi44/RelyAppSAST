@@ -7,16 +7,10 @@ import {
   ScreenHeader,
   BottomSheetModal,
   WrapperScreen,
+  FileItem,
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
-import {
-  FlatList,
-  TouchableOpacity,
-  View,
-  ActivityIndicator,
-} from 'react-native';
-import Pdf from 'react-native-pdf';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import { FlatList, TouchableOpacity, View, ActivityIndicator } from 'react-native';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { WarningIcon } from '@assets/svgs';
@@ -25,45 +19,9 @@ import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
+import { DocumentViewer } from '@component/DocumentViewer';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 
-// Custom FileItem component with simple right arrow
-const WarningFileItem: React.FC<{
-  fileName: string;
-  date: string;
-  onPress: () => void;
-  styles: any;
-}> = ({ fileName, date, onPress, styles }) => {
-  const { colors } = useAppTheme();
-
-  return (
-    <TouchableOpacity
-      style={[styles.warningFileItem, { backgroundColor: colors.WHITE }]}
-      onPress={onPress}
-      activeOpacity={0.7}
-    >
-      <View style={styles.warningFileInfo}>
-        <View style={styles.warningFileIcon}>
-          <WarningIcon color={colors.ON_SURFACE_VARIANT} />
-        </View>
-        <View style={styles.warningTextColumn}>
-          <ThemedText variant="onSurfaceVariant" style={styles.warningFileDate}>
-            {date}
-          </ThemedText>
-          <ThemedText variant="onSurface" style={styles.warningFileName}>
-            {fileName}
-          </ThemedText>
-        </View>
-      </View>
-      <View style={styles.warningDownloadButton}>
-        <Ionicons
-          name="chevron-forward"
-          size={20}
-          color={colors.ON_SURFACE_VARIANT}
-        />
-      </View>
-    </TouchableOpacity>
-  );
-};
 
 const ItemSeparator = ({ styles }: { styles: any }) => (
   <ThemedView style={styles.separator} overrideTheme />
@@ -79,17 +37,19 @@ export const DocumentScreen: React.FC = () => {
   const sections = getSections(t as TFunction<'translation'>);
   const {
     warningSheetRef,
-    handleDownload,
     handleBackPress,
     handleDocumentPress,
     handleCloseWarningSheet,
     warningRecords,
-    selectedWarningPdf,
+    selectedDocument,
     isLoadingWarnings,
+    isLoadingDocument,
     handleWarningFilePress,
+    // handleTestPDF,
+    handleDownloadCurrentDocument,
+    isDownloadingDocument,
   } = useDocumentScreenLogic();
 
-  const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
 
   return (
     <WrapperScreen>
@@ -154,22 +114,52 @@ export const DocumentScreen: React.FC = () => {
                   </ThemedText>
                 </ThemedView>
               ) : warningRecords.length > 0 ? (
-                // Show warning files using custom WarningFileItem components
+                // Show warning files using FileItem components
                 <ThemedView style={styles.warningsSection} overrideTheme>
                   {warningRecords.map((warning: any) => (
-                    <WarningFileItem
+                    <FileItem
                       key={warning.id}
                       fileName={warning.fileName}
                       date={warning.generatedDate}
-                      onPress={() =>
-                        handleWarningFilePress(
-                          warning.recordId,
-                          warning.attachments?.[0]?.UniqueAttchmentId,
-                        )
-                      }
-                      styles={styles}
+                      icon={WarningIcon}
+                      onPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
+                      onDownloadPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
+                      isDownloading={false}
+                      disabled={false}
+                      styles={{
+                        fileItem: styles.warningFileItem,
+                        fileInfo: styles.warningFileInfo,
+                        fileIcon: styles.warningFileIcon,
+                        textColumn: styles.warningTextColumn,
+                        fileName: styles.warningFileName,
+                        fileDate: styles.warningFileDate,
+                        downloadButton: styles.warningDownloadButton,
+                      }}
+                      downloadIcon={<Ionicons name="chevron-forward" size={20} color={colors.ON_SURFACE_VARIANT} />}
                     />
                   ))}
+
+                  {/* <TouchableOpacity
+                    onPress={handleTestPDF}
+                    style={{
+                      position: 'absolute',
+                      bottom: 20,
+                      right: 20,
+                      backgroundColor: colors.PRIMARY,
+                      width: 60,
+                      height: 60,
+                      borderRadius: 30,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      elevation: 5,
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.25,
+                      shadowRadius: 3.84,
+                    }}
+                  >
+                    <Ionicons name="document-text" size={24} color="#fff" />
+                  </TouchableOpacity> */}
                 </ThemedView>
               ) : (
                 // No warnings found
@@ -179,64 +169,49 @@ export const DocumentScreen: React.FC = () => {
                   </ThemedText>
                 </View>
               )}
+              <View style={{ height: 24 }} />
             </View>
           }
         />
+        {/* Multi-format Document Viewer in BottomSheet */}
         <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
           <ThemedView style={styles.warningHeader} overrideTheme>
             <TouchableOpacity onPress={handleCloseWarningSheet}>
               <Fontisto name={'close'} size={24} color={colors.ON_SURFACE} />
             </TouchableOpacity>
-            <ThemedText size={ETextVariant.Size_04_Weight_400}>
-              {selectedWarningPdf ? 'Warning Document' : 'Warning.pdf'}
+            <ThemedText size={ETextVariant.Size_04_Weight_400} numberOfLines={1}>
+              {selectedDocument?.fileName || 'Document'}
             </ThemedText>
-            <TouchableOpacity
-              onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}
-            >
-              <AntDesign
-                name={'download'}
-                size={24}
-                color={colors.ON_SURFACE}
-              />
-            </TouchableOpacity>
+            {isDownloadingDocument ? (
+              <ActivityIndicator size="small" color={colors.PRIMARY} />
+            ) : (
+              <TouchableOpacity onPress={() => handleDownloadCurrentDocument(selectedDocument)}>
+                <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
+              </TouchableOpacity>
+            )}
           </ThemedView>
+
           <ThemedView style={styles.pdfStyle} overrideTheme>
-            {selectedWarningPdf ? (
-              <>
-                <ThemedText
-                  style={{ padding: 10, backgroundColor: colors.SURFACE }}
-                >
-                  PDF Data Type: {typeof selectedWarningPdf}
-                </ThemedText>
-                <Pdf
-                  trustAllCerts={false}
-                  source={
-                    typeof selectedWarningPdf === 'string'
-                      ? { uri: selectedWarningPdf, cache: true }
-                      : selectedWarningPdf
-                  }
-                  style={styles.pdf}
-                  onError={err => {
-                    console.log('❌ PDF error:', err);
-                  }}
-                  onLoadComplete={(numberOfPages, filePath) => {
-                    console.log(
-                      '✅ PDF loaded successfully:',
-                      numberOfPages,
-                      filePath,
-                    );
-                  }}
-                  onPageChanged={(page, numberOfPages) => {
-                    console.log('📄 PDF page changed:', page, numberOfPages);
-                  }}
-                  onLoadProgress={percent => {
-                    console.log('📊 PDF load progress:', percent);
-                  }}
-                />
-              </>
+            {isLoadingDocument ? (
+              <ThemedView style={styles.pdfPlaceholder} overrideTheme>
+                <ActivityIndicator size="large" color={colors.PRIMARY} />
+                <ThemedText style={{ marginTop: 10 }}>{t('myDocuments.warnings.loadingDocument')}</ThemedText>
+              </ThemedView>
+            ) : selectedDocument ? (
+              <DocumentViewer
+                filePath={selectedDocument.path}
+                fileType={selectedDocument.type}
+                fileName={selectedDocument.fileName}
+                onError={() => {
+                  handleCloseWarningSheet();
+                }}
+                onLoadComplete={() => {
+                  console.log('✅ Document loaded in viewer');
+                }}
+              />
             ) : (
               <ThemedView style={styles.pdfPlaceholder} overrideTheme>
-                <ThemedText>No document selected</ThemedText>
+                <ThemedText>{t('myDocuments.warnings.noDocumentSelected')}</ThemedText>
               </ThemedView>
             )}
           </ThemedView>
@@ -245,3 +220,4 @@ export const DocumentScreen: React.FC = () => {
     </WrapperScreen>
   );
 };
+

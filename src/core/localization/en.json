@@ -317,7 +317,19 @@
       "passport": {
         "title": "Passport upload required",
         "subtitle": "Please upload a high-quality image of your passport."
-      }
+      },
+      "loadingDocument": "Loading document...",
+      "noDocumentSelected": "No document selected",
+      "unsupportedFile": "files are not supported for preview",
+      "noDocumentToDownload": "No document to download",
+      "documentDownloadedSuccessfully": "Document downloaded successfully",
+      "failedToDownloadDocument": "Failed to download document",
+      "failedToSaveDocument": "Failed to save document",
+      "failedToReadDocument": "Failed to read document data",
+      "invalidDocumentData": "Invalid document data received",
+      "failedToLoadDocument": "Failed to load document",
+      "downloadError": "Download error",
+      "failedToCreateTestPDF": "Failed to create test PDF"
     }
   },
   "emergencyContacts": {

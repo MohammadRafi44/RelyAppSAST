@@ -60,11 +60,11 @@ const authSlice = createSlice({
     },
     logout: (state) => {
       // Reset all auth state to initial values
-      state.employeeId = null;
-      state.name = null;
-      state.profileImage = '';
+      // state.employeeId = null;
+      // state.name = null;
+      // state.profileImage = '';
       state.isLoggedIn = false;
-      state.employeeDetails = null;
+      // state.employeeDetails = null;
       state.emergencyContacts = null;
       state.permissions = {
         notifications: false,
