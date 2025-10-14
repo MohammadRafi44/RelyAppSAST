@@ -91,7 +91,7 @@ export const useEmergencyContactsLogic = () => {
   };
 
   const getErrorMessage = (): string => {
-    return (apiError as any)?.message || 'Failed to load emergency contacts';
+    return (apiError as any)?.message 
   };
 
   // Helper function to convert form data to API format
@@ -193,10 +193,10 @@ export const useEmergencyContactsLogic = () => {
       console.log('Emergency contact updated successfully:', result);
       return { success: true, data: result };
     } catch (error: any) {
-      console.error('Failed to update emergency contact:', error);
+      console.info('Failed to update emergency contact:', error);
       return {
         success: false,
-        error: error?.data?.Message || error?.message || 'Failed to update emergency contact'
+        error: error?.data?.Message || error?.message
       };
     }
   };
@@ -223,7 +223,7 @@ export const useEmergencyContactsLogic = () => {
       console.error('Failed to create emergency contact:', error);
       return {
         success: false,
-        error: error?.data?.Message || error?.message || 'Failed to create emergency contact'
+        error: error?.data?.Message || error?.message
       };
     }
   };
