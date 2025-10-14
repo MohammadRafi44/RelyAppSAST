@@ -27,7 +27,41 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         responseHandler: async (response: Response) => {
           // Handle binary response for file downloads
           const contentType = response.headers.get('content-type');
+          const contentDisposition = response.headers.get('content-disposition');
+
           console.log('📄 Response content type:', contentType);
+          console.log('📄 Content disposition:', contentDisposition);
+
+          // Try to get filename from Content-Disposition header
+          let originalFileName = 'document';
+          if (contentDisposition) {
+            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+            if (matches?.[1]) {
+              originalFileName = matches[1].replace(/['"]/g, '');
+            }
+          }
+
+          // Determine correct extension from content-type
+          let extension = 'pdf';
+          if (contentType?.includes('wordprocessingml.document') || contentType?.includes('msword')) {
+            extension = 'docx';
+          } else if (contentType?.includes('ms-word')) {
+            extension = 'doc';
+          } else if (contentType?.includes('spreadsheetml.sheet') || contentType?.includes('ms-excel')) {
+            extension = 'xlsx';
+          } else if (contentType?.includes('presentationml.presentation') || contentType?.includes('ms-powerpoint')) {
+            extension = 'pptx';
+          } else if (contentType?.includes('image/jpeg')) {
+            extension = 'jpg';
+          } else if (contentType?.includes('image/png')) {
+            extension = 'png';
+          } else if (contentType?.includes('image/gif')) {
+            extension = 'gif';
+          } else if (contentType?.includes('text/plain')) {
+            extension = 'txt';
+          } else if (contentType?.includes('application/pdf')) {
+            extension = 'pdf';
+          }
 
           if (
             contentType?.includes('application/pdf') ||
@@ -38,13 +72,18 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           ) {
             // For binary files, return the blob
             const blob = await response.blob();
+
+            // Use original filename if it has extension, otherwise append detected extension
+            const finalFileName = originalFileName.includes('.')
+              ? originalFileName
+              : `${originalFileName}.${extension}`;
+
             return {
               success: true,
               data: blob,
               contentType: contentType,
-              fileName: `document_${documentId}_${attachmentId}.${
-                contentType?.includes('image/') ? 'jpg' : 'pdf'
-              }`,
+              fileName: finalFileName,
+              extension: extension,
             };
           } else {
             // For JSON responses, parse normally
@@ -89,20 +128,45 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         },
         responseHandler: async (response: Response) => {
           const contentType = response.headers.get('content-type');
+          const contentDisposition = response.headers.get('content-disposition');
           const blob = await response.blob();
-          
-          // Simple extension detection
+
+          // Try to get filename from Content-Disposition header
+          let originalFileName = 'preview';
+          if (contentDisposition) {
+            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+            if (matches?.[1]) {
+              originalFileName = matches[1].replace(/['"]/g, '');
+            }
+          }
+
+          // Determine extension from content-type
           let extension = 'pdf';
-          if (contentType?.includes('image/jpeg')) extension = 'jpg';
-          else if (contentType?.includes('image/png')) extension = 'png';
-          else if (contentType?.includes('image/gif')) extension = 'gif';
-          else if (contentType?.includes('word')) extension = 'docx';
-          
+          if (contentType?.includes('wordprocessingml.document') || contentType?.includes('msword')) {
+            extension = 'docx';
+          } else if (contentType?.includes('ms-word')) {
+            extension = 'doc';
+          } else if (contentType?.includes('spreadsheetml.sheet') || contentType?.includes('ms-excel')) {
+            extension = 'xlsx';
+          } else if (contentType?.includes('image/jpeg')) {
+            extension = 'jpg';
+          } else if (contentType?.includes('image/png')) {
+            extension = 'png';
+          } else if (contentType?.includes('image/gif')) {
+            extension = 'gif';
+          } else if (contentType?.includes('application/pdf')) {
+            extension = 'pdf';
+          }
+
+          const finalFileName = originalFileName.includes('.')
+            ? originalFileName
+            : `preview_${Date.now()}.${extension}`;
+
           return {
             success: true,
             data: blob,
             contentType: contentType,
-            fileName: `preview_${Date.now()}.${extension}`,
+            fileName: finalFileName,
             extension: extension,
           };
         },

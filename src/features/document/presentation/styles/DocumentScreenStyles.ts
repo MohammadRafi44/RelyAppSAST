@@ -116,7 +116,7 @@ export const createDocumentStyles = (colors: ColorScheme) =>
       width: WPX(40),
       height: WPX(40),
       borderRadius: WPX(20),
-      backgroundColor: colors.SURFACE_VARIANT,
+      backgroundColor: colors.SURFACE_CONTAINER,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: WPX(12),

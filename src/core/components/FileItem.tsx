@@ -65,7 +65,7 @@ const FileItem: React.FC<FileItemProps> = ({
         >
             <View style={styles.fileInfo}>
                 <View style={styles.fileIcon}>
-                    <IconComponent color={colors.ON_SURFACE_VARIANT} />
+                    <IconComponent color={colors.ON_SECONDARY_VARIANT} />
                 </View>
                 {date || description ? (
                     <View style={styles.textColumn}>
@@ -130,7 +130,7 @@ const createFileItemStyles = (colors: ColorScheme) =>
             width: _scaleWidth(8),
             height: _scaleWidth(8),
             borderRadius: _fontPX(12),
-            backgroundColor: colors.SURFACE_VARIANT,
+            backgroundColor: colors.SURFACE_CONTAINER,
             justifyContent: 'center',
             alignItems: 'center',
             marginRight: _scaleWidth(2),

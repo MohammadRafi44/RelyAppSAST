@@ -9,11 +9,10 @@ import { useGetEmployeeRecordMutation } from '@core/services/employeeService';
 import { DocumentType } from '@core/types/DocumentType';
 import { useDownloadDocumentMutation, usePreviewDocumentMutation } from '../service/document_controller';
 import { showToast } from '@utils/toastService';
-// import { t } from 'i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@core/state/root_reducer';
 import { Platform } from 'react-native';
-// import FileViewer from '@react-native-documents/viewer'
+import { t } from 'i18next';
 
 type FileType = 'pdf' | 'image' | 'document' | 'unsupported';
 
@@ -60,11 +59,9 @@ export const useDocumentScreenLogic = () => {
   // API hooks
   const [
     getEmployeeRecord,
-    // { data: employeeRecord, isLoading: isApiLoading, error: apiError },
   ] = useGetEmployeeRecordMutation();
   const [
     downloadDocumentMutation,
-    { isLoading: isDownloading, error: downloadError },
   ] = useDownloadDocumentMutation();
   const [previewDocumentMutation] = usePreviewDocumentMutation();
 
@@ -72,101 +69,55 @@ export const useDocumentScreenLogic = () => {
     goBack();
   };
 
-  // Handle file download to device storage
+  // Handle warning file download to device storage
   const handleDownloadCurrentDocument = useCallback(async (currentDocumentDetails: any) => {
     if (!currentDocumentDetails) {
-      showToast('error', 'No document to download');
+      showToast('error', t('myDocuments.documents.noDocumentToDownload'));
       return;
     }
-  
+
     try {
       setIsDownloadingDocument(true);
-      console.log('📥 Downloading document:', currentDocumentDetails);
-  
+
       const result = await downloadDocumentMutation({
         documentId: currentDocumentDetails.recordId,
         attachmentId: currentDocumentDetails.attachmentId,
         isForPreview: false,
       }).unwrap();
-  
+
       if (result?.success && result?.data) {
-        const fileName = currentDocumentDetails.fileName || 'document';
-        const extension = fileName.split('.').pop() || 'pdf';
-  
-        // MIME type
-        const mimeTypeMap: Record<string, string> = {
-          pdf: 'application/pdf',
-          jpg: 'image/jpeg',
-          jpeg: 'image/jpeg',
-          png: 'image/png',
-          gif: 'image/gif',
-          doc: 'application/msword',
-          docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-          xls: 'application/vnd.ms-excel',
-          xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        };
-        const mimeType = mimeTypeMap[extension] || 'application/octet-stream';
-  
-        // Read base64 data
+        const fileName = result.fileName || currentDocumentDetails.fileName || 'document.pdf';
+
         const reader = new FileReader();
         reader.onloadend = async () => {
-          try {
-            const base64 = (reader.result as string).split(',')[1];
-            const { fs, config } = ReactNativeBlobUtil;
-  
-            if (Platform.OS === 'android') {
-              const path = `${fs.dirs.DownloadDir}/${fileName}`;
-  
-              // ✅ Use addAndroidDownloads with the DownloadManager
-              await config({
-                fileCache: true,
-                appendExt: extension,
-                addAndroidDownloads: {
-                  useDownloadManager: true,
-                  notification: true,
-                  title: fileName,
-                  mime: mimeType,
-                  path,
-                  description: `Downloading ${fileName}`,
-                  mediaScannable: true,
-                },
-              }).fetch('POST', 'data:application/octet-stream;base64,' + base64);
-  
-              console.log('✅ File saved to:', path);
-              showToast('success', 'File downloaded to Downloads folder');
-            } else {
-              const path = `${fs.dirs.DocumentDir}/${fileName}`;
-              await fs.writeFile(path, base64, 'base64');
-              console.log('✅ File saved to:', path);
-              showToast('success', 'File downloaded successfully');
-            }
-          } catch (err) {
-            console.error('❌ Error saving file:', err);
-            showToast('error', 'Failed to save file');
-          } finally {
-            setIsDownloadingDocument(false);
+          const base64 = (reader.result as string).split(',')[1];
+          const { fs } = ReactNativeBlobUtil;
+          const path = Platform.OS === 'android'
+            ? `${fs.dirs.DownloadDir}/${fileName}`
+            : `${fs.dirs.DocumentDir}/${fileName}`;
+
+          await fs.writeFile(path, base64, 'base64');
+
+          if (Platform.OS === 'android') {
+            await ReactNativeBlobUtil.MediaCollection.copyToMediaStore({
+              name: fileName,
+              parentFolder: '',
+              mimeType: result.contentType || 'application/octet-stream',
+            }, 'Download', path);
           }
-        };
-  
-        reader.onerror = () => {
-          console.error('❌ FileReader error');
-          showToast('error', 'Failed to process file');
+
+          showToast('success', t('myDocuments.documents.documentDownloadedSuccessfully'));
           setIsDownloadingDocument(false);
         };
-  
+
         reader.readAsDataURL(result.data);
-      } else {
-        showToast('error', 'Invalid file data received');
-        setIsDownloadingDocument(false);
       }
     } catch (error: any) {
-      console.error('❌ Error downloading document:', error);
-      const errorMessage = error?.data?.Message || error?.message || 'Failed to download document';
-      showToast('error', errorMessage);
+      console.error('❌ Error:', error);
+      showToast('error', t('myDocuments.documents.failedToDownloadDocument'));
       setIsDownloadingDocument(false);
     }
   }, [downloadDocumentMutation]);
-  
 
 
 
@@ -264,7 +215,7 @@ export const useDocumentScreenLogic = () => {
         console.log('📄 File details:', { extension, fileType, displayName });
 
         if (fileType === 'unsupported') {
-          showToast('error', `${extension.toUpperCase()} files are not supported for preview`);
+          showToast('error', `${extension.toUpperCase()} ${t('myDocuments.warnings.unsupportedFile')}`);
           handleCloseWarningSheet();
           return;
         }
@@ -291,7 +242,7 @@ export const useDocumentScreenLogic = () => {
             setIsLoadingDocument(false);
           } catch (writeError) {
             console.error('❌ Error writing file:', writeError);
-            showToast('error', 'Failed to save document');
+            showToast('error', t('myDocuments.warnings.failedToSaveDocument'));
             setIsLoadingDocument(false);
             handleCloseWarningSheet();
           }
@@ -299,21 +250,20 @@ export const useDocumentScreenLogic = () => {
 
         reader.onerror = () => {
           console.error('❌ FileReader error');
-          showToast('error', 'Failed to read document data');
+          showToast('error', t('myDocuments.warnings.failedToReadDocument'));
           setIsLoadingDocument(false);
           handleCloseWarningSheet();
         };
 
         reader.readAsDataURL(result.data);
       } else {
-        showToast('error', 'Invalid document data received');
+        showToast('error', t('myDocuments.warnings.invalidDocumentData'));
         setIsLoadingDocument(false);
         handleCloseWarningSheet();
       }
     } catch (error: any) {
       console.error('❌ Error loading document:', error);
-      const errorMessage = error?.data?.Message || error?.message || 'Failed to load document';
-      showToast('error', errorMessage);
+      showToast('error', t('myDocuments.warnings.failedToLoadDocument'));
       setIsLoadingDocument(false);
       handleCloseWarningSheet();
     }

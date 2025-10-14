@@ -11,7 +11,6 @@ import {
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
 import { FlatList, TouchableOpacity, View, ActivityIndicator } from 'react-native';
-// import Pdf from 'react-native-pdf';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { WarningIcon } from '@assets/svgs';
@@ -20,7 +19,6 @@ import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
-import { showToast } from '@utils/toastService';
 import { DocumentViewer } from '@component/DocumentViewer';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 
@@ -47,7 +45,7 @@ export const DocumentScreen: React.FC = () => {
     isLoadingWarnings,
     isLoadingDocument,
     handleWarningFilePress,
-    handleTestPDF,
+    // handleTestPDF,
     handleDownloadCurrentDocument,
     isDownloadingDocument,
   } = useDocumentScreenLogic();
@@ -197,7 +195,7 @@ export const DocumentScreen: React.FC = () => {
             {isLoadingDocument ? (
               <ThemedView style={styles.pdfPlaceholder} overrideTheme>
                 <ActivityIndicator size="large" color={colors.PRIMARY} />
-                <ThemedText style={{ marginTop: 10 }}>Loading document...</ThemedText>
+                <ThemedText style={{ marginTop: 10 }}>{t('myDocuments.warnings.loadingDocument')}</ThemedText>
               </ThemedView>
             ) : selectedDocument ? (
               <DocumentViewer
@@ -213,7 +211,7 @@ export const DocumentScreen: React.FC = () => {
               />
             ) : (
               <ThemedView style={styles.pdfPlaceholder} overrideTheme>
-                <ThemedText>No document selected</ThemedText>
+                <ThemedText>{t('myDocuments.warnings.noDocumentSelected')}</ThemedText>
               </ThemedView>
             )}
           </ThemedView>
