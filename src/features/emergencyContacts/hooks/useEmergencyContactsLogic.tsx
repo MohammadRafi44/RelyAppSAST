@@ -1,11 +1,15 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@core/state/root_reducer";
 import { useGetEmergencyContactsQuery, useUpdateEmergencyContactMutation, useCreateEmergencyContactMutation } from "../services/emergency_contacts_controller";
 import { EmergencyContactData, UpdateEmergencyContactRequest, CreateEmergencyContactRequest } from "../types/api_types";
+import { EmergencyContact, EmergencyContactFormData } from "../types/emergency_contact_types";
+import { useAppLocalization } from "@core/hooks";
+import { BottomSheetModal } from "@gorhom/bottom-sheet";
 
 export const useEmergencyContactsLogic = () => {
- 
+  const { t } = useAppLocalization();
+  
   const { emergencyContacts } = useSelector(
     (state: RootState) => state.auth
   );
@@ -26,6 +30,23 @@ export const useEmergencyContactsLogic = () => {
 
   const [updateEmergencyContact, { isLoading: isUpdatingContact }] = useUpdateEmergencyContactMutation();
   const [createEmergencyContact, { isLoading: isCreatingContact }] = useCreateEmergencyContactMutation();
+
+  // State for form management
+  const [currentFormType, setCurrentFormType] = useState<'UAE' | 'International'>('UAE');
+  const [isEditing, setIsEditing] = useState(false);
+  const [editingContact, setEditingContact] = useState<EmergencyContact | null>(null);
+  const [isFormLoading, setIsFormLoading] = useState(false);
+
+  // State for success/error messages
+  const [successMessage, setSuccessMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [errorSubtitle, setErrorSubtitle] = useState('');
+
+  // Bottom sheet refs
+  const uaeFormRef = useRef<BottomSheetModal>(null);
+  const internationalFormRef = useRef<BottomSheetModal>(null);
+  const successSheetRef = useRef<BottomSheetModal>(null);
+  const errorSheetRef = useRef<BottomSheetModal>(null);
 
   // Helper functions to extract data from API response
   const getUaeContact = (): EmergencyContactData | null => {
@@ -82,7 +103,7 @@ export const useEmergencyContactsLogic = () => {
     return (emergencyContacts?.EmergencyContacts?.length || 0) > 0;
   };
 
-  const isLoading = (): boolean => {
+  const isDataLoading = (): boolean => {
     return isApiLoading;
   };
 
@@ -91,7 +112,181 @@ export const useEmergencyContactsLogic = () => {
   };
 
   const getErrorMessage = (): string => {
-    return (apiError as any)?.message 
+    return (apiError as any)?.message || 'Failed to load emergency contacts';
+  };
+
+  // Helper function to convert API contact to form data
+  const convertApiContactToFormData = (apiContact: any): EmergencyContactFormData => {
+    const countryCode = apiContact.PhoneInfo?.[0]?.CountryCode || '';
+    return {
+      firstName: apiContact.NameInfo?.FirstName || '',
+      lastName: apiContact.NameInfo?.LastName || '',
+      country: apiContact.Country || '',
+      countryCode: countryCode,
+      prefix: countryCode ? `+${countryCode}` : '', // Add + prefix to country code
+      mobileNumber: apiContact.PhoneInfo?.[0]?.Number || '',
+      relationshipStatus: apiContact.RelationshipInfo?.[0]?.Status || '',
+    };
+  };
+
+  // Form handling functions
+  const handleAddContact = (type: 'UAE' | 'International') => {
+    setCurrentFormType(type);
+    setIsEditing(false);
+    setEditingContact(null);
+  };
+
+  const handleEditContact = (contact: EmergencyContact) => {
+    setCurrentFormType(contact.type);
+    setIsEditing(true);
+    setEditingContact(contact);
+  };
+
+  const handleFormSubmit = async (formData: EmergencyContactFormData) => {
+    setIsFormLoading(true);
+
+    try {
+      if (isEditing && editingContact) {
+        // Update existing contact using real API
+        const currentApiContact = currentFormType === 'UAE' ? getUaeContact() : getInternationalContact();
+
+        if (!currentApiContact) {
+          throw new Error('Contact not found');
+        }
+
+        const result = await handleUpdateEmergencyContact(currentApiContact, formData);
+
+        if (!result.success) {
+          throw new Error(result.error);
+        }
+      } else {
+        // Add new contact using real API
+        const result = await handleCreateEmergencyContact(formData);
+
+        if (!result.success) {
+          throw new Error(result.error);
+        }
+      }
+
+      // Show success message
+      const successKey = isEditing
+        ? `emergencyContacts.success.${currentFormType.toLowerCase()}Updated`
+        : `emergencyContacts.success.${currentFormType.toLowerCase()}Added`;
+      setSuccessMessage(t(successKey));
+    } catch (err) {
+      console.error('Failed to save emergency contact:', err);
+
+      // Show error message
+      const errorKey = `emergencyContacts.error.${currentFormType.toLowerCase()}Failed`;
+      setErrorMessage(t(errorKey));
+      setErrorSubtitle(t('emergencyContacts.error.subtitle'));
+    } finally {
+      setIsFormLoading(false);
+    }
+  };
+
+  const handleFormCancel = () => {
+    // Reset form state
+    setIsEditing(false);
+    setEditingContact(null);
+  };
+
+  const handleSuccessClose = () => {
+    setSuccessMessage('');
+  };
+
+  const handleErrorClose = () => {
+    setErrorMessage('');
+    setErrorSubtitle('');
+  };
+
+  const closeAllSheets = () => {
+    successSheetRef.current?.dismiss();
+    errorSheetRef.current?.dismiss();
+  };
+
+  // UI handlers that manage bottom sheet presentation
+  const handleAddContactPress = (type: 'UAE' | 'International') => {
+    handleAddContact(type);
+    if (type === 'UAE') {
+      uaeFormRef.current?.present();
+    } else {
+      internationalFormRef.current?.present();
+    }
+  };
+
+  const handleEditContactPress = (contact: any) => {
+    // Convert API contact to legacy format for editing
+    const legacyContact: EmergencyContact = {
+      id: contact.ContactId,
+      firstName: contact.NameInfo?.FirstName || '',
+      lastName: contact.NameInfo?.LastName || '',
+      country: getContactCountry(contact),
+      countryCode: getContactCountryCode(contact),
+      prefix: getContactCountryCode(contact),
+      mobileNumber: getContactPhoneNumber(contact),
+      relationshipStatus: getContactRelationship(contact),
+      type: contact.Country === 'UAE' || contact.BirthCountry === 'AE' ? 'UAE' : 'International',
+      createdAt: contact.CreationDate,
+      updatedAt: contact.CreationDate,
+    };
+    
+    handleEditContact(legacyContact);
+    
+    if (legacyContact.type === 'UAE') {
+      uaeFormRef.current?.present();
+    } else {
+      internationalFormRef.current?.present();
+    }
+  };
+
+  const handleFormSubmitPress = async (formData: any) => {
+    try {
+      await handleFormSubmit(formData);
+      
+      // Close form
+      if (currentFormType === 'UAE') {
+        uaeFormRef.current?.dismiss();
+      } else {
+        internationalFormRef.current?.dismiss();
+      }
+
+      // Show success/error message after a short delay
+      setTimeout(() => {
+        if (successMessage) {
+          successSheetRef.current?.present();
+        } else if (errorMessage) {
+          errorSheetRef.current?.present();
+        }
+      }, 300);
+    } catch (error) {
+      console.error('Form submission error:', error);
+      // Close form even on error
+      if (currentFormType === 'UAE') {
+        uaeFormRef.current?.dismiss();
+      } else {
+        internationalFormRef.current?.dismiss();
+      }
+    }
+  };
+
+  const handleFormCancelPress = () => {
+    handleFormCancel();
+    if (currentFormType === 'UAE') {
+      uaeFormRef.current?.dismiss();
+    } else {
+      internationalFormRef.current?.dismiss();
+    }
+  };
+
+  const handleSuccessClosePress = () => {
+    handleSuccessClose();
+    successSheetRef.current?.dismiss();
+  };
+
+  const handleErrorClosePress = () => {
+    handleErrorClose();
+    errorSheetRef.current?.dismiss();
   };
 
   // Helper function to convert form data to API format
@@ -235,30 +430,62 @@ export const useEmergencyContactsLogic = () => {
     internationalContact: getInternationalContact(),
     totalContactsCount: getTotalContactsCount(),
     
-        // Loading and Error States
-        isLoading: isLoading(),
-        hasError: hasError(),
-        errorMessage: getErrorMessage(),
-        isUpdatingContact,
-        isCreatingContact,
+    // Loading and Error States
+    isLoading: isDataLoading(),
+    hasError: hasError(),
+    errorMessage: getErrorMessage(),
+    isUpdatingContact,
+    isCreatingContact,
+    isLoadingForm: isFormLoading,
 
-        // Helper Functions
-        getContactFullName,
-        getContactPhoneNumber,
-        getContactCountryCode,
-        getContactRelationship,
-        getContactCountry,
-        hasContacts,
+    // Form State
+    currentFormType,
+    isEditing,
+    editingContact,
+    successMessage,
+    formErrorMessage: errorMessage,
+    errorSubtitle,
 
-        // Update Functions
-        handleUpdateEmergencyContact,
-        convertFormDataToApiFormat,
+    // Helper Functions
+    getContactFullName,
+    getContactPhoneNumber,
+    getContactCountryCode,
+    getContactRelationship,
+    getContactCountry,
+    hasContacts,
+    convertApiContactToFormData,
 
-        // Create Functions
-        handleCreateEmergencyContact,
-        convertFormDataToCreateApiFormat,
+    // Form Handlers
+    handleAddContact,
+    handleEditContact,
+    handleFormSubmit,
+    handleFormCancel,
+    handleSuccessClose,
+    handleErrorClose,
 
-        // Raw Data Access
-        allContacts: emergencyContacts?.EmergencyContacts || [],
+    // UI Handlers
+    handleAddContactPress,
+    handleEditContactPress,
+    handleFormSubmitPress,
+    handleFormCancelPress,
+    handleSuccessClosePress,
+    handleErrorClosePress,
+
+    // Bottom Sheet Refs
+    uaeFormRef,
+    internationalFormRef,
+    successSheetRef,
+    errorSheetRef,
+
+    // Update Functions
+    handleUpdateEmergencyContact,
+    convertFormDataToApiFormat,
+
+    // Create Functions
+    handleCreateEmergencyContact,
+    convertFormDataToCreateApiFormat,
+
+    // Raw Data Access
+    allContacts: emergencyContacts?.EmergencyContacts || [],
   };
 };
