@@ -25,13 +25,11 @@ export const useEmployeeIdLoginScreenLogic = () => {
   const handleLoginWithDifferent = useCallback(() => {
     navigate(routes.EMPLOYEE_ID_LOGIN_SCREEN);
   }, []);
-  const handleEmployeeIdChange = useCallback((text: string) => {
+  const handleEmployeeIdChange = (text: string) => {
     //accept only numbers
-    if (!/^\d*$/.test(text)) {
-      return;
-    }
-    setEmployeeId(text);
-  }, []);
+    let number = text.replace(/[^0-9]/g, '');
+    setEmployeeId(number);
+  };
 
   /**
    * Bottom sheet handlers
