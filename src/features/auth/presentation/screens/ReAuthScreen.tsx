@@ -1,4 +1,4 @@
-import { AvatarIcon, InfoIcon } from '@assets/svgs';
+import { InfoIcon } from '@assets/svgs';
 import InfoBottomSheet from '@component/InfoBottomSheet';
 import ScreenWrapper from '@component/ScreenWrapper';
 import { ThemedButton } from '@component/ThemedButton';
@@ -14,10 +14,10 @@ import {
   TextInput,
   TouchableOpacity,
 } from 'react-native';
+import { ProfileAvatar } from '../../../profile/presentation/components';
 import { useEmployeeIdLoginScreenLogic } from '../../hooks/useEmployeeIdLoginScreenLogic';
 import { createEmployeeIdLoginStyles } from '../styles/employeeIdLoginStyles';
 import { createReAuthStyles } from '../styles/reAuthStyles';
-import { ProfileAvatar } from '../../../profile/presentation/components';
 export const ReAuthScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t, isRTL } = useAppLocalization();
@@ -39,10 +39,8 @@ export const ReAuthScreen: React.FC = () => {
     errorSheetRef,
     user,
     handleLoginWithDifferent,
+    handleEmployeeIdChange,
   } = useEmployeeIdLoginScreenLogic();
-
-
-  console.log('user in re auth screen', user);
 
   return (
     <ScreenWrapper>
@@ -60,14 +58,19 @@ export const ReAuthScreen: React.FC = () => {
               {/* Profile Image and Username */}
               <ThemedView style={reAuthStyles.profileSection} overrideTheme>
                 <ProfileAvatar
-                name={user.employeeDetails?.NameInfo.FirstName + ' ' + user.employeeDetails?.NameInfo.LastName}
-                size={reAuthStyles.profileImage.width}
+                  name={
+                    user.employeeDetails?.NameInfo.FirstName +
+                    ' ' +
+                    user.employeeDetails?.NameInfo.LastName
+                  }
+                  size={reAuthStyles.profileImage.width}
                 />
                 <ThemedText
                   size={ETextVariant.Size_07_Weight_500}
                   style={reAuthStyles.username}
                 >
-                  {user.employeeDetails?.NameInfo.FirstName} {user.employeeDetails?.NameInfo.LastName} 👋
+                  {user.employeeDetails?.NameInfo.FirstName}{' '}
+                  {user.employeeDetails?.NameInfo.LastName} 👋
                 </ThemedText>
               </ThemedView>
 
@@ -96,7 +99,7 @@ export const ReAuthScreen: React.FC = () => {
                     style={styles.input}
                     keyboardType="number-pad"
                     value={employeeId}
-                    onChangeText={setEmployeeId}
+                    onChangeText={handleEmployeeIdChange}
                     placeholder={'XXXXXXXX'}
                     placeholderTextColor={colors.ON_SURFACE_VARIANT}
                     returnKeyType="done"
@@ -139,7 +142,7 @@ export const ReAuthScreen: React.FC = () => {
                 text={
                   isLoading ? t('employeeId.sending') : t('userLogin.login')
                 }
-                disabled={isLoading || !user.employeeDetails?.EmployeeNumber} 
+                disabled={isLoading || !user.employeeDetails?.EmployeeNumber}
               />
 
               {/* Login with different employee ID option */}
