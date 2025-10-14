@@ -20,7 +20,6 @@ const BottomNavigator = () => {
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBar,
-        tabBarItemStyle: styles.tabBarItem,
         tabBarInactiveTintColor: colors.ON_SECONDARY_VARIANT,
         tabBarActiveTintColor: colors.PRIMARY,
         tabBarLabelStyle: styles.tabBarLabelStyle,
@@ -96,7 +95,6 @@ const createBottomNavigatorStyles = (colors: ColorScheme, isRTL: boolean) =>
       backgroundColor: colors.WHITE,
       borderTopWidth: 0,
       borderRadius: WPX(16),
-      height: HPX(82),
       shadowColor: colors.BLACK,
       shadowOffset: {
         width: 0,
@@ -106,11 +104,6 @@ const createBottomNavigatorStyles = (colors: ColorScheme, isRTL: boolean) =>
       shadowRadius: 8,
       elevation: 5,
     },
-    tabBarItem: {
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingVertical: HPX(8),
-    },
     iconContainer: {
       width: WPX(46),
       height: HPX(26),
@@ -118,7 +111,7 @@ const createBottomNavigatorStyles = (colors: ColorScheme, isRTL: boolean) =>
       borderRadius: WPX(20),
       alignItems: 'center',
       justifyContent: 'center',
-      marginBottom: HPX(4),
+      marginVertical: HPX(4),
     },
     iconSize: {
       fontSize: _fontPX(20),
