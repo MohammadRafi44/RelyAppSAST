@@ -72,6 +72,43 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
       },
     }),
 
+    previewDocument: builder.mutation<
+      any,
+      { documentId: string; attachmentId: string; documentType?: string; }
+    >({
+      query: ({ documentId, attachmentId }) => ({
+        url: endPoints.DOWNLOAD_DOCUMENT(
+          documentId,
+          attachmentId,
+          true, // always preview mode
+        ),
+        method: 'GET',
+        headers: {
+          'Cache-Control': 'no-cache',
+          'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
+        },
+        responseHandler: async (response: Response) => {
+          const contentType = response.headers.get('content-type');
+          const blob = await response.blob();
+          
+          // Simple extension detection
+          let extension = 'pdf';
+          if (contentType?.includes('image/jpeg')) extension = 'jpg';
+          else if (contentType?.includes('image/png')) extension = 'png';
+          else if (contentType?.includes('image/gif')) extension = 'gif';
+          else if (contentType?.includes('word')) extension = 'docx';
+          
+          return {
+            success: true,
+            data: blob,
+            contentType: contentType,
+            fileName: `preview_${Date.now()}.${extension}`,
+            extension: extension,
+          };
+        },
+      }),
+    }),
+
     createEmployeeRecord: builder.mutation<any, { employeeNumber: string }>({
       query: ({ employeeNumber }) => ({
         url: endPoints.CREATE_EMPLOYEE_RECORD(employeeNumber),
@@ -149,5 +186,5 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useDownloadDocumentMutation, useUpdateRecordDetailMutation } =
+export const { useDownloadDocumentMutation, usePreviewDocumentMutation, useUpdateRecordDetailMutation, useCreateEmployeeRecordMutation } =
   extendedApi;

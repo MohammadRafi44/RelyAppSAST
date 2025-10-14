@@ -11,8 +11,7 @@ import {
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
 import { FlatList, TouchableOpacity, View, ActivityIndicator } from 'react-native';
-import Pdf from 'react-native-pdf';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+// import Pdf from 'react-native-pdf';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { WarningIcon } from '@assets/svgs';
@@ -21,7 +20,8 @@ import { SectionListBlock } from '../components';
 import { getSections } from '../components/StaticData';
 import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
-import { navigate } from '@routes/navigation_handler';
+import { showToast } from '@utils/toastService';
+import { DocumentViewer } from '@component/DocumentViewer';
 
 const ItemSeparator = ({ styles }: { styles: any }) => (
   <ThemedView style={styles.separator} overrideTheme />
@@ -37,18 +37,18 @@ export const DocumentScreen: React.FC = () => {
   const sections = getSections(t as TFunction<'translation'>);
   const {
     warningSheetRef,
-    openWarningSheet,
-    handleDownload,
     handleBackPress,
     handleDocumentPress,
     handleCloseWarningSheet,
     warningRecords,
-    selectedWarningPdf,
+    selectedDocument,
     isLoadingWarnings,
+    isLoadingDocument,
     handleWarningFilePress,
+    handleTestPDF,
   } = useDocumentScreenLogic();
 
-  const pdfUrl = 'http://www.orimi.com/pdf-test.pdf';
+
   return (
     <WrapperScreen>
       <ThemedView style={styles.container} overrideTheme>
@@ -136,6 +136,28 @@ export const DocumentScreen: React.FC = () => {
                       downloadIcon={<Ionicons name="chevron-forward" size={20} color={colors.ON_SURFACE_VARIANT} />}
                     />
                   ))}
+
+<TouchableOpacity
+          onPress={handleTestPDF}
+          style={{
+            position: 'absolute',
+            bottom: 20,
+            right: 20,
+            backgroundColor: colors.PRIMARY,
+            width: 60,
+            height: 60,
+            borderRadius: 30,
+            justifyContent: 'center',
+            alignItems: 'center',
+            elevation: 5,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.25,
+            shadowRadius: 3.84,
+          }}
+        >
+          <Ionicons name="document-text" size={24} color="#fff" />
+        </TouchableOpacity>
                 </ThemedView>
               ) : (
                 // No warnings found
@@ -148,56 +170,36 @@ export const DocumentScreen: React.FC = () => {
             </View>
           }
         />
+        {/* Multi-format Document Viewer in BottomSheet */}
         <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
           <ThemedView style={styles.warningHeader} overrideTheme>
             <TouchableOpacity onPress={handleCloseWarningSheet}>
               <Fontisto name={'close'} size={24} color={colors.ON_SURFACE} />
             </TouchableOpacity>
-            <ThemedText size={ETextVariant.Size_04_Weight_400}>
-              {selectedWarningPdf ? 'Warning Document' : 'Warning.pdf'}
+            <ThemedText size={ETextVariant.Size_04_Weight_400} numberOfLines={1}>
+              {selectedDocument?.fileName || 'Document'}
             </ThemedText>
-            <TouchableOpacity onPress={() => handleDownload(selectedWarningPdf || pdfUrl)}>
-              <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
-            </TouchableOpacity>
+            <View style={{ width: 24 }} />
           </ThemedView>
+
           <ThemedView style={styles.pdfStyle} overrideTheme>
-            <Pdf
-              trustAllCerts={false}
-              source={{
-                // uri: selectedWarningPdf || pdfUrl,
-                uri: pdfUrl,
-                cache: true,
-              }}
-              style={styles.pdf}
-              onError={err => console.log('PDF error:', err)}
-            />
-            {pdfUrl ? (
-              <>
-                <ThemedText style={{ padding: 10, backgroundColor: colors.SURFACE }}>
-                  PDF Data Type: {typeof pdfUrl}
-                </ThemedText>
-                <Pdf
-                  trustAllCerts={false}
-                  source={
-                    typeof pdfUrl === 'string'
-                      ? { uri: pdfUrl, cache: true }
-                      : pdfUrl
-                  }
-                  style={styles.pdf}
-                  onError={err => {
-                    console.log('❌ PDF error:', err);
-                  }}
-                  onLoadComplete={(numberOfPages, filePath) => {
-                    console.log('✅ PDF loaded successfully:', numberOfPages, filePath);
-                  }}
-                  onPageChanged={(page, numberOfPages) => {
-                    console.log('📄 PDF page changed:', page, numberOfPages);
-                  }}
-                  onLoadProgress={(percent) => {
-                    console.log('📊 PDF load progress:', percent);
-                  }}
-                />
-              </>
+            {isLoadingDocument ? (
+              <ThemedView style={styles.pdfPlaceholder} overrideTheme>
+                <ActivityIndicator size="large" color={colors.PRIMARY} />
+                <ThemedText style={{ marginTop: 10 }}>Loading document...</ThemedText>
+              </ThemedView>
+            ) : selectedDocument ? (
+              <DocumentViewer
+                filePath={selectedDocument.path}
+                fileType={selectedDocument.type}
+                fileName={selectedDocument.fileName}
+                onError={() => {
+                  handleCloseWarningSheet();
+                }}
+                onLoadComplete={() => {
+                  console.log('✅ Document loaded in viewer');
+                }}
+              />
             ) : (
               <ThemedView style={styles.pdfPlaceholder} overrideTheme>
                 <ThemedText>No document selected</ThemedText>
