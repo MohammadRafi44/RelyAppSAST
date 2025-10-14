@@ -1,5 +1,5 @@
 import { endPoints } from '@core/config/endpoints';
-import { HUMAN_RESOURCES_API } from '@core/config/api_config';
+import { HUMAN_RESOURCES_API, HUMAN_RESOURCES_BASE_URL } from '@core/config/api_config';
 import {
   EmergencyContactsRequest,
   EmergencyContactsResponse,
@@ -82,7 +82,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           console.log('[Update Emergency Contact] URL:', endPoints.UPDATE_EMERGENCY_CONTACT(Id, contactId));
           
           const result = await baseQuery({
-            url: endPoints.UPDATE_EMERGENCY_CONTACT(employeeNumber, contactId),
+            url: endPoints.UPDATE_EMERGENCY_CONTACT(Id, contactId),
             method: 'PATCH',
             headers: {
               'Content-Type': 'application/json',
@@ -124,12 +124,12 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
                 contactRelationships: contactRelationships,
                 phones: phones,
               };
-              
               console.log('[Create Emergency Contact] Request Body:', JSON.stringify(requestBody, null, 2));
               console.log('[Create Emergency Contact] URL:', endPoints.CREATE_EMERGENCY_CONTACT(Id));
               
+
               const result = await baseQuery({
-                url: endPoints.CREATE_EMERGENCY_CONTACT(employeeNumber),
+                url: endPoints.CREATE_EMERGENCY_CONTACT(Id),
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
@@ -138,6 +138,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
                 },
                 body: requestBody,
               });
+              
 
               if (result.error) {
                 return { error: result.error };

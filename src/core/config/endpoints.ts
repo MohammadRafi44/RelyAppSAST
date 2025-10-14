@@ -26,8 +26,8 @@ export const endPoints = {
     `/${employeeNumber}/contacts`,
   UPDATE_EMERGENCY_CONTACT: (employeeNumber: string, contactId: string) =>
     `/${employeeNumber}/contacts/${contactId}`,
-  CREATE_EMERGENCY_CONTACT: (employeeNumber: string) =>
-    `/${employeeNumber}/contacts/create`,
+  CREATE_EMERGENCY_CONTACT: (employeeId: string) =>
+    `/${employeeId}/contacts/create`,
   UPDATE_RECORD_DETAIL: (employeeId: string, documentId: string) =>
     `/${employeeId}/documents/${documentId}`,
 };
