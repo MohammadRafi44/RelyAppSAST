@@ -7,11 +7,12 @@ import { SvgProps } from 'react-native-svg';
 import navigationStrings from '@routes/routes';
 import { useGetEmployeeRecordMutation } from '@core/services/employeeService';
 import { DocumentType } from '@core/types/DocumentType';
-import { usePreviewDocumentMutation } from '../service/document_controller';
+import { useDownloadDocumentMutation, usePreviewDocumentMutation } from '../service/document_controller';
 import { showToast } from '@utils/toastService';
 // import { t } from 'i18next';
 import { useSelector } from 'react-redux';
 import { RootState } from '@core/state/root_reducer';
+import { Platform } from 'react-native';
 // import FileViewer from '@react-native-documents/viewer'
 
 type FileType = 'pdf' | 'image' | 'document' | 'unsupported';
@@ -39,6 +40,8 @@ export const useDocumentScreenLogic = () => {
     path: string;
     type: FileType;
     fileName: string;
+    recordId: string;
+    attachmentId: string;
   } | null>(null);
 
 
@@ -46,7 +49,8 @@ export const useDocumentScreenLogic = () => {
   const [warningRecords, setWarningRecords] = useState<any[]>([]);
 
   const [isLoadingWarnings, setIsLoadingWarnings] = useState(false);
-  const [isLoadingDocument, setIsLoadingDocument] = useState(false);
+  const [isLoadingDocument, setIsLoadingDocument,] = useState(false);
+  const [isDownloadingDocument, setIsDownloadingDocument,] = useState(false);
   // Get employee ID from Redux state with fallback
   const employeeIdFromState = useSelector(
     (state: RootState) => state.auth.employeeId,
@@ -68,92 +72,105 @@ export const useDocumentScreenLogic = () => {
     goBack();
   };
 
-    // Handle file download to device storage
-  const handleDownloadCurrentDocument = useCallback(async () => {
+  // Handle file download to device storage
+  const handleDownloadCurrentDocument = useCallback(async (currentDocumentDetails: any) => {
     if (!currentDocumentDetails) {
       showToast('error', 'No document to download');
       return;
     }
-
+  
     try {
-      setIsDownloadingFile(true);
-      console.log('📥 Downloading document to device:', currentDocumentDetails);
-
+      setIsDownloadingDocument(true);
+      console.log('📥 Downloading document:', currentDocumentDetails);
+  
       const result = await downloadDocumentMutation({
         documentId: currentDocumentDetails.recordId,
         attachmentId: currentDocumentDetails.attachmentId,
-        isForPreview: false, // For actual download
+        isForPreview: false,
       }).unwrap();
-
+  
       if (result?.success && result?.data) {
         const fileName = currentDocumentDetails.fileName || 'document';
         const extension = fileName.split('.').pop() || 'pdf';
-        
-        // Determine MIME type
-        let mimeType = 'application/octet-stream';
-        if (extension === 'pdf') mimeType = 'application/pdf';
-        else if (['jpg', 'jpeg'].includes(extension)) mimeType = 'image/jpeg';
-        else if (extension === 'png') mimeType = 'image/png';
-        else if (extension === 'gif') mimeType = 'image/gif';
-        else if (['doc', 'docx'].includes(extension)) mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-
+  
+        // MIME type
+        const mimeTypeMap: Record<string, string> = {
+          pdf: 'application/pdf',
+          jpg: 'image/jpeg',
+          jpeg: 'image/jpeg',
+          png: 'image/png',
+          gif: 'image/gif',
+          doc: 'application/msword',
+          docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          xls: 'application/vnd.ms-excel',
+          xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        };
+        const mimeType = mimeTypeMap[extension] || 'application/octet-stream';
+  
+        // Read base64 data
         const reader = new FileReader();
         reader.onloadend = async () => {
           try {
             const base64 = (reader.result as string).split(',')[1];
-            
+            const { fs, config } = ReactNativeBlobUtil;
+  
             if (Platform.OS === 'android') {
-              // Android - Download to Downloads folder
-              const downloadPath = `${ReactNativeBlobUtil.fs.dirs.DownloadDir}/${fileName}`;
-              
-              await ReactNativeBlobUtil.config({
+              const path = `${fs.dirs.DownloadDir}/${fileName}`;
+  
+              // ✅ Use addAndroidDownloads with the DownloadManager
+              await config({
                 fileCache: true,
+                appendExt: extension,
                 addAndroidDownloads: {
                   useDownloadManager: true,
                   notification: true,
-                  path: downloadPath,
-                  description: `Downloading ${fileName}`,
+                  title: fileName,
                   mime: mimeType,
+                  path,
+                  description: `Downloading ${fileName}`,
                   mediaScannable: true,
                 },
-              }).fs.writeFile(downloadPath, base64, 'base64');
-
-              console.log('✅ File downloaded to:', downloadPath);
-              showToast('success', `Downloaded to Downloads folder`);
+              }).fetch('POST', 'data:application/octet-stream;base64,' + base64);
+  
+              console.log('✅ File saved to:', path);
+              showToast('success', 'File downloaded to Downloads folder');
             } else {
-              // iOS - Save to Documents directory
-              const downloadPath = `${ReactNativeBlobUtil.fs.dirs.DocumentDir}/${fileName}`;
-              await ReactNativeBlobUtil.fs.writeFile(downloadPath, base64, 'base64');
-              
-              console.log('✅ File downloaded to:', downloadPath);
-              showToast('success', `Downloaded successfully`);
+              const path = `${fs.dirs.DocumentDir}/${fileName}`;
+              await fs.writeFile(path, base64, 'base64');
+              console.log('✅ File saved to:', path);
+              showToast('success', 'File downloaded successfully');
             }
-          } catch (writeError) {
-            console.error('❌ Error saving file:', writeError);
-            showToast('error', 'Failed to save file to device');
+          } catch (err) {
+            console.error('❌ Error saving file:', err);
+            showToast('error', 'Failed to save file');
           } finally {
-            setIsDownloadingFile(false);
+            setIsDownloadingDocument(false);
           }
         };
-
+  
         reader.onerror = () => {
           console.error('❌ FileReader error');
           showToast('error', 'Failed to process file');
-          setIsDownloadingFile(false);
+          setIsDownloadingDocument(false);
         };
-
+  
         reader.readAsDataURL(result.data);
       } else {
         showToast('error', 'Invalid file data received');
-        setIsDownloadingFile(false);
+        setIsDownloadingDocument(false);
       }
     } catch (error: any) {
       console.error('❌ Error downloading document:', error);
       const errorMessage = error?.data?.Message || error?.message || 'Failed to download document';
       showToast('error', errorMessage);
-      setIsDownloadingFile(false);
+      setIsDownloadingDocument(false);
     }
-  }, [currentDocumentDetails, downloadDocumentMutation]);
+  }, [downloadDocumentMutation]);
+  
+
+
+
+
   // Fetch warning records
   const fetchWarningRecords = useCallback(async () => {
     try {
@@ -267,6 +284,8 @@ export const useDocumentScreenLogic = () => {
               path,
               type: fileType,
               fileName: displayName,
+              recordId,
+              attachmentId,
             });
 
             setIsLoadingDocument(false);
@@ -369,36 +388,38 @@ export const useDocumentScreenLogic = () => {
 
 
   // Add this function for testing
-const handleTestPDF = useCallback(() => {
-  // Sample PDF URL (publicly accessible test PDF)
-  const testPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
-  
-  // Or use a local base64 PDF for offline testing
-  const samplePdfBase64 = 'JVBERi0xLjQKJeLjz9MKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL1Jlc291cmNlczw8L0ZvbnQ8PC9GMSA1IDAgUj4+Pj4vTWVkaWFCb3hbMCAwIDYxMiA3OTJdL0NvbnRlbnRzIDQgMCBSPj4KZW5kb2JqCjQgMCBvYmoKPDwvTGVuZ3RoIDQ0Pj4Kc3RyZWFtCkJUCi9GMSAxMiBUZgoxMDAgNzAwIFRkCihIZWxsbyBXb3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L1RpbWVzLVJvbWFuPj4KZW5kb2JqCjIgMCBvYmoKPDwvVHlwZS9QYWdlcy9LaWRzWzMgMCBSXS9Db3VudCAxPj4KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nL1BhZ2VzIDIgMCBSPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDI3NCAwMDAwMCBuIAowMDAwMDAwMjIzIDAwMDAwIG4gCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDEyNyAwMDAwMCBuIAowMDAwMDAwMTgxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA2L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzIzCiUlRU9G';
+  const handleTestPDF = useCallback(() => {
+    // Sample PDF URL (publicly accessible test PDF)
+    const testPdfUrl = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
 
-  setIsLoadingDocument(true);
-  warningSheetRef.current?.snapToIndex(0);
+    // Or use a local base64 PDF for offline testing
+    const samplePdfBase64 = 'JVBERi0xLjQKJeLjz9MKMyAwIG9iago8PC9UeXBlL1BhZ2UvUGFyZW50IDIgMCBSL1Jlc291cmNlczw8L0ZvbnQ8PC9GMSA1IDAgUj4+Pj4vTWVkaWFCb3hbMCAwIDYxMiA3OTJdL0NvbnRlbnRzIDQgMCBSPj4KZW5kb2JqCjQgMCBvYmoKPDwvTGVuZ3RoIDQ0Pj4Kc3RyZWFtCkJUCi9GMSAxMiBUZgoxMDAgNzAwIFRkCihIZWxsbyBXb3JsZCkgVGoKRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L1RpbWVzLVJvbWFuPj4KZW5kb2JqCjIgMCBvYmoKPDwvVHlwZS9QYWdlcy9LaWRzWzMgMCBSXS9Db3VudCAxPj4KZW5kb2JqCjEgMCBvYmoKPDwvVHlwZS9DYXRhbG9nL1BhZ2VzIDIgMCBSPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDI3NCAwMDAwMCBuIAowMDAwMDAwMjIzIDAwMDAwIG4gCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDEyNyAwMDAwMCBuIAowMDAwMDAwMTgxIDAwMDAwIG4gCnRyYWlsZXIKPDwvU2l6ZSA2L1Jvb3QgMSAwIFI+PgpzdGFydHhyZWYKMzIzCiUlRU9G';
 
-  // Create a test PDF file
-  const dirs = ReactNativeBlobUtil.fs.dirs;
-  const path = `${dirs.CacheDir}/test_sample.pdf`;
+    setIsLoadingDocument(true);
+    warningSheetRef.current?.snapToIndex(0);
 
-  ReactNativeBlobUtil.fs.writeFile(path, samplePdfBase64, 'base64')
-    .then(() => {
-      console.log('✅ Test PDF created');
-      setSelectedDocument({
-        path,
-        type: 'pdf',
-        fileName: 'Sample Test PDF',
+    // Create a test PDF file
+    const dirs = ReactNativeBlobUtil.fs.dirs;
+    const path = `${dirs.CacheDir}/test_sample.pdf`;
+
+    ReactNativeBlobUtil.fs.writeFile(path, samplePdfBase64, 'base64')
+      .then(() => {
+        console.log('✅ Test PDF created');
+        setSelectedDocument({
+          path,
+          type: 'pdf',
+          fileName: 'Sample Test PDF',
+          recordId: '1',
+          attachmentId: '123123'
+        });
+        setIsLoadingDocument(false);
+      })
+      .catch((error) => {
+        console.error('❌ Error creating test PDF:', error);
+        showToast('error', 'Failed to create test PDF');
+        setIsLoadingDocument(false);
       });
-      setIsLoadingDocument(false);
-    })
-    .catch((error) => {
-      console.error('❌ Error creating test PDF:', error);
-      showToast('error', 'Failed to create test PDF');
-      setIsLoadingDocument(false);
-    });
-}, []);
+  }, []);
 
 
 
@@ -421,8 +442,10 @@ const handleTestPDF = useCallback(() => {
     selectedDocument,
     isLoadingWarnings,
     isLoadingDocument,
+    isDownloadingDocument,
     handleWarningFilePress,
     fetchWarningRecords,
-    handleTestPDF
+    handleTestPDF,
+    handleDownloadCurrentDocument
   };
 };

@@ -22,6 +22,8 @@ import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
 import { showToast } from '@utils/toastService';
 import { DocumentViewer } from '@component/DocumentViewer';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+
 
 const ItemSeparator = ({ styles }: { styles: any }) => (
   <ThemedView style={styles.separator} overrideTheme />
@@ -46,6 +48,8 @@ export const DocumentScreen: React.FC = () => {
     isLoadingDocument,
     handleWarningFilePress,
     handleTestPDF,
+    handleDownloadCurrentDocument,
+    isDownloadingDocument,
   } = useDocumentScreenLogic();
 
 
@@ -137,27 +141,27 @@ export const DocumentScreen: React.FC = () => {
                     />
                   ))}
 
-<TouchableOpacity
-          onPress={handleTestPDF}
-          style={{
-            position: 'absolute',
-            bottom: 20,
-            right: 20,
-            backgroundColor: colors.PRIMARY,
-            width: 60,
-            height: 60,
-            borderRadius: 30,
-            justifyContent: 'center',
-            alignItems: 'center',
-            elevation: 5,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.25,
-            shadowRadius: 3.84,
-          }}
-        >
-          <Ionicons name="document-text" size={24} color="#fff" />
-        </TouchableOpacity>
+                  {/* <TouchableOpacity
+                    onPress={handleTestPDF}
+                    style={{
+                      position: 'absolute',
+                      bottom: 20,
+                      right: 20,
+                      backgroundColor: colors.PRIMARY,
+                      width: 60,
+                      height: 60,
+                      borderRadius: 30,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      elevation: 5,
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.25,
+                      shadowRadius: 3.84,
+                    }}
+                  >
+                    <Ionicons name="document-text" size={24} color="#fff" />
+                  </TouchableOpacity> */}
                 </ThemedView>
               ) : (
                 // No warnings found
@@ -167,6 +171,7 @@ export const DocumentScreen: React.FC = () => {
                   </ThemedText>
                 </View>
               )}
+              <View style={{ height: 24 }} />
             </View>
           }
         />
@@ -179,7 +184,13 @@ export const DocumentScreen: React.FC = () => {
             <ThemedText size={ETextVariant.Size_04_Weight_400} numberOfLines={1}>
               {selectedDocument?.fileName || 'Document'}
             </ThemedText>
-            <View style={{ width: 24 }} />
+            {isDownloadingDocument ? (
+              <ActivityIndicator size="small" color={colors.PRIMARY} />
+            ) : (
+              <TouchableOpacity onPress={() => handleDownloadCurrentDocument(selectedDocument)}>
+                <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
+              </TouchableOpacity>
+            )}
           </ThemedView>
 
           <ThemedView style={styles.pdfStyle} overrideTheme>

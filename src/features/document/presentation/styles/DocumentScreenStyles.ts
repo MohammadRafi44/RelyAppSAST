@@ -166,7 +166,7 @@ export const createDocumentStyles = (colors: ColorScheme) =>
       flex: 1,
       justifyContent: 'center',
       alignItems: 'center',
-      backgroundColor: colors.SURFACE,
+      // backgroundColor: colors.SURFACE,
       borderRadius: WPX(10),
       margin: WPX(16),
     },
