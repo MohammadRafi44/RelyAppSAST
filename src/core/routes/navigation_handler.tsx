@@ -38,7 +38,7 @@ export async function push(routeName: string, params?: object) {
     navigationRef.dispatch(StackActions.push(routeName, params));
   }
 }
-// make pop
+
 export async function popToScreen(routeName: string) {
   await navigationRef.isReady();
   if (navigationRef.isReady()) {
