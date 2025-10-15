@@ -1,6 +1,6 @@
 import { ThemedText } from '@component/ThemedText';
 import { useAppTheme } from '@core/hooks/useAppTheme';
-import app_fonts from '@visuals/app_fonts';
+import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -11,7 +11,7 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { _fontPX, HPX, WPX } from '../config/ui_config';
+import { HPX, WPX } from '../config/ui_config';
 
 interface ThemedButtonProps extends TouchableOpacityProps {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
@@ -139,19 +139,6 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
     }
   };
 
-  const getTextSize = () => {
-    switch (size) {
-      case 'small':
-        return _fontPX(12);
-      case 'medium':
-        return _fontPX(14);
-      case 'large':
-        return _fontPX(16);
-      default:
-        return _fontPX(14);
-    }
-  };
-
   const getButtonContent = () => {
     const textColor = disabled
       ? colors.ON_PRIMARY // White text when disabled
@@ -178,7 +165,8 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
           <ThemedText
             variant={getTextVariant()}
             customColor={textColor}
-            style={[styles.text, { fontSize: getTextSize() }, textStyle]}
+            style={[textStyle]}
+            size={ETextVariant.Size_04_Weight_500}
           >
             {loadingText || 'Loading...'}
           </ThemedText>
@@ -194,7 +182,8 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
         <ThemedText
           variant={getTextVariant()}
           customColor={textColor}
-          style={[styles.text, { fontSize: getTextSize() }, textStyle]}
+          style={[textStyle]}
+          size={ETextVariant.Size_04_Weight_500}
         >
           {text || children}
         </ThemedText>
@@ -215,10 +204,6 @@ export const ThemedButton: React.FC<ThemedButtonProps> = ({
 };
 
 const styles = StyleSheet.create({
-  text: {
-    fontFamily: app_fonts.medium,
-    textAlign: 'center',
-  },
   loadingIndicator: {
     marginRight: WPX(8),
   },

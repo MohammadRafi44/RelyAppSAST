@@ -1,6 +1,5 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { ScrollView } from 'react-native';
-
 import ScreenWrapper from '@component/ScreenWrapper';
 import { ThemedButton } from '@component/ThemedButton';
 import { ThemedText } from '@component/ThemedText';
@@ -15,11 +14,16 @@ import { useOnboardingScreenLogic } from '../../hooks/useOnboardingScreenLogic';
 import { APP_CONSTANT } from '@utils/app_constant';
 
 export const OnboardingScreen: React.FC = () => {
-  const { t, isRTL } = useAppLocalization();
+  const { t } = useAppLocalization();
   const { colors } = useAppTheme();
-  const styles = createOnboardingStyles(colors, isRTL);
-  const { handleTermsAndConditions, handlePrivacyPolicy, handleGetStarted, privacyPolicySheetRef, tcSheetRef } = useOnboardingScreenLogic();
-
+  const styles = createOnboardingStyles(colors);
+  const {
+    handleTermsAndConditions,
+    handlePrivacyPolicy,
+    handleGetStarted,
+    privacyPolicySheetRef,
+    tcSheetRef,
+  } = useOnboardingScreenLogic();
 
   return (
     <ScreenWrapper style={styles.container}>

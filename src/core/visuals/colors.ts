@@ -2,7 +2,6 @@
 export const baseColors = {
   // Primary
   PRIMARY: '#DE0090',
-  PRIMARY0: '#DE0090',
   PRIMARY10: '#84320F',
   PRIMARY20: '#84320F',
   PRIMARY30: '#471900',
@@ -131,7 +130,7 @@ export const lightColors = {
   DEEP_PURPLE_MEDIUM: '#30004F',
   DEEP_PURPLE_DARK: '#1F0033',
   SURFACE_CONTAINER_LIGHT: '#F6F0FA',
-  ON_SECONDARY_VARIANT:'#19151A99',
+  ON_SECONDARY_VARIANT: '#19151A99',
 
   // Text colors
   ON_BACKGROUND: '#1A1A1A',

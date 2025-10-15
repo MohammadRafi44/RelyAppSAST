@@ -94,10 +94,32 @@ export const transformFormDataToUpdatePayload = (
 
     const existingAttachmentId = existingAttachment.AttachmentId;
 
-    // Ensure file name has proper extension
-    let fileName = image.fileName;
-    if (!fileName.endsWith('.jpg') && !fileName.endsWith('.jpg')) {
-      fileName = fileName.endsWith('.') ? `${fileName}jpg` : `${fileName}.jpg`;
+    // Create descriptive file name based on position (front/back) and original file name
+    const position = index === 0 ? 'front' : 'back';
+    const originalFileName = image.fileName || 'document';
+
+    // Extract file extension properly
+    let fileExtension = 'jpeg'; // Default fallback
+    if (originalFileName.includes('.')) {
+      const extension = originalFileName.split('.').pop()?.toLowerCase();
+      // Normalize common image extensions
+      if (extension === 'jpeg' || extension === 'jpg') {
+        fileExtension = 'jpeg';
+      } else if (extension === 'png') {
+        fileExtension = 'png';
+      } else if (extension === 'gif') {
+        fileExtension = 'gif';
+      } else {
+        fileExtension = extension || 'jpeg';
+      }
+    }
+
+    // Build fileName with proper extension
+    let fileName = `${position}_document`;
+
+    // Only add extension if the original filename doesn't already have one
+    if (!originalFileName.includes('.')) {
+      fileName = `${fileName}.${fileExtension}`;
     }
 
     // Ensure MIME type is correct
@@ -112,7 +134,7 @@ export const transformFormDataToUpdatePayload = (
       return;
     }
 
-    // Ensure base64 is properly formatted (no data URL prefix)
+    // Ensure base64 is properly formatted (remove data URL prefix if present)
     let cleanBase64 = image.base64;
     if (cleanBase64.includes(',')) {
       cleanBase64 = cleanBase64.split(',')[1]; // Remove data:image/jpeg;base64, prefix
@@ -121,16 +143,11 @@ export const transformFormDataToUpdatePayload = (
     validAttachments.push({
       AttachmentId: existingAttachmentId, // Use existing ID from record data
       FileLength: cleanBase64.length,
-      Name: fileName,
+      Name: `${fileName}.jpeg`,
       FileContentType: mimeType,
       FileContent: cleanBase64,
     });
   });
-
-  console.log(
-    'transformFormDataToUpdatePayload - Final validAttachments:',
-    validAttachments,
-  );
 
   return {
     IssuingCountryName: formData.issuingCountry,

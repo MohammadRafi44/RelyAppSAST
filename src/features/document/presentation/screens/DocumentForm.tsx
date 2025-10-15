@@ -176,6 +176,7 @@ export const DocumentForm: React.FC = () => {
       {/* Submit Confirmation Bottom Sheet */}
       <InfoBottomSheet
         bottomSheetRef={submitSheetRef}
+        showCloseIcon={true}
         title={t('documentForm.submitTitle')}
         message={t('documentForm.submitMessage')}
         onButtonPress={handleCloseSubmitSheet}

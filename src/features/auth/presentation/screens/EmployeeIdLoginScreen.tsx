@@ -28,7 +28,6 @@ export const EmployeeIdLoginScreen: React.FC = () => {
     error,
     isLoading,
     employeeId,
-    setEmployeeId,
     openInfoSheet,
     openErrorSheet,
     handleContinue,

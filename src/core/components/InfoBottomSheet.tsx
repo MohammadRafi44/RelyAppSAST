@@ -13,12 +13,15 @@ import { ColorScheme } from '@visuals/colors';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ThemedView } from './ThemedView';
+import { CloseIcon } from '@assets/svgs';
 
 interface Props {
   bottomSheetRef: React.RefObject<BottomSheetModal>;
   title: string;
   message: string;
   onButtonPress?: () => void;
+  showCloseIcon?: boolean;
   buttonLabel?: string;
 }
 
@@ -27,12 +30,18 @@ const InfoBottomSheet: React.FC<Props> = ({
   title,
   message,
   onButtonPress,
+  showCloseIcon = false,
   buttonLabel = 'OK',
 }) => {
   const { bottom } = useSafeAreaInsets();
   const { colors } = useAppTheme();
   const { isRTL } = useAppLocalization();
   const styles = createInfoBottomSheetStyles(colors, isRTL, bottom);
+  const closeSheet = () => {
+    if (bottomSheetRef.current) {
+      bottomSheetRef.current.dismiss();
+    }
+  };
   const renderBackdrop = (props: any) => (
     <BottomSheetBackdrop
       {...props}
@@ -53,6 +62,13 @@ const InfoBottomSheet: React.FC<Props> = ({
       handleIndicatorStyle={styles.handleIndicatorStyles}
     >
       <BottomSheetView style={styles.content}>
+        {showCloseIcon && (
+          <ThemedView style={styles.header} overrideTheme>
+            <ThemedView style={styles.closeIconContainer} overrideTheme>
+              <CloseIcon color={colors.GRAY} onPress={closeSheet} />
+            </ThemedView>
+          </ThemedView>
+        )}
         <ThemedText style={styles.title} size={ETextVariant.Size_06_Weight_500}>
           {title}
         </ThemedText>
@@ -85,6 +101,15 @@ export const createInfoBottomSheetStyles = (
       padding: SPACE.VERTICAL.CONTAINER_SPACING,
       paddingBottom: SPACE.VERTICAL.CONTAINER_SPACING + bottom,
       justifyContent: 'space-between',
+    },
+    header: {
+      alignItems: 'flex-end',
+      marginBottom: SPACE.VERTICAL.CONTAINER_SPACING,
+    },
+    closeIconContainer: {
+      backgroundColor: colors.SURFACE_CONTAINER_LIGHT,
+      borderRadius: 100,
+      padding: HPX(7),
     },
     title: {
       marginBottom: HPX(12),
