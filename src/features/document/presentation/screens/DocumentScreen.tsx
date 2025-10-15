@@ -73,32 +73,32 @@ export const DocumentScreen: React.FC = () => {
           )}
           ItemSeparatorComponent={createItemSeparator(styles)}
           showsVerticalScrollIndicator={false}
-          ListHeaderComponent={
-            <TouchableOpacity
-              onPress={() => {}}
-              style={[styles.warningBox2, styles.warningBox3]}
-            >
-              <ThemedView style={styles.iconConatiner} overrideTheme>
-                <Ionicons
-                  name="warning-outline"
-                  size={24}
-                  style={styles.iconStyle}
-                />
-                <ThemedView overrideTheme>
-                  <ThemedText size={ETextVariant.Size_04_Weight_500}>
-                    {t('myDocuments.warnings.passport.title')}
-                  </ThemedText>
-                  <ThemedText
-                    style={styles.description}
-                    size={ETextVariant.Size_02_Weight_400}
-                  >
-                    {t('myDocuments.warnings.passport.subtitle')}
-                  </ThemedText>
-                </ThemedView>
-              </ThemedView>
-              <Ionicons name="chevron-forward" size={24} />
-            </TouchableOpacity>
-          }
+          // ListHeaderComponent={
+          //   <TouchableOpacity
+          //     onPress={() => {}}
+          //     style={[styles.warningBox2, styles.warningBox3]}
+          //   >
+          //     <ThemedView style={styles.iconConatiner} overrideTheme>
+          //       <Ionicons
+          //         name="warning-outline"
+          //         size={24}
+          //         style={styles.iconStyle}
+          //       />
+          //       <ThemedView overrideTheme>
+          //         <ThemedText size={ETextVariant.Size_04_Weight_500}>
+          //           {t('myDocuments.warnings.passport.title')}
+          //         </ThemedText>
+          //         <ThemedText
+          //           style={styles.description}
+          //           size={ETextVariant.Size_02_Weight_400}
+          //         >
+          //           {t('myDocuments.warnings.passport.subtitle')}
+          //         </ThemedText>
+          //       </ThemedView>
+          //     </ThemedView>
+          //     <Ionicons name="chevron-forward" size={24} />
+          //   </TouchableOpacity>
+          // }
           ListFooterComponent={
             <View>
               <ThemedText
@@ -158,12 +158,12 @@ export const DocumentScreen: React.FC = () => {
                     />
                   ))}
 
-                  <TouchableOpacity
+                  {/* <TouchableOpacity
                     onPress={handleTestPDF}
 
                   >
                     <Ionicons name="document-text" size={24} color="#fff" />
-                  </TouchableOpacity>
+                  </TouchableOpacity> */}
                 </ThemedView>
               ) : (
                 // No warnings found
