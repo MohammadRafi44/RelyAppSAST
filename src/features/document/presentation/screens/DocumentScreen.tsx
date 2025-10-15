@@ -173,50 +173,51 @@ export const DocumentScreen: React.FC = () => {
             </View>
           }
         />
-        {/* Multi-format Document Viewer in BottomSheet */}
-        <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
-          <ThemedView style={styles.warningHeader} overrideTheme>
-            <TouchableOpacity onPress={handleCloseWarningSheet}>
-              <Fontisto name={'close'} size={24} color={colors.ON_SURFACE} />
-            </TouchableOpacity>
-            <ThemedText size={ETextVariant.Size_04_Weight_400} numberOfLines={1}>
-              {selectedDocument?.fileName || 'Document'}
-            </ThemedText>
-            {isDownloadingDocument ? (
-              <ActivityIndicator size="small" color={colors.PRIMARY} />
-            ) : (
-              <TouchableOpacity onPress={() => handleDownloadCurrentDocument(selectedDocument)}>
-                <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
-              </TouchableOpacity>
-            )}
-          </ThemedView>
 
-          <ThemedView style={styles.pdfStyle} overrideTheme>
-            {isLoadingDocument ? (
-              <ThemedView style={styles.pdfPlaceholder} overrideTheme>
-                <ActivityIndicator size="large" color={colors.PRIMARY} />
-                <ThemedText style={{ marginTop: 10 }}>{t('myDocuments.warnings.loadingDocument')}</ThemedText>
-              </ThemedView>
-            ) : selectedDocument ? (
-              <DocumentViewer
-                filePath={selectedDocument.path}
-                fileType={selectedDocument.type}
-                fileName={selectedDocument.fileName}
-                onError={() => {
-                  handleCloseWarningSheet();
-                }}
-                onLoadComplete={() => {
-                  console.log('✅ Document loaded in viewer');
-                }}
-              />
-            ) : (
-              <ThemedView style={styles.pdfPlaceholder} overrideTheme>
-                <ThemedText>{t('myDocuments.warnings.noDocumentSelected')}</ThemedText>
-              </ThemedView>
-            )}
-          </ThemedView>
-        </BottomSheetModal>
       </ThemedView>
+      {/* Multi-format Document Viewer in BottomSheet */}
+      <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
+        <ThemedView style={styles.warningHeader} overrideTheme>
+          <TouchableOpacity onPress={handleCloseWarningSheet}>
+            <Fontisto name={'close'} size={24} color={colors.ON_SURFACE} />
+          </TouchableOpacity>
+          <ThemedText size={ETextVariant.Size_04_Weight_400} numberOfLines={1}>
+            {selectedDocument?.fileName || 'Document'}
+          </ThemedText>
+          {isDownloadingDocument ? (
+            <ActivityIndicator size="small" color={colors.PRIMARY} />
+          ) : (
+            <TouchableOpacity onPress={() => handleDownloadCurrentDocument(selectedDocument)}>
+              <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
+            </TouchableOpacity>
+          )}
+        </ThemedView>
+
+        <ThemedView style={styles.pdfStyle} overrideTheme>
+          {isLoadingDocument ? (
+            <ThemedView style={styles.pdfPlaceholder} overrideTheme>
+              <ActivityIndicator size="large" color={colors.PRIMARY} />
+              <ThemedText style={{ marginTop: 10 }}>{t('myDocuments.warnings.loadingDocument')}</ThemedText>
+            </ThemedView>
+          ) : selectedDocument ? (
+            <DocumentViewer
+              filePath={selectedDocument.path}
+              fileType={selectedDocument.type}
+              fileName={selectedDocument.fileName}
+              onError={() => {
+                handleCloseWarningSheet();
+              }}
+              onLoadComplete={() => {
+                console.log('✅ Document loaded in viewer');
+              }}
+            />
+          ) : (
+            <ThemedView style={styles.pdfPlaceholder} overrideTheme>
+              <ThemedText>{t('myDocuments.warnings.noDocumentSelected')}</ThemedText>
+            </ThemedView>
+          )}
+        </ThemedView>
+      </BottomSheetModal>
     </WrapperScreen>
   );
 };
