@@ -327,7 +327,19 @@
       "passport": {
         "title": "Passport upload required",
         "subtitle": "Please upload a high-quality image of your passport."
-      }
+      },
+      "loadingDocument": "...جاري تحميل المستند",
+      "noDocumentSelected": "لم يتم تحديد أي مستند",
+      "unsupportedFile": "الملفات غير مدعومة للمعاينة",
+      "noDocumentToDownload": "لا يوجد مستند للتنزيل",
+      "documentDownloadedSuccessfully": "تم تنزيل المستند بنجاح",
+      "failedToDownloadDocument": "فشل في تنزيل المستند",
+      "failedToSaveDocument": "فشل في حفظ المستند",
+      "failedToReadDocument": "فشل في قراءة بيانات المستند",
+      "invalidDocumentData": "تم استلام بيانات مستند غير صالحة",
+      "failedToLoadDocument": "فشل في تحميل المستند",
+      "downloadError": "خطأ في التنزيل",
+      "failedToCreateTestPDF": "فشل في إنشاء ملف PDF التجريبي"
     }
   },
   "emergencyContacts": {

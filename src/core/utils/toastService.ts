@@ -13,6 +13,6 @@ export const showToast = (
     text2: message,
     position: 'bottom',
     visibilityTime: 5000,
-    bottomOffset: 150,
+    bottomOffset: 100,
   });
 };
