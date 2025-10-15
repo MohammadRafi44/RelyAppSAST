@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { TouchableOpacity, Keyboard } from 'react-native';
 import {
   BottomSheetModal,
@@ -40,45 +40,51 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
   const insets = useSafeAreaInsets();
   const styles = createEmergencyContactFormSheetStyles(colors, isRTL, insets);
 
+  // Memoize initial form data to prevent unnecessary re-renders
+  const initialFormData = useMemo(() => {
+    const data = {
+      firstName: initialData?.firstName || '',
+      lastName: initialData?.lastName || '',
+      country:
+        initialData?.country ||
+        (contactType === 'UAE' ? 'United Arab Emirates' : ''),
+      countryCode:
+        initialData?.countryCode || (contactType === 'UAE' ? 'AE' : ''),
+      prefix: initialData?.prefix || (contactType === 'UAE' ? '+971' : ''),
+      mobileNumber: initialData?.mobileNumber || '',
+      relationshipStatus: initialData?.relationshipStatus || '',
+    };
+    console.log(
+      '📝 Initial form data computed:',
+      data,
+      'from initialData:',
+      initialData,
+    );
+    return data;
+  }, [initialData, contactType]);
+
   const [formData, setFormData] = useState<EmergencyContactFormData>({
-    firstName: initialData?.firstName || '',
-    lastName: initialData?.lastName || '',
-    country:
-      initialData?.country ||
-      (contactType === 'UAE' ? 'United Arab Emirates' : ''),
-    countryCode:
-      initialData?.countryCode || (contactType === 'UAE' ? 'AE' : ''),
-    prefix: initialData?.prefix || (contactType === 'UAE' ? '+971' : ''),
-    mobileNumber: initialData?.mobileNumber || '',
-    relationshipStatus: initialData?.relationshipStatus || '',
+    firstName: '',
+    lastName: '',
+    country: contactType === 'UAE' ? 'United Arab Emirates' : '',
+    countryCode: contactType === 'UAE' ? 'AE' : '',
+    prefix: contactType === 'UAE' ? '+971' : '',
+    mobileNumber: '',
+    relationshipStatus: '',
   });
 
   const [errors, setErrors] = useState<Partial<EmergencyContactFormData>>({});
+  const isInitialized = useRef(false);
 
   useEffect(() => {
-    if (initialData) {
-      setFormData({
-        firstName: initialData.firstName || '',
-        lastName: initialData.lastName || '',
-        country: initialData.country || (contactType === 'UAE' ? 'United Arab Emirates' : ''),
-        countryCode: initialData.countryCode || (contactType === 'UAE' ? 'AE' : ''),
-        prefix: initialData.prefix || (contactType === 'UAE' ? '+971' : ''),
-        mobileNumber: initialData.mobileNumber || '',
-        relationshipStatus: initialData.relationshipStatus || '',
-      });
-    } else {
-      setFormData({
-        firstName: '',
-        lastName: '',
-        country: contactType === 'UAE' ? 'United Arab Emirates' : '',
-        countryCode: contactType === 'UAE' ? 'AE' : '',
-        prefix: contactType === 'UAE' ? '+971' : '',
-        mobileNumber: '',
-        relationshipStatus: '',
-      });
+    // Always update form data when initialFormData changes, but only if not loading
+    if (!isLoading) {
+      console.log('🔄 Setting form data:', initialFormData);
+      setFormData(initialFormData);
+      isInitialized.current = true;
     }
     setErrors({});
-  }, [initialData, contactType]);
+  }, [initialFormData, isLoading]);
 
   const handleInputChange = (
     field: keyof EmergencyContactFormData,
@@ -176,6 +182,7 @@ const EmergencyContactFormSheet: React.FC<EmergencyContactFormSheetProps> = ({
     if (index === -1) {
       Keyboard.dismiss();
       setErrors({});
+      isInitialized.current = false; // Reset initialization flag when sheet is closed
     }
   };
 
