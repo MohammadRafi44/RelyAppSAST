@@ -1,4 +1,4 @@
-import { _fontPX } from '@config/ui_config';
+import { _fontPX, HPX, WPX } from '@config/ui_config';
 import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
 import { StyleSheet } from 'react-native';
@@ -61,5 +61,20 @@ export const createPolicySheetStyles = (
     },
     bulletText: {
       flex: 1,
+    },
+    loadingContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: HPX(15),
+      paddingHorizontal: WPX(16),
+      marginVertical: HPX(8),
+      marginBottom: HPX(48)
+    
+    },
+    loadingText: {
+      marginLeft: WPX(12),
+      fontSize: WPX(14),
+      color: colors.ON_SURFACE_VARIANT,
     },
   });

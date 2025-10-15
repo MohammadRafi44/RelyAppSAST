@@ -12,6 +12,7 @@ import { createOnboardingStyles } from '../styles/onboardingStyles';
 import PolicyBottomSheet from '../components/PolicyBottomSheet';
 import { ETextVariant } from '@visuals/app_fonts';
 import { useOnboardingScreenLogic } from '../../hooks/useOnboardingScreenLogic';
+import { APP_CONSTANT } from '@utils/app_constant';
 
 export const OnboardingScreen: React.FC = () => {
   const { t, isRTL } = useAppLocalization();
@@ -78,10 +79,12 @@ export const OnboardingScreen: React.FC = () => {
         <PolicyBottomSheet
           bottomSheetRef={privacyPolicySheetRef as any}
           title="Privacy Policy"
+          contentKey={APP_CONSTANT.PRIVACY_POLOICY}
         />
         <PolicyBottomSheet
           bottomSheetRef={tcSheetRef as any}
           title="Terms and Conditions"
+          contentKey={APP_CONSTANT.TERMS_AND_CONDITIONS}
         />
       </ScrollView>
     </ScreenWrapper>

@@ -100,8 +100,8 @@ export const PermissionsScreen: React.FC = () => {
         visible={showLocationSettingsDialog}
         title={t('permissions.location.requiredTitle')}
         description={`${t('permissions.location.requiredDescription')}\n\n${Platform.OS === 'ios' 
-          ? 'Go to Settings > Privacy & Security > Location Services > [App Name] and enable location access.'
-          : 'Go to Settings > Apps > [App Name] > Permissions > Location and enable location access.'
+          ? `${t('permissions.location.iosMessage')}`
+          : `${t('permissions.location.androidMessage')}`
         }`}
         buttons={[
           {
@@ -109,7 +109,7 @@ export const PermissionsScreen: React.FC = () => {
             onPress: handleCancelSettings,
           },
           {
-            text: t('permissions.location.openSettings'),
+            text: t('permissions.openSettings'),
             onPress: handleOpenSettings,
           },
         ]}

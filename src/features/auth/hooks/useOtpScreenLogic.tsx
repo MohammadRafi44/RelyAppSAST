@@ -23,7 +23,7 @@ export const useOtpScreenLogic = () => {
   const [resendSmsOtp, { isLoading: isResendingOtp }] = useResendSmsOtpMutation();
   const [getEmployeeDetails,{isLoading: isGettingEmployeeDetails, error: getEmployeeDetailsError}] = useLazyGetEmployeeDetailsQuery({ });
   // Resend countdown
-  const [seconds, setSeconds] = useState(30);
+  const [seconds, setSeconds] = useState(60);
   const [isResending, setIsResending] = useState(false);
 
   // Refs for bottom sheets
