@@ -65,7 +65,12 @@
       "title": "Allow location permissions",
       "subtitle": "This help us show you relevant tasks and streamline your workday.",
       "errorTitle": "Location Error",
-      "errorDescription": "Unable to request location permission."
+      "errorDescription": "Unable to request location permission.",
+      "requiredTitle" :"Location permission is required to proceed.",
+      "requiredDescription":"You have to manually allow the location permissions in the app.",
+       "iosMessage": "Go to Settings > Privacy & Security > Location Services > Rely App and enable location access.",
+       "androidMessage":"Go to Settings > Apps > RelyApp > Permissions > Location and enable location access."
+
     },
     "biometric": {
       "title": "Enable biometric access",
@@ -88,7 +93,7 @@
       "title": "Photo Library Permission Required",
       "message": "Please enable photo library permission in settings to select images."
     },
-    "openSettings": "Open Settings",
+    "openSettings": "Settings",
     "continue": "Continue"
   },
   "pinLogin": {
@@ -111,7 +116,9 @@
     "close": "Close",
     "tapHere": "Tap here",
     "ok": "OK",
-    "error": "Error"
+    "error": "Error",
+    "loading":"Loading"
+
   },
   "dashboard": {
     "title": "Dashboard",
