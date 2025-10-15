@@ -108,7 +108,7 @@ export const useDocumentDetailsScreenLogic = ({
   const employeeId =
     useSelector(
       (state: RootState) => state.auth.employeeDetails?.EmployeeNumber,
-    ) || 90029520; // Fallback to your employee ID
+    ) || '90029520'; // Fallback to your employee ID
 
   // Image selection hook
   const {
