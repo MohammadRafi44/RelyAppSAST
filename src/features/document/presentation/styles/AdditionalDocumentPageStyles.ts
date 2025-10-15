@@ -22,9 +22,8 @@ export const createAdditionalDocumentPageStyles = (
       flex: 1,
     },
     titleSection: {
-      marginTop: HPX(8),
+      marginTop: HPX(16),
       marginBottom: HPX(6),
-      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
     title: {
       textAlign: isRTL ? 'right' : 'left',
@@ -32,7 +31,6 @@ export const createAdditionalDocumentPageStyles = (
     },
     tipsSection: {
       marginVertical: HPX(16),
-      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
     tipsTitle: {
       textAlign: isRTL ? 'right' : 'left',
@@ -46,6 +44,7 @@ export const createAdditionalDocumentPageStyles = (
       marginVertical: HPX(4),
       opacity: 0.8,
       lineHeight: _fontPX(20),
+      color: colors.GRAY,
     },
     previewSection: {
       marginTop: HPX(6),

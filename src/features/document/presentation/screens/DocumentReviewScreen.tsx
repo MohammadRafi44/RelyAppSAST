@@ -52,7 +52,7 @@ export const DocumentReviewScreen: React.FC<DocumentReviewScreenProps> = ({
           {/* Question Section */}
           <ThemedView style={styles.questionSection} overrideTheme>
             <ThemedText
-              size={ETextVariant.Size_06_Weight_500}
+              size={ETextVariant.Size_07_Weight_500}
               variant="onSurface"
               style={styles.questionTitle}
             >
@@ -61,7 +61,7 @@ export const DocumentReviewScreen: React.FC<DocumentReviewScreenProps> = ({
             <ThemedText
               variant="onSurfaceVariant"
               style={styles.questionSubtitle}
-              size={ETextVariant.Size_05_Weight_500}
+              size={ETextVariant.Size_03_Weight_400}
             >
               {t('documentReview.subtitle')}
             </ThemedText>
@@ -73,7 +73,7 @@ export const DocumentReviewScreen: React.FC<DocumentReviewScreenProps> = ({
               <Image
                 source={{ uri: capturedImage.uri }}
                 style={styles.documentImage}
-                resizeMode="contain"
+                resizeMode="cover"
               />
             ) : (
               <ThemedView style={styles.noImageContainer} overrideTheme>

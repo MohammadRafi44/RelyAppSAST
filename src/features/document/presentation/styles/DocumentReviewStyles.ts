@@ -22,26 +22,23 @@ export const createDocumentReviewStyles = (
       flex: 1,
     },
     questionSection: {
-      marginTop: HPX(8),
+      marginTop: HPX(16),
       marginBottom: HPX(6),
-      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
     questionTitle: {
       textAlign: isRTL ? 'right' : 'left',
       marginBottom: HPX(4),
     },
     questionSubtitle: {
-      fontFamily: app_fonts.regular,
       textAlign: isRTL ? 'right' : 'left',
       opacity: 0.8,
       marginVertical: HPX(6),
+      color: colors.ON_SURFACE_VARIANT,
     },
     imageSection: {
       borderRadius: WPX(10),
-      overflow: 'hidden',
-      backgroundColor: colors.SURFACE,
-      borderWidth: 1,
-      borderColor: colors.OUTLINE,
+      backgroundColor: 'transparent',
+      marginTop: HPX(16),
     },
     documentImage: {
       width: '100%',
