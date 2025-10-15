@@ -201,7 +201,9 @@ const ProfileEditScreen: React.FC = () => {
             {/* Profile Picture Selection Bottom Sheet */}
           </ThemedView>
         </ThemedView>
-        <PictureBottomSheet
+        
+      </ScrollView>
+      <PictureBottomSheet
           bottomSheetRef={profilePictureBottomSheetRef as any}
           onCameraPress={handleCameraPress}
           onGalleryPress={handleGalleryPress}
@@ -209,7 +211,6 @@ const ProfileEditScreen: React.FC = () => {
           onDrivePress={handleDrivePress}
           isSelecting={isSelecting}
         />
-      </ScrollView>
     </WrapperScreen>
   );
 };
