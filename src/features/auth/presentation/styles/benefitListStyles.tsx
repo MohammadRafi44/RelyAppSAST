@@ -37,10 +37,8 @@ export const createBenefitListStyles = (
     text: {
       textAlign: isRTL ? 'right' : 'left',
       textAlignVertical: 'center',
-      width: '100%',
-      flex: 1,
     },
     textContainer: {
-      width: '60%',
+      width: '70%',
     },
   });

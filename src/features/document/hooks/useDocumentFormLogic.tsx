@@ -124,20 +124,20 @@ export const useDocumentFormLogic =
               recordData,
               capturedImages,
             );
-            //TODO remove this logs when we have working state
-            console.log('Updating record with payload--->>:', payload);
+            console.log('🚀 ~ useDocumentFormLogic ~ payload-->>>:', payload);
 
             const result = await _updateRecordDetail({
-              employeeId: employeeDetails?.EmployeeId?.toString() || '',
-              documentId: recordData.RecordId,
+              employeeId: Number(employeeDetails?.EmployeeId) || 90029520,
+              documentId: Number(recordData?.RecordId),
               payload,
             }).unwrap();
 
-            console.log('Record updated successfully:', result);
+            console.log('✅ Record updated successfully:', result);
             handleApiSuccess('Document updated successfully');
-            originalHandleSubmit();
+            // Open submit sheet on successful update
+            submitSheetRef.current?.present();
           } catch (error: any) {
-            console.error('Error updating record:', error?.data?.Message);
+            console.error('❌ Error updating record:', error?.data?.Message);
             // Skip handling if error was already handled globally
             if (!error?.handledGlobally) {
               handleApiError(
@@ -159,6 +159,7 @@ export const useDocumentFormLogic =
         employeeDetails,
         _updateRecordDetail,
         originalHandleSubmit,
+        submitSheetRef,
       ],
     );
 

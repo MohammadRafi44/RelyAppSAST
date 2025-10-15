@@ -105,9 +105,10 @@ export const useDocumentDetailsScreenLogic = ({
   } = useDocumentState();
 
   // Get employee ID from Redux state with fallback
-  const employeeId = useSelector(
-    (state: RootState) => state.auth.employeeDetails?.EmployeeNumber,
-  );
+  const employeeId =
+    useSelector(
+      (state: RootState) => state.auth.employeeDetails?.EmployeeNumber,
+    ) || 90029520; // Fallback to your employee ID
 
   // Image selection hook
   const {
@@ -313,7 +314,7 @@ export const useDocumentDetailsScreenLogic = ({
     async (employeeNumber: string, recordType: string) => {
       try {
         const result = await getEmployeeRecord({
-          employeeNumber: employeeNumber || '90018700',
+          employeeNumber: employeeNumber,
           recordType: recordType as DocumentType,
         }).unwrap();
 

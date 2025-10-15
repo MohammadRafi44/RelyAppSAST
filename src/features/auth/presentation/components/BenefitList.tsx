@@ -29,7 +29,12 @@ const BenefitList = () => {
               />
             </ThemedView>
             <ThemedView style={styles.textContainer} overrideTheme>
-              <ThemedText style={styles.text} size={ETextVariant.Size_03_Weight_500}>{item.text}</ThemedText>
+              <ThemedText
+                style={styles.text}
+                size={ETextVariant.Size_03_Weight_500}
+              >
+                {item.text}
+              </ThemedText>
             </ThemedView>
           </ThemedView>
         );

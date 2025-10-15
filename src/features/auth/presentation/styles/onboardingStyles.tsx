@@ -1,16 +1,9 @@
-import {
-  _scaleFontSize,
-  HPX
-} from '@config/ui_config';
+import { HPX } from '@config/ui_config';
 import { SPACE } from '@utils/designConstants';
-import app_fonts from '@visuals/app_fonts';
 import { ColorScheme } from '@visuals/colors';
 import { StyleSheet } from 'react-native';
 
-export const createOnboardingStyles = (
-  colors: ColorScheme,
-  isRTL: boolean = false,
-) =>
+export const createOnboardingStyles = (colors: ColorScheme) =>
   StyleSheet.create({
     container: {
       flex: 1,
@@ -18,6 +11,7 @@ export const createOnboardingStyles = (
     content: {
       flexGrow: 1,
       justifyContent: 'space-around',
+      paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
     },
     titleBlock: {
       alignItems: 'center',
@@ -46,7 +40,6 @@ export const createOnboardingStyles = (
       alignSelf: 'center',
       textAlign: 'center',
       marginVertical: SPACE.VERTICAL.CONTAINER_SPACING,
-      fontFamily: app_fonts.regular,
     },
     highlightedText: {
       color: colors.PRIMARY,

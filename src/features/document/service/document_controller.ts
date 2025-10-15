@@ -27,7 +27,9 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         responseHandler: async (response: Response) => {
           // Handle binary response for file downloads
           const contentType = response.headers.get('content-type');
-          const contentDisposition = response.headers.get('content-disposition');
+          const contentDisposition = response.headers.get(
+            'content-disposition',
+          );
 
           console.log('📄 Response content type:', contentType);
           console.log('📄 Content disposition:', contentDisposition);
@@ -35,7 +37,9 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           // Try to get filename from Content-Disposition header
           let originalFileName = 'document';
           if (contentDisposition) {
-            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(
+              contentDisposition,
+            );
             if (matches?.[1]) {
               originalFileName = matches[1].replace(/['"]/g, '');
             }
@@ -43,13 +47,22 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
           // Determine correct extension from content-type
           let extension = 'pdf';
-          if (contentType?.includes('wordprocessingml.document') || contentType?.includes('msword')) {
+          if (
+            contentType?.includes('wordprocessingml.document') ||
+            contentType?.includes('msword')
+          ) {
             extension = 'docx';
           } else if (contentType?.includes('ms-word')) {
             extension = 'doc';
-          } else if (contentType?.includes('spreadsheetml.sheet') || contentType?.includes('ms-excel')) {
+          } else if (
+            contentType?.includes('spreadsheetml.sheet') ||
+            contentType?.includes('ms-excel')
+          ) {
             extension = 'xlsx';
-          } else if (contentType?.includes('presentationml.presentation') || contentType?.includes('ms-powerpoint')) {
+          } else if (
+            contentType?.includes('presentationml.presentation') ||
+            contentType?.includes('ms-powerpoint')
+          ) {
             extension = 'pptx';
           } else if (contentType?.includes('image/jpeg')) {
             extension = 'jpg';
@@ -113,7 +126,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
     previewDocument: builder.mutation<
       any,
-      { documentId: string; attachmentId: string; documentType?: string; }
+      { documentId: string; attachmentId: string; documentType?: string }
     >({
       query: ({ documentId, attachmentId }) => ({
         url: endPoints.DOWNLOAD_DOCUMENT(
@@ -128,13 +141,17 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         },
         responseHandler: async (response: Response) => {
           const contentType = response.headers.get('content-type');
-          const contentDisposition = response.headers.get('content-disposition');
+          const contentDisposition = response.headers.get(
+            'content-disposition',
+          );
           const blob = await response.blob();
 
           // Try to get filename from Content-Disposition header
           let originalFileName = 'preview';
           if (contentDisposition) {
-            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(contentDisposition);
+            const matches = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/.exec(
+              contentDisposition,
+            );
             if (matches?.[1]) {
               originalFileName = matches[1].replace(/['"]/g, '');
             }
@@ -142,11 +159,17 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
           // Determine extension from content-type
           let extension = 'pdf';
-          if (contentType?.includes('wordprocessingml.document') || contentType?.includes('msword')) {
+          if (
+            contentType?.includes('wordprocessingml.document') ||
+            contentType?.includes('msword')
+          ) {
             extension = 'docx';
           } else if (contentType?.includes('ms-word')) {
             extension = 'doc';
-          } else if (contentType?.includes('spreadsheetml.sheet') || contentType?.includes('ms-excel')) {
+          } else if (
+            contentType?.includes('spreadsheetml.sheet') ||
+            contentType?.includes('ms-excel')
+          ) {
             extension = 'xlsx';
           } else if (contentType?.includes('image/jpeg')) {
             extension = 'jpg';
@@ -204,8 +227,8 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
     updateRecordDetail: builder.mutation<
       any,
       {
-        employeeId: string;
-        documentId: string;
+        employeeId: number;
+        documentId: number;
         payload: {
           IssuingCountryName: string;
           RecordType: string;
@@ -222,7 +245,15 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         };
       }
     >({
-      query: ({ employeeId, documentId, payload }) => ({
+      query: ({
+        employeeId,
+        documentId,
+        payload,
+      }: {
+        employeeId: number;
+        documentId: number;
+        payload: any;
+      }) => ({
         url: endPoints.UPDATE_RECORD_DETAIL(employeeId, documentId),
         method: 'PATCH',
         body: payload,
@@ -250,5 +281,9 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { useDownloadDocumentMutation, usePreviewDocumentMutation, useUpdateRecordDetailMutation, useCreateEmployeeRecordMutation } =
-  extendedApi;
+export const {
+  useDownloadDocumentMutation,
+  usePreviewDocumentMutation,
+  useUpdateRecordDetailMutation,
+  useCreateEmployeeRecordMutation,
+} = extendedApi;
