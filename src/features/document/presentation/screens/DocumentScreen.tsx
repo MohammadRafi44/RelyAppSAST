@@ -158,7 +158,7 @@ export const DocumentScreen: React.FC = () => {
                     />
                   ))}
 
-                  {/* <TouchableOpacity
+                  <TouchableOpacity
                     onPress={handleTestPDF}
                     style={{
                       position: 'absolute',
@@ -178,7 +178,7 @@ export const DocumentScreen: React.FC = () => {
                     }}
                   >
                     <Ionicons name="document-text" size={24} color="#fff" />
-                  </TouchableOpacity> */}
+                  </TouchableOpacity>
                 </ThemedView>
               ) : (
                 // No warnings found
