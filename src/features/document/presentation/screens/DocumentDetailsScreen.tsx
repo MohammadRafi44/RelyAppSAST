@@ -393,15 +393,7 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
             ),
           )}
         </ThemedView>
-        {/* Document Update Selection Bottom Sheet - Outside ScrollView */}
-        <PictureBottomSheet
-          bottomSheetRef={documentUpdateBottomSheetRef}
-          onCameraPress={handleCameraPress}
-          onGalleryPress={handleGalleryPress}
-          onFilesPress={handleFilesPress}
-          onDrivePress={() => null}
-          isSelecting={isSelecting}
-        />
+
         {/* Update Document Button - Fixed at Bottom */}
         <ThemedView style={styles.updateButtonContainer} overrideTheme>
           <ThemedButton
@@ -411,6 +403,15 @@ export const DocumentDetailsScreen: React.FC<DocumentDetailsScreenProps> = ({
           />
         </ThemedView>
       </ScrollView>
+      {/* Document Update Selection Bottom Sheet - Outside ScrollView */}
+      <PictureBottomSheet
+        bottomSheetRef={documentUpdateBottomSheetRef}
+        onCameraPress={handleCameraPress}
+        onGalleryPress={handleGalleryPress}
+        onFilesPress={handleFilesPress}
+        onDrivePress={() => null}
+        isSelecting={isSelecting}
+      />
     </WrapperScreen>
   );
 };
