@@ -32,6 +32,26 @@
 		<false/>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
+		<key>NSExceptionDomains</key>
+		<dict>
+		<key>a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<true/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+				<key>NSExceptionMinimumTLSVersion</key>
+				<string>TLSv1.0</string>
+				<key>NSExceptionRequiresForwardSecrecy</key>
+				<false/>
+				<key>NSExceptionAllowsArbitraryLoadsInWebContent</key>
+				<true/>
+				<key>NSExceptionAllowsArbitraryLoads</key>
+				<true/>
+				<key>NSExceptionDisableEvaluation</key>
+				<true/>
+			</dict>
+		</dict>
 	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>This app needs access to camera to take photos for various features.</string>
@@ -94,20 +114,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>NSAppTransportSecurity</key>
-		<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<false/>
-		<key>NSExceptionDomains</key>
-		<dict>
-			<key>a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</key>
-			<dict>
-			<key>NSExceptionAllowsInsecureHTTPLoads</key>
-			<true/>
-			<key>NSIncludesSubdomains</key>
-			<true/>
-			</dict>
-		</dict>
-	</dict>
 </dict>
 </plist>

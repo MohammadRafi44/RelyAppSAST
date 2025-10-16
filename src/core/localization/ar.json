@@ -13,7 +13,7 @@
     "and": "و",
     "privacyPolicy": "سياسة الخصوصية",
     "common": {
-      "loading": "جاري التحميل...",
+      "loading": "...جاري تحميل المحتوى",
       "networkError": "خطأ في الشبكة",
       "loadingFromLocalFile": "جاري التحميل من التخزين المحلي",
       "noContentAvailable": "المحتوى غير متاح"

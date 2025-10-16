@@ -8,9 +8,26 @@
         <domain includeSubdomains="true">10.0.2.2</domain>
         <!-- Metro bundler on Genymotion emulator -->
         <domain includeSubdomains="true">10.0.3.2</domain>
-        <!-- Your CMS URL -->
-        <domain includeSubdomains="true">a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
     </domain-config>
+    
+    <!-- Allow self-signed certificates for CMS -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</domain>
+        <trust-anchors>
+            <certificates src="@raw/cms_certificate"/>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </domain-config>
+    
+    <!-- Allow all certificates for development -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </debug-overrides>
     
     <!-- Default secure configuration for other domains -->
     <base-config cleartextTrafficPermitted="false">

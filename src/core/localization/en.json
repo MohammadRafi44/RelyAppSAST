@@ -13,7 +13,7 @@
     "and": "and",
     "privacyPolicy": "Privacy Policy",
     "common": {
-      "loading": "Loading...",
+      "loading": "Loading content...",
       "networkError": "Network Error",
       "loadingFromLocalFile": "Loading from local storage",
       "noContentAvailable": "Content not available"
