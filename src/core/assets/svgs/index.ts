@@ -42,8 +42,17 @@ import WarningIcon from '../svgs/WarningIcon.svg';
 import SalaryCertIcon from '../svgs/SalaryCertIcon.svg';
 import SuccessGreenIcon from '../svgs/SuccessGreenIcon.svg';
 import ErrorIcon from '../svgs/ErrorIcon.svg';
-import InfoIcon from '@assets/svgs/InfoIcon.svg';  
-
+import InfoIcon from '@assets/svgs/InfoIcon.svg';
+import PlaneIcon from '@assets/svgs/PlaneIcon.svg';
+import ClockIcon from '@assets/svgs/ClockIcon.svg';
+import CalendarIcon from '@assets/svgs/CalendarIcon.svg';
+import RefreshIcon from '@assets/svgs/RefreshIcon.svg';
+import SickLeaveIcon from '@assets/svgs/SickLeaveIcon.svg';
+import UnpaidLeaveIcon from '@assets/svgs/UnpaidLeaveIcon.svg';
+import PastLeaveIcon from '@assets/svgs/PastLeaveIcon.svg';
+import LeftIcon from '@assets/svgs/LeftIcon.svg';
+import RightIcon from '@assets/svgs/RightIcon.svg';
+import BigClockIcon from '@assets/svgs/BigClockIcon.svg';
 
 export {
   HomeIcon,
@@ -91,4 +100,14 @@ export {
   SuccessGreenIcon,
   ErrorIcon,
   InfoIcon,
+  PlaneIcon,
+  ClockIcon,
+  CalendarIcon,
+  RefreshIcon,
+  SickLeaveIcon,
+  UnpaidLeaveIcon,
+  PastLeaveIcon,
+  LeftIcon,
+  RightIcon,
+  BigClockIcon,
 };

@@ -25,4 +25,7 @@ export default {
   BOTTOM_NAVIGATOR: 'BottomNavigator',
   MY_JOB_SCREEN: 'MyJobScreen',
   SOS_SCREEN: 'SosScreen',
+  LEAVE_OVERVIEW_SCREEN: 'LeaveOverviewScreen',
+  LEAVE_CALENDAR_SCREEN: 'LeaveCalendarScreen',
+  LEAVE_DETAILS_SCREEN: 'LeaveDetailsScreen',
 };

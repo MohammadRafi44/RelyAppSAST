@@ -110,6 +110,15 @@ export const baseColors = {
   RIGHT_BOTTOM_BLOOM: '#F3A0D8',
   DEEP_PURPLE: '#30004F',
   PROGRESS_COLOR: '#2EA0B0',
+  TEAL_BLUE: '#2EA0B0',
+  LIGHT_AQUA: '#E8FBFC',
+  NEUTRAL_GRAY: '#656A70',
+  MUTED_VIOLET_GRAY: '#948D9B',
+  GOLDEN_AMBER: '#C08906',
+  DARK_AMBER: '#906A04',
+  DIVIDER_COLOR: '#EAE8ED',
+  SOFT_LAVENDER: '#EAE8ED',
+  GREEN_AMBER: '#009162',
 
   //Transparent
   TRANSPARENT: 'transparent',
@@ -134,6 +143,7 @@ export const lightColors = {
 
   // Text colors
   ON_BACKGROUND: '#1A1A1A',
+  BASE_TEXT: '#19151A',
   ON_SURFACE: '#1A1A1A',
   ON_SURFACE_VARIANT: '#5F6368',
   ON_PRIMARY: '#FFFFFF',
@@ -209,11 +219,16 @@ export const darkColors = {
   SURFACE_CONTAINER_LIGHT: '#F6F0FA',
   // Text colors
   ON_BACKGROUND: '#FFFFFF',
+  BASE_TEXT: '#FFFFFF',
   ON_SURFACE: '#FFFFFF',
   ON_SURFACE_VARIANT: '#B0B0B0',
   ON_PRIMARY: '#FFFFFF',
   ON_SECONDARY: '#FFFFFF',
   ON_SECONDARY_VARIANT: '#E0E0E0',
+  GRAY: '#625B68',
+  GRAY_MODAL: '#EFEDF2',
+  WARNING_BORDER: '#FDCB7F',
+  WARNING_BG: '#FFF6D7',
 
   // Neutral colors for dark theme
   NEUTRAL0: '#FFFFFF',

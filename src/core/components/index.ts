@@ -17,3 +17,5 @@ export { ThemeInput } from './ThemInput';
 export { default as PictureBottomSheet } from './PictureBottomSheet';
 export { default as FileItem } from './FileItem';
 export { DatePickerInput } from './DatePickerInput';
+export { RedirectionTile } from './RedirectionTile';
+export { StatusBanner } from './StatusBanner';

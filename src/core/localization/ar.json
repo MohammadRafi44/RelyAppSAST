@@ -448,6 +448,63 @@
     "submitMessage": "سنرسل لك إشعاراً عند الموافقة على جواز السفر.",
     "okButton": "موافق"
   },
+  "leave": {
+    "myLeaves": "الإجازات الخاصة بي",
+    "annualLeave": "الإجازة السنوية",
+    "daysLeft": "أيام متبقية",
+    "daysPending": "أيام معلقة",
+    "daysUsed": "أيام مستخدمة",
+    "totalDaysPerYear": "إجمالي الأيام في السنة: {{total}}",
+    "seeCalendar": "عرض التقويم",
+    "leavePendingApproval": "إجازات في انتظار الموافقة",
+    "upcomingLeave": "الإجازات القادمة",
+    "pastLeave": "الإجازات السابقة",
+    "requestNewLeave": "طلب إجازة جديدة",
+    "noPendingLeaves": "ليس لديك أي إجازات في انتظار الموافقة",
+    "noUpcomingLeaves": "ليس لديك أي إجازات قادمة",
+    "leaveTypes": {
+      "annual": "الإجازة السنوية",
+      "sick": "إجازة مرضية",
+      "unpaid": "إجازة بدون راتب",
+      "emergency": "إجازة طارئة",
+      "maternity": "إجازة أمومة",
+      "paternity": "إجازة أبوة"
+    },
+    "calendar": {
+      "title": "تقويمك",
+      "upcoming": "قادمة",
+      "pending": "معلقة"
+    },
+    "leaveDetails": "تفاصيل الإجازة",
+    "requestedOn": "تم الطلب في",
+    "start": "البداية",
+    "end": "النهاية",
+    "totalDays": "إجمالي الأيام",
+    "days": "أيام",
+    "daysLeftAfterLeave": "الأيام المتبقية بعد الإجازة",
+    "cancelRequest": "إلغاء الطلب",
+    "editRequest": "تعديل الطلب",
+    "deleteRequest": "حذف الطلب",
+    "loading": "جاري التحميل...",
+    "statusMessages": {
+      "pending": {
+        "message": "إجازتك في انتظار الموافقة",
+        "subMessage": "في انتظار مراجعة طلبك من قبل الموارد البشرية"
+      },
+      "approved": {
+        "message": "تم الموافقة على إجازتك",
+        "subMessage": "استمتع بإجازتك!"
+      },
+      "rejected": {
+        "message": "تم رفض طلب إجازتك",
+        "subMessage": "يرجى التواصل مع الموارد البشرية للمزيد من المعلومات"
+      },
+      "cancelled": {
+        "message": "تم إلغاء طلب إجازتك",
+        "subMessage": "يمكنك طلب إجازة جديدة إذا لزم الأمر"
+      }
+    }
+  },
   "globalErrors": {
     "technical": {
       "title": "نواجه مشاكل تقنية",
