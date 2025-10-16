@@ -72,7 +72,7 @@ export const AdditionalDocumentPageScreen: React.FC<
             <ThemedText
               variant="onSurface"
               style={styles.tipsTitle}
-              size={ETextVariant.Size_05_Weight_500}
+              size={ETextVariant.Size_04_Weight_500}
             >
               {t('additionalDocumentPage.tipsTitle')}
             </ThemedText>
@@ -81,21 +81,21 @@ export const AdditionalDocumentPageScreen: React.FC<
               <ThemedText
                 variant="onSurface"
                 style={styles.tipItem}
-                size={ETextVariant.Size_05_Weight_400}
+                size={ETextVariant.Size_04_Weight_400}
               >
                 • {t('additionalDocumentPage.tips.tip1')}
               </ThemedText>
               <ThemedText
                 variant="onSurface"
                 style={styles.tipItem}
-                size={ETextVariant.Size_05_Weight_400}
+                size={ETextVariant.Size_04_Weight_400}
               >
                 • {t('additionalDocumentPage.tips.tip2')}
               </ThemedText>
               <ThemedText
                 variant="onSurface"
                 style={styles.tipItem}
-                size={ETextVariant.Size_05_Weight_400}
+                size={ETextVariant.Size_04_Weight_400}
               >
                 • {t('additionalDocumentPage.tips.tip3')}
               </ThemedText>

@@ -125,7 +125,7 @@ export const transformFormDataToUpdatePayload = (
     // Ensure MIME type is correct
     let mimeType = image.mimeType;
     if (!mimeType || !mimeType.startsWith('image/')) {
-      mimeType = 'image/jpg';
+      mimeType = 'image/jpeg';
     }
 
     // Validate base64 content
@@ -144,7 +144,7 @@ export const transformFormDataToUpdatePayload = (
       AttachmentId: existingAttachmentId, // Use existing ID from record data
       FileLength: cleanBase64.length,
       Name: `${fileName}.jpeg`,
-      FileContentType: mimeType,
+      FileContentType: 'image/jpeg',
       FileContent: cleanBase64,
     });
   });

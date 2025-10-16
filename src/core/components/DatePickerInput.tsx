@@ -33,11 +33,21 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
   const styles = createDatePickerInputStyles(colors);
 
   const handleDateChange = (event: any, selectedDate?: Date) => {
-    setShowPicker(Platform.OS === 'ios');
+    if (Platform.OS === 'android') {
+      setShowPicker(false);
+    }
+
     if (selectedDate) {
-      // Format date as YYYY-MM-DD for consistency
       const formattedDate = selectedDate.toISOString().split('T')[0];
       onChange(formattedDate);
+
+      // ✅ Close picker on iOS too after selection
+      if (Platform.OS === 'ios') {
+        setShowPicker(false);
+      }
+    } else if (Platform.OS === 'ios' && event.type === 'dismissed') {
+      // ✅ Handle cancel on iOS
+      setShowPicker(false);
     }
   };
 
@@ -60,7 +70,7 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
   return (
     <ThemedView style={styles.container} overrideTheme>
       <ThemedView style={styles.inputWrapper} overrideTheme>
-        <ThemedText style={styles.label}>{label}</ThemedText>
+        {label && <ThemedText style={styles.label}>{label}</ThemedText>}
         <TouchableOpacity
           onPress={openPicker}
           disabled={disabled}
@@ -79,7 +89,6 @@ export const DatePickerInput: React.FC<DatePickerInputProps> = ({
         </TouchableOpacity>
       </ThemedView>
 
-      {/* Fixed space for error message - always rendered to prevent layout shift */}
       <ThemedView style={styles.errorContainer} overrideTheme>
         {error && <Text style={styles.errorText}>{error}</Text>}
       </ThemedView>
@@ -139,7 +148,7 @@ const createDatePickerInputStyles = (colors: any) => ({
     fontWeight: FONT.Size_04_Weight_400.fontWeight,
   },
   errorContainer: {
-    height: HPX(22), // Fixed height for error space
+    height: HPX(22),
     justifyContent: 'flex-start' as const,
     paddingTop: HPX(1),
   },

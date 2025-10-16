@@ -10,7 +10,12 @@ import {
   FileItem,
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
-import { FlatList, TouchableOpacity, View, ActivityIndicator } from 'react-native';
+import {
+  FlatList,
+  TouchableOpacity,
+  View,
+  ActivityIndicator,
+} from 'react-native';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { WarningIcon } from '@assets/svgs';
@@ -21,7 +26,6 @@ import { createDocumentStyles } from '../styles/DocumentScreenStyles';
 import { TFunction } from 'i18next';
 import { DocumentViewer } from '@component/DocumentViewer';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
 
 const ItemSeparator = ({ styles }: { styles: any }) => (
   <ThemedView style={styles.separator} overrideTheme />
@@ -50,7 +54,6 @@ export const DocumentScreen: React.FC = () => {
     isDownloadingDocument,
   } = useDocumentScreenLogic();
 
-
   return (
     <WrapperScreen>
       <ThemedView style={styles.container} overrideTheme>
@@ -72,7 +75,7 @@ export const DocumentScreen: React.FC = () => {
           showsVerticalScrollIndicator={false}
           // ListHeaderComponent={
           //   <TouchableOpacity
-          //     onPress={()=>{}}
+          //     onPress={() => {}}
           //     style={[styles.warningBox2, styles.warningBox3]}
           //   >
           //     <ThemedView style={styles.iconConatiner} overrideTheme>
@@ -122,8 +125,18 @@ export const DocumentScreen: React.FC = () => {
                       fileName={warning.fileName}
                       date={warning.generatedDate}
                       icon={WarningIcon}
-                      onPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
-                      onDownloadPress={() => handleWarningFilePress(warning.recordId, warning.attachments?.[0]?.UniqueAttchmentId)}
+                      onPress={() =>
+                        handleWarningFilePress(
+                          warning.recordId,
+                          warning.attachments?.[0]?.UniqueAttchmentId,
+                        )
+                      }
+                      onDownloadPress={() =>
+                        handleWarningFilePress(
+                          warning.recordId,
+                          warning.attachments?.[0]?.UniqueAttchmentId,
+                        )
+                      }
                       isDownloading={false}
                       disabled={false}
                       styles={{
@@ -135,28 +148,19 @@ export const DocumentScreen: React.FC = () => {
                         fileDate: styles.warningFileDate,
                         downloadButton: styles.warningDownloadButton,
                       }}
-                      downloadIcon={<Ionicons name="chevron-forward" size={20} color={colors.ON_SURFACE_VARIANT} />}
+                      downloadIcon={
+                        <Ionicons
+                          name="chevron-forward"
+                          size={20}
+                          color={colors.ON_SURFACE_VARIANT}
+                        />
+                      }
                     />
                   ))}
 
                   {/* <TouchableOpacity
                     onPress={handleTestPDF}
-                    style={{
-                      position: 'absolute',
-                      bottom: 20,
-                      right: 20,
-                      backgroundColor: colors.PRIMARY,
-                      width: 60,
-                      height: 60,
-                      borderRadius: 30,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      elevation: 5,
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 2 },
-                      shadowOpacity: 0.25,
-                      shadowRadius: 3.84,
-                    }}
+
                   >
                     <Ionicons name="document-text" size={24} color="#fff" />
                   </TouchableOpacity> */}
@@ -173,7 +177,6 @@ export const DocumentScreen: React.FC = () => {
             </View>
           }
         />
-
       </ThemedView>
       {/* Multi-format Document Viewer in BottomSheet */}
       <BottomSheetModal bottomSheetRef={warningSheetRef as any}>
@@ -187,8 +190,14 @@ export const DocumentScreen: React.FC = () => {
           {isDownloadingDocument ? (
             <ActivityIndicator size="small" color={colors.PRIMARY} />
           ) : (
-            <TouchableOpacity onPress={() => handleDownloadCurrentDocument(selectedDocument)}>
-              <AntDesign name={'download'} size={24} color={colors.ON_SURFACE} />
+            <TouchableOpacity
+              onPress={() => handleDownloadCurrentDocument(selectedDocument)}
+            >
+              <AntDesign
+                name={'download'}
+                size={24}
+                color={colors.ON_SURFACE}
+              />
             </TouchableOpacity>
           )}
         </ThemedView>
@@ -197,7 +206,9 @@ export const DocumentScreen: React.FC = () => {
           {isLoadingDocument ? (
             <ThemedView style={styles.pdfPlaceholder} overrideTheme>
               <ActivityIndicator size="large" color={colors.PRIMARY} />
-              <ThemedText style={{ marginTop: 10 }}>{t('myDocuments.warnings.loadingDocument')}</ThemedText>
+              <ThemedText style={{ marginTop: 10 }}>
+                {t('myDocuments.warnings.loadingDocument')}
+              </ThemedText>
             </ThemedView>
           ) : selectedDocument ? (
             <DocumentViewer
@@ -213,12 +224,15 @@ export const DocumentScreen: React.FC = () => {
             />
           ) : (
             <ThemedView style={styles.pdfPlaceholder} overrideTheme>
-              <ThemedText>{t('myDocuments.warnings.noDocumentSelected')}</ThemedText>
+              <ThemedText>
+                {t('myDocuments.warnings.noDocumentSelected')}
+              </ThemedText>
             </ThemedView>
           )}
+
+{/*  sample test comment*/}
         </ThemedView>
       </BottomSheetModal>
     </WrapperScreen>
   );
 };
-
