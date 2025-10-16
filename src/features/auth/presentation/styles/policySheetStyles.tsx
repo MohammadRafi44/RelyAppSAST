@@ -77,4 +77,14 @@ export const createPolicySheetStyles = (
       fontSize: WPX(14),
       color: colors.ON_SURFACE_VARIANT,
     },
+    errorContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 24,
+    },
+    errorText: {
+      color: colors.ERROR,
+      textAlign: 'center',
+    },
   });

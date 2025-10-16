@@ -5,6 +5,7 @@
     "baseUrl": ".",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
+    "resolveJsonModule": true,
     "paths": {
       "@component": ["src/core/components/index"],
       "@component/*": ["src/core/components/*"],

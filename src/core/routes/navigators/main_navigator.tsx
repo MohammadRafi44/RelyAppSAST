@@ -13,6 +13,11 @@ export default function () {
         component={Screens.DemoScreen}
         options={{ headerShown: false }}
         /> */}
+             <Stack.Screen
+        name={navigationStrings.BOTTOM_NAVIGATOR}
+        component={BottomNavigator}
+        options={{ headerShown: false }}
+      />
       <Stack.Screen
         name={navigationStrings.LEAVE_OVERVIEW_SCREEN}
         component={Screens.LeaveOverviewScreen}
@@ -28,11 +33,11 @@ export default function () {
         component={Screens.LeaveDetailsScreen}
         options={{ headerShown: false }}
       />
-      <Stack.Screen
+      {/* <Stack.Screen
         name={navigationStrings.BOTTOM_NAVIGATOR}
         component={BottomNavigator}
         options={{ headerShown: false }}
-      />
+      /> */}
       <Stack.Screen
         name={navigationStrings.PROFILE_SCREEN}
         component={Screens.ProfileScreen}
