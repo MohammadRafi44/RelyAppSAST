@@ -1,15 +1,15 @@
-import { FaqIcon } from '@assets/svgs';
 import { ThemedText, ThemedView } from '@core/components';
-import { _scaleFontSize, _scaleWidth, HPX, WPX } from '@core/config/ui_config';
+import { _scaleFontSize, _scaleWidth, HPX } from '@core/config/ui_config';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import { ColorScheme } from '@core/visuals/colors';
+import { goBack } from '@routes/navigation_handler';
 import { ETextVariant } from '@visuals/app_fonts';
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 
 interface ScreenHeaderProps {
-  onBackPress: () => void;
+  onBackPress?: () => void;
   title?: string;
 }
 
@@ -20,11 +20,18 @@ export const ScreenHeader: React.FC<ScreenHeaderProps> = ({
   const { colors } = useAppTheme();
   const { isRTL } = useAppLocalization();
   const styles = createScreenHeaderStyles(colors, isRTL);
+  const handleBackPress = () => {
+    if (onBackPress) {
+      onBackPress();
+    } else {
+      goBack();
+    }
+  };
 
   return (
     <ThemedView style={styles.outerContainer}>
       <ThemedView style={styles.container} overrideTheme>
-        <TouchableOpacity style={styles.backButton} onPress={onBackPress}>
+        <TouchableOpacity style={styles.backButton} onPress={handleBackPress}>
           <Icon
             name={isRTL ? 'arrow-forward' : 'arrow-back'}
             size={styles.backIcon.fontSize}

@@ -14,6 +14,21 @@ export default function () {
         options={{ headerShown: false }}
         /> */}
       <Stack.Screen
+        name={navigationStrings.LEAVE_OVERVIEW_SCREEN}
+        component={Screens.LeaveOverviewScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.LEAVE_CALENDAR_SCREEN}
+        component={Screens.LeaveCalendarScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.LEAVE_DETAILS_SCREEN}
+        component={Screens.LeaveDetailsScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.BOTTOM_NAVIGATOR}
         component={BottomNavigator}
         options={{ headerShown: false }}

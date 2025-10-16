@@ -66,11 +66,10 @@
       "subtitle": "This help us show you relevant tasks and streamline your workday.",
       "errorTitle": "Location Error",
       "errorDescription": "Unable to request location permission.",
-      "requiredTitle" :"Location permission is required to proceed.",
-      "requiredDescription":"You have to manually allow the location permissions in the app.",
-       "iosMessage": "Go to Settings > Privacy & Security > Location Services > Rely App and enable location access.",
-       "androidMessage":"Go to Settings > Apps > RelyApp > Permissions > Location and enable location access."
-
+      "requiredTitle": "Location permission is required to proceed.",
+      "requiredDescription": "You have to manually allow the location permissions in the app.",
+      "iosMessage": "Go to Settings > Privacy & Security > Location Services > Rely App and enable location access.",
+      "androidMessage": "Go to Settings > Apps > RelyApp > Permissions > Location and enable location access."
     },
     "biometric": {
       "title": "Enable biometric access",
@@ -117,8 +116,7 @@
     "tapHere": "Tap here",
     "ok": "OK",
     "error": "Error",
-    "loading":"Loading"
-
+    "loading": "Loading"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -460,6 +458,63 @@
     "submitTitle": "Your document data has been sent for review",
     "submitMessage": "We will send you a notification when your passport is approved.",
     "okButton": "OK"
+  },
+  "leave": {
+    "myLeaves": "My Leave",
+    "annualLeave": "Annual leave",
+    "daysLeft": "days left",
+    "daysPending": "days pending",
+    "daysUsed": "days used",
+    "totalDaysPerYear": "Total days per year: {{total}}",
+    "seeCalendar": "See calendar",
+    "leavePendingApproval": "Leave pending approval",
+    "upcomingLeave": "Upcoming leave",
+    "pastLeave": "Past leave",
+    "requestNewLeave": "Request new leave",
+    "noPendingLeaves": "You don't have any leaves pending approval",
+    "noUpcomingLeaves": "You don't have any upcoming leaves",
+    "leaveTypes": {
+      "annual": "Annual leave",
+      "sick": "Sick leave",
+      "unpaid": "Unpaid leave",
+      "emergency": "Emergency leave",
+      "maternity": "Maternity leave",
+      "paternity": "Paternity leave"
+    },
+    "calendar": {
+      "title": "Your calendar",
+      "upcoming": "Upcoming",
+      "pending": "Pending"
+    },
+    "leaveDetails": "Leave details",
+    "requestedOn": "Requested on",
+    "start": "Start",
+    "end": "End",
+    "totalDays": "Total days",
+    "days": "days",
+    "daysLeftAfterLeave": "Days left after leave",
+    "cancelRequest": "Cancel request",
+    "editRequest": "Edit request",
+    "deleteRequest": "Delete request",
+    "loading": "Loading...",
+    "statusMessages": {
+      "pending": {
+        "message": "Your leave is pending approval",
+        "subMessage": "Waiting for P&C to review your request"
+      },
+      "approved": {
+        "message": "Your leave has been approved",
+        "subMessage": "Enjoy your time off!"
+      },
+      "rejected": {
+        "message": "Your leave request has been rejected",
+        "subMessage": "Please contact HR for more information"
+      },
+      "cancelled": {
+        "message": "Your leave request has been cancelled",
+        "subMessage": "You can request a new leave if needed"
+      }
+    }
   },
   "globalErrors": {
     "technical": {

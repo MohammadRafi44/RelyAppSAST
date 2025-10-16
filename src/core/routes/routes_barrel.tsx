@@ -25,3 +25,6 @@ export {
 export { EmergencyContactsScreen } from '../../features/emergencyContacts';
 export { MyJobScreen } from '../../features/myJob';
 export { SosScreen } from '../../features/sos';
+export { LeaveOverviewScreen } from '../../features/leaveManagement';
+export { LeaveCalendarScreen } from '../../features/leaveManagement';
+export { LeaveDetailsScreen } from '../../features/leaveManagement';
