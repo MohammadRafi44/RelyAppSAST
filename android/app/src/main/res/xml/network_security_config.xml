@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Allow cleartext traffic for specific domains during development -->
+    <!-- Allow cleartext for development (Metro bundler) and your CMS -->
     <domain-config cleartextTrafficPermitted="true">
+        <!-- Metro bundler on localhost (real devices via adb reverse) -->
+        <domain includeSubdomains="true">localhost</domain>
+        <!-- Metro bundler on Android emulator -->
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <!-- Metro bundler on Genymotion emulator -->
+        <domain includeSubdomains="true">10.0.3.2</domain>
+        <!-- Your CMS URL -->
         <domain includeSubdomains="true">a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</domain>
     </domain-config>
     
