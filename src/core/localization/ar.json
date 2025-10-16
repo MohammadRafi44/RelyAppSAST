@@ -11,7 +11,13 @@
     "byGettingStarted": " ببدء الاستخدام، فإنك تقبل",
     "termsAndConditions": "الشروط والأحكام",
     "and": "و",
-    "privacyPolicy": "سياسة الخصوصية"
+    "privacyPolicy": "سياسة الخصوصية",
+    "common": {
+      "loading": "جاري التحميل...",
+      "networkError": "خطأ في الشبكة",
+      "loadingFromLocalFile": "جاري التحميل من التخزين المحلي",
+      "noContentAvailable": "المحتوى غير متاح"
+    }
   },
   "employeeId": {
     "back": "رجوع",

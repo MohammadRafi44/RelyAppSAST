@@ -11,7 +11,13 @@
     "byGettingStarted": "By getting started you are accepting ",
     "termsAndConditions": "T&Cs",
     "and": "and",
-    "privacyPolicy": "Privacy Policy"
+    "privacyPolicy": "Privacy Policy",
+    "common": {
+      "loading": "Loading...",
+      "networkError": "Network Error",
+      "loadingFromLocalFile": "Loading from local storage",
+      "noContentAvailable": "Content not available"
+    }
   },
   "employeeId": {
     "back": "Back",
