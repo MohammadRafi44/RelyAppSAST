@@ -83,7 +83,7 @@ export const OnboardingScreen: React.FC = () => {
         <PolicyBottomSheet
           bottomSheetRef={privacyPolicySheetRef as any}
           title="Privacy Policy"
-          contentKey={APP_CONSTANT.PRIVACY_POLOICY}
+          contentKey={APP_CONSTANT.PRIVACY_POLICY}
         />
         <PolicyBottomSheet
           bottomSheetRef={tcSheetRef as any}

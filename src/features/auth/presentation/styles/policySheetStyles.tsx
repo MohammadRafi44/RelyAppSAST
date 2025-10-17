@@ -34,8 +34,9 @@ export const createPolicySheetStyles = (
       textAlign: 'center',
     },
     scrollContainer: {
-      paddingBottom: SPACE.VERTICAL.CONTAINER_SPACING,
+      paddingBottom: HPX(20), // Reduced since we have spacer
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
+      paddingTop: HPX(10),
     },
     heading: {
       marginBottom: SPACE.VERTICAL.LIST_SPACING,
@@ -63,18 +64,36 @@ export const createPolicySheetStyles = (
       flex: 1,
     },
     loadingContainer: {
-      flexDirection: 'row',
+      flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
-      paddingVertical: HPX(15),
+      paddingVertical: HPX(40),
       paddingHorizontal: WPX(16),
       marginVertical: HPX(8),
-      marginBottom: HPX(48)
-    
     },
     loadingText: {
-      marginLeft: WPX(12),
+      marginTop: WPX(12),
       fontSize: WPX(14),
       color: colors.ON_SURFACE_VARIANT,
+      textAlign: 'center',
+    },
+    errorContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 24,
+    },
+    errorText: {
+      color: colors.ERROR,
+      textAlign: 'center',
+      fontSize: _fontPX(16),
+      fontWeight: '600',
+      marginBottom: SPACE.VERTICAL.LIST_SPACING,
+    },
+    errorSubtext: {
+      color: colors.ON_SURFACE_VARIANT,
+      textAlign: 'center',
+      fontSize: _fontPX(14),
+      lineHeight: 20,
     },
   });
