@@ -1,4 +1,7 @@
-import { AGFS_COMMUNICATION_API } from '@core/config/api_config';
+import {
+  AGFS_COMMUNICATION_API,
+  COMMUNICATION_OTP_API,
+} from '@core/config/api_config';
 import { endPoints } from '@core/config/endpoints';
 import {
   OtpGenerateRequest,
@@ -53,8 +56,16 @@ const extendedApi = AGFS_COMMUNICATION_API.injectEndpoints({
         };
       },
     }),
+  }),
+  overrideExisting: true,
+});
+
+export const { useGenerateOtpMutation, useVerifyOtpMutation } = extendedApi;
+
+const extendedApiForCommunication = COMMUNICATION_OTP_API.injectEndpoints({
+  endpoints: builder => ({
     resendSmsOtp: builder.mutation<ResendSmsOtpResponse, ResendSmsOtpRequest>({
-      query: async body => {
+      query: body => {
         const url = endPoints.RESEND_SMS_OTP;
         const headers = {
           'Cache-Control': 'no-cache',
@@ -64,7 +75,7 @@ const extendedApi = AGFS_COMMUNICATION_API.injectEndpoints({
           Channel: 'API',
           Source: 'MOBILEAPP',
           'Content-Type': 'application/json',
-          'application-id': await getDeviceUniqueId(),
+          'application-id': 1,
         };
 
         console.log('[Resend SMS OTP] Full URL:', url);
@@ -82,8 +93,4 @@ const extendedApi = AGFS_COMMUNICATION_API.injectEndpoints({
   overrideExisting: true,
 });
 
-export const {
-  useGenerateOtpMutation,
-  useVerifyOtpMutation,
-  useResendSmsOtpMutation,
-} = extendedApi;
+export const { useResendSmsOtpMutation } = extendedApiForCommunication;
