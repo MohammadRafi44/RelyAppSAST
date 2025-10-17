@@ -45,7 +45,11 @@ export interface OtpVerifyResponse {
 
 // Resend SMS OTP API Types
 export interface ResendSmsOtpRequest {
-  // No request body needed based on the API call
+  OtpId: string;
+  SMSConfig: {
+    Provider: string;
+    Priority: number;
+  };
 }
 
 export interface ResendSmsOtpResponse {
