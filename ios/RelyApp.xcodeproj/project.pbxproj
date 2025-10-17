@@ -12,6 +12,7 @@
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		81C64CD294A74F8CAD53D662 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E989DFBBD3D54E6499E83EB5 /* Colors.xcassets */; };
 		85ED65A914F917CF548BA25C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		924A29A02EA18474003AD629 /* cms_certificate.cer in Resources */ = {isa = PBXBuildFile; fileRef = 924A299F2EA18474003AD629 /* cms_certificate.cer */; };
 		9F8C865D25B241FD900D82A5 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E0705D63A2954959811103CC /* BootSplash.storyboard */; };
 		BE914A58F877461C880CA0C2 /* SSTArabicMedium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */; };
 		D265A08FEF4E48F9AF824369 /* SSTArabicBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6F295B339CB34DA499C9529D /* SSTArabicBold.ttf */; };
@@ -30,6 +31,7 @@
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = RelyApp/AppDelegate.swift; sourceTree = "<group>"; };
 		8105753C82C54D0DAC351ACE /* SSTArabicMedium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicMedium.ttf; path = ../src/core/assets/fonts/SSTArabicMedium.ttf; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = RelyApp/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		924A299F2EA18474003AD629 /* cms_certificate.cer */ = {isa = PBXFileReference; lastKnownFileType = text; path = cms_certificate.cer; sourceTree = "<group>"; };
 		A95BC4B17B0D4DCCBD057586 /* SSTArabicRoman.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicRoman.ttf; path = ../src/core/assets/fonts/SSTArabicRoman.ttf; sourceTree = "<group>"; };
 		BEEFFE03C745997C1511F0A7 /* libPods-RelyApp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-RelyApp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8B0B54E3EF44862BDEE59FC /* SSTArabicLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = SSTArabicLight.ttf; path = ../src/core/assets/fonts/SSTArabicLight.ttf; sourceTree = "<group>"; };
@@ -95,6 +97,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				924A299F2EA18474003AD629 /* cms_certificate.cer */,
 				13B07FAE1A68108700A75B9A /* RelyApp */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
@@ -192,6 +195,7 @@
 				F84203E64AEB4CF2A79295B0 /* SSTArabicRoman.ttf in Resources */,
 				9F8C865D25B241FD900D82A5 /* BootSplash.storyboard in Resources */,
 				81C64CD294A74F8CAD53D662 /* Colors.xcassets in Resources */,
+				924A29A02EA18474003AD629 /* cms_certificate.cer in Resources */,
 				85ED65A914F917CF548BA25C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -245,9 +249,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -262,9 +270,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-RelyApp/Pods-RelyApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

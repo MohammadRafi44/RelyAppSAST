@@ -6,15 +6,14 @@ import {
   BottomSheetBackdrop,
   BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import { createPolicySheetStyles } from '../styles/policySheetStyles';
 import { ETextVariant } from '@visuals/app_fonts';
 import { CloseIcon } from '@assets/svgs';
 import RenderHtml from 'react-native-render-html';
 import { Dimensions } from 'react-native';
-import { APP_CONSTANT } from '@utils/app_constant';
 import { ActivityIndicator } from 'react-native';
-import Toast from 'react-native-toast-message';
+import { fetch } from 'react-native-ssl-pinning';
 
 interface Props {
   bottomSheetRef: React.RefObject<BottomSheetModal>;
@@ -43,36 +42,54 @@ const PolicyBottomSheet: React.FC<Props> = ({
     setContentLoaded(false);
     
     try {
-      // Try CMS first
+      // Try CMS first with SSL pinning
       const cmsUrl = `https://a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com/wcm/connect/agfs/agfs_employeeapp/general?cmpntid=f6849d7c-da41-48fd-9619-b7c6feb0aafc&srv=cmpnt&source=library&WCM_Page.ResetAll=TRUE&CACHE=NONE&CONTENTCACHE=NONE&CONNECTORCACHE=NONE&subtype=json&CONTENTKEY=${contentKey}`;
       
-      const response = await fetch(cmsUrl);
+      console.log('Attempting SSL pinning fetch from CMS...');
+      const response = await fetch(cmsUrl, {
+        method: 'GET',
+        sslPinning: {
+          certs: ['cms_certificate'], // Certificate name without extension
+        },
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+        },
+      });
       const data = await response.json();
+      console.log('SSL pinning fetch successful');
       
       // Extract content from CMS response
       if (data && data.ContentValue) {
         setHtmlContent(data.ContentValue);
+        console.log('data loaded from cms', data.ContentValue);
       } else {
         // Fallback to showing raw JSON if structure is different
         const jsonHtml = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
         setHtmlContent(jsonHtml);
+        console.log('data loaded from cms', jsonHtml);
       }
       setContentLoaded(true);
       
     } catch (error) {
+      console.log('SSL pinning fetch failed, falling back to local file:', error);
+      
       // Fallback to local file
       try {
         const localData = require('@core/assets/tcpp.json');
         const content = localData[contentKey];
         if (content && content.ContentValue) {
           setHtmlContent(content.ContentValue);
+          console.log('data loaded from local file', content.ContentValue);
         } else {
           setHtmlContent('<p>No content available</p>');
+          console.log('No content available');
         }
         setContentLoaded(true);
       } catch (localError) {
         setHtmlContent('<p>No content available</p>');
         setContentLoaded(true);
+        console.log('data not loaded from local file', '<p>No content available</p>');
       }
     } finally {
       setIsLoading(false);

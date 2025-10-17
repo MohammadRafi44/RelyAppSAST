@@ -1,24 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
-    <!-- Allow cleartext for development (Metro bundler) and your CMS -->
+    <!-- Allow cleartext for development (Metro bundler) -->
     <domain-config cleartextTrafficPermitted="true">
-        <!-- Metro bundler on localhost (real devices via adb reverse) -->
         <domain includeSubdomains="true">localhost</domain>
-        <!-- Metro bundler on Android emulator -->
         <domain includeSubdomains="true">10.0.2.2</domain>
-        <!-- Metro bundler on Genymotion emulator -->
         <domain includeSubdomains="true">10.0.3.2</domain>
         <domain includeSubdomains="true">127.0.0.1</domain>
-    </domain-config>
-    
-    <!-- Allow self-signed certificates for CMS -->
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</domain>
-        <trust-anchors>
-            <certificates src="@raw/cms_certificate"/>
-            <certificates src="system"/>
-            <certificates src="user"/>
-        </trust-anchors>
     </domain-config>
     
     <!-- Allow all certificates for development -->
@@ -29,7 +16,7 @@
         </trust-anchors>
     </debug-overrides>
     
-    <!-- Default secure configuration for other domains -->
+    <!-- Default secure configuration -->
     <base-config cleartextTrafficPermitted="false">
         <trust-anchors>
             <certificates src="system" />

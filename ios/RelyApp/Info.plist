@@ -34,7 +34,7 @@
 		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
-		<key>a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</key>
+			<key>a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com</key>
 			<dict>
 				<key>NSExceptionAllowsInsecureHTTPLoads</key>
 				<true/>
@@ -42,14 +42,6 @@
 				<true/>
 				<key>NSExceptionMinimumTLSVersion</key>
 				<string>TLSv1.0</string>
-				<key>NSExceptionRequiresForwardSecrecy</key>
-				<false/>
-				<key>NSExceptionAllowsArbitraryLoadsInWebContent</key>
-				<true/>
-				<key>NSExceptionAllowsArbitraryLoads</key>
-				<true/>
-				<key>NSExceptionDisableEvaluation</key>
-				<true/>
 			</dict>
 		</dict>
 	</dict>
