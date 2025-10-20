@@ -19,3 +19,4 @@ export { default as FileItem } from './FileItem';
 export { DatePickerInput } from './DatePickerInput';
 export { RedirectionTile } from './RedirectionTile';
 export { StatusBanner } from './StatusBanner';
+export { default as ActionItem } from './ActionItem';

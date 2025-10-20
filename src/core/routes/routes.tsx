@@ -28,4 +28,5 @@ export default {
   LEAVE_OVERVIEW_SCREEN: 'LeaveOverviewScreen',
   LEAVE_CALENDAR_SCREEN: 'LeaveCalendarScreen',
   LEAVE_DETAILS_SCREEN: 'LeaveDetailsScreen',
+  CREATE_REQUEST_SCREEN: 'CreateRequestScreen',
 };

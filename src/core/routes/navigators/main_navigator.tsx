@@ -94,6 +94,11 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.CREATE_REQUEST_SCREEN}
+        component={Screens.CreateRequestScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.GLOBAL_ERRORS_SCREEN}
         component={Screens.GlobalErrors}
         options={{ headerShown: false }}
