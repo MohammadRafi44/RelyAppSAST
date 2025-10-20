@@ -203,11 +203,35 @@
       "leftToEnjoy": "متبقية للاستمتاع بها هذا العام"
     },
     "documents": {
-      "title": "المستندات",
-      "passport": "جواز السفر",
-      "visa-id": "التأشيرة والهوية",
-      "drivers-license": "رخصة القيادة",
-      "certificates": "الشهادات"
+      "passport": {
+        "title": "جواز السفر",
+        "subtitle": "12 شهرًا حتى انتهاء الصلاحية"
+      },
+      "emiratesId": {
+        "title": "الهوية الإماراتية",
+        "subtitle": "8 أشهر حتى انتهاء الصلاحية"
+      },
+      "visa": {
+        "title": "التأشيرة",
+        "subtitle": "16 شهرًا حتى انتهاء الصلاحية"
+      },
+      "driversLicense": {
+        "title": "رخصة القيادة",
+        "subtitle": "16 شهرًا حتى انتهاء الصلاحية"
+      },
+      "documentDownloadedSuccessfully": "تم تنزيل المستند بنجاح",
+      "failedToDownloadDocument": "فشل في تنزيل المستند",
+      "failedToSaveDocument": "فشل في حفظ المستند",
+      "loadingDocumentDetails": "جارٍ تحميل تفاصيل المستند...",
+      "pleaseWait": "يرجى الانتظار بينما نقوم بجلب مستنداتك",
+      "recordDetailsNotAvailable": "تفاصيل السجل غير متوفرة",
+      "noDocumentsAvailable": "لا توجد مستندات متاحة في الوقت الحالي",
+      "fullName": "الاسم الكامل",
+      "validFrom": "صالح من",
+      "validTo": "صالح حتى",
+      "issuingCountry": "الدولة المصدرة",
+      "placeOfBirth": "مكان الميلاد",
+      "updatedDate": "تاريخ التحديث"
     },
     "roster": {
       "title": "جدول العمل",
@@ -425,7 +449,77 @@
     "fields": {
       "passportNumber": {
         "label": "رقم جواز السفر",
-        "placeholder": "أدخل رقم جواز سفرك"
+        "placeholder": "أدخل رقم جواز سفرك",
+        "errorRequired": "رقم جواز السفر مطلوب",
+        "errorMinLength": "يجب أن يكون رقم جواز السفر 6 أحرف على الأقل",
+        "errorMaxLength": "لا يمكن أن يزيد رقم جواز السفر عن 20 حرفًا"
+      },
+      "country": {
+        "label": "البلد",
+        "placeholder": "أدخل بلدك",
+        "errorRequired": "البلد مطلوب"
+      },
+      "placeOfBirth": {
+        "label": "مكان الميلاد",
+        "placeholder": "أدخل مكان ميلادك",
+        "errorRequired": "مكان الميلاد مطلوب"
+      },
+      "issueDate": {
+        "label": "تاريخ الإصدار",
+        "placeholder": "DD/MM/YYYY",
+        "errorRequired": "تاريخ الإصدار مطلوب",
+        "errorInvalid": "يجب أن يكون تاريخ الإصدار صالحًا"
+      },
+      "expirationDate": {
+        "label": "تاريخ الانتهاء",
+        "placeholder": "DD/MM/YYYY",
+        "errorRequired": "تاريخ الانتهاء مطلوب",
+        "errorInvalid": "يجب أن يكون تاريخ الانتهاء صالحًا",
+        "errorPast": "لا يمكن أن يكون تاريخ الانتهاء في الماضي",
+        "errorAfterIssue": "يجب أن يكون تاريخ الانتهاء بعد تاريخ الإصدار"
+      },
+      "uidNumber": {
+        "label": "رقم الهوية",
+        "placeholder": "أدخل رقم الهوية",
+        "errorRequired": "رقم الهوية مطلوب",
+        "errorLength": "يجب أن يكون رقم الهوية 15 رقمًا"
+      },
+      "fileNumber": {
+        "label": "رقم الملف",
+        "placeholder": "أدخل رقم الملف",
+        "errorRequired": "رقم الملف مطلوب",
+        "errorFormat": "صيغة رقم الملف: xxx/xxxx/x/xxxxx"
+      },
+      "visaSponsor": {
+        "label": "كفيل التأشيرة",
+        "placeholder": "أدخل كفيل التأشيرة",
+        "errorRequired": "كفيل التأشيرة مطلوب"
+      },
+      "issuingEmirate": {
+        "label": "الإمارة المصدرة",
+        "placeholder": "أدخل الإمارة المصدرة",
+        "errorRequired": "الإمارة المصدرة مطلوبة"
+      },
+      "emiratesIdNumber": {
+        "label": "رقم الهوية الإماراتية",
+        "placeholder": "أدخل رقم الهوية الإماراتية",
+        "errorRequired": "رقم الهوية الإماراتية مطلوب",
+        "errorFormat": "صيغة الهوية الإماراتية: xxx-xxxx-xxxxxxx-x"
+      },
+      "iloeNumber": {
+        "label": "رقم ILOE",
+        "placeholder": "أدخل رقم ILOE",
+        "errorRequired": "رقم ILOE مطلوب"
+      },
+      "driversLicenseNumber": {
+        "label": "رقم رخصة القيادة",
+        "placeholder": "أدخل رقم الرخصة",
+        "errorRequired": "رقم الرخصة مطلوب"
+      },
+      "driversLicenseType": {
+        "label": "نوع رخصة القيادة",
+        "placeholder": "أدخل نوع الرخصة",
+        "errorRequired": "نوع الرخصة مطلوب"
       }
     },
     "button": "إرسال للمراجعة",
@@ -522,5 +616,10 @@
       "subtitle": "يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى",
       "buttonText": "إعادة المحاولة"
     }
+  },
+  "commonErrors": {
+    "minLength": "يجب أن يكون على الأقل {{min}} أحرف",
+    "maxLength": "لا يمكن أن يتجاوز {{max}} أحرف",
+    "exactLength": "يجب أن يكون بالضبط {{length}} أحرف"
   }
 }

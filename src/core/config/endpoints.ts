@@ -7,13 +7,14 @@ export const endPoints = {
   SEND_OTP: '/api/otp/send',
   //HUMAN_RESOURCES_API
   RETRIEVE_EMPLOYEE_RECORD: (employeeNumber: string, recordType: string) =>
-    `/${employeeNumber}/documents/${recordType}`,
+    `/${employeeNumber}/documents/${recordType}?&limit=5&offset=0`,
   DOWNLOAD_DOCUMENT: (
+    employeeNumber: string,
     documentId: string,
     attachmentId: string,
     isForPreview: boolean = false,
   ) =>
-    `/documents/${documentId}/download/${attachmentId}?isForPreview=${isForPreview}`,
+    `/${employeeNumber}/document/${documentId}/download/${attachmentId}?isForPreview=${isForPreview}`,
   CREATE_EMPLOYEE_RECORD: (employeeNumber: string) =>
     `/${employeeNumber}/documents`,
   GET_PROFILE_PICTURE: (employeeNumber: string) =>

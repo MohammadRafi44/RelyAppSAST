@@ -11,18 +11,33 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
   endpoints: builder => ({
     downloadDocument: builder.mutation<
       any,
-      { documentId: string; attachmentId: string; isForPreview?: boolean }
+      {
+        employeeNumber: string;
+        documentId: string;
+        attachmentId: string;
+        isForPreview?: boolean;
+        documentType: string;
+      }
     >({
-      query: ({ documentId, attachmentId, isForPreview = false }) => ({
+      query: ({
+        employeeNumber,
+        documentId,
+        attachmentId,
+        isForPreview = false,
+        documentType,
+      }) => ({
         url: endPoints.DOWNLOAD_DOCUMENT(
+          employeeNumber,
           documentId,
           attachmentId,
           isForPreview,
         ),
         method: 'GET',
         headers: {
+          'application-id': 1,
           'Cache-Control': 'no-cache',
           'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
+          RecordType: documentType,
         },
         responseHandler: async (response: Response) => {
           // Handle binary response for file downloads
@@ -126,10 +141,16 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
 
     previewDocument: builder.mutation<
       any,
-      { documentId: string; attachmentId: string; documentType?: string }
+      {
+        employeeNumber: string;
+        documentId: string;
+        attachmentId: string;
+        documentType?: string;
+      }
     >({
-      query: ({ documentId, attachmentId }) => ({
+      query: ({ employeeNumber, documentId, attachmentId }) => ({
         url: endPoints.DOWNLOAD_DOCUMENT(
+          employeeNumber,
           documentId,
           attachmentId,
           true, // always preview mode
@@ -138,6 +159,8 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         headers: {
           'Cache-Control': 'no-cache',
           'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
+          RecordType: 'DisciplinaryFinalWarningLetter',
+          'application-id': 1,
         },
         responseHandler: async (response: Response) => {
           const contentType = response.headers.get('content-type');
@@ -277,6 +300,34 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         return response;
       },
     }),
+    uploadDocumentRecord: builder.mutation<
+      any,
+      { employeeId: string; payload: any }
+    >({
+      query: ({ employeeId, payload }) => ({
+        url: endPoints.CREATE_EMPLOYEE_RECORD(employeeId),
+        method: 'POST',
+        body: payload,
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache',
+          'Ocp-Apim-Subscription-Key': 'a921c07c86994e3c8d904d32f2017ae6',
+        },
+      }),
+      transformErrorResponse: (response: any) => {
+        // Handle record creation-specific errors
+        if (response?.data?.Message) {
+          return {
+            ...response,
+            data: {
+              ...response.data,
+              Message: `Record creation failed: ${response.data.Message}`,
+            },
+          };
+        }
+        return response;
+      },
+    }),
   }),
   overrideExisting: true,
 });
@@ -286,4 +337,5 @@ export const {
   usePreviewDocumentMutation,
   useUpdateRecordDetailMutation,
   useCreateEmployeeRecordMutation,
+  useUploadDocumentRecordMutation,
 } = extendedApi;

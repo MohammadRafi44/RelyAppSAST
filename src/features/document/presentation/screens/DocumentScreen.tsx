@@ -1,6 +1,5 @@
-import { useAppLocalization, useAppTheme } from '@core/hooks';
 import React from 'react';
-
+import { useAppLocalization } from '@core/hooks';
 import {
   ThemedText,
   ThemedView,
@@ -8,6 +7,7 @@ import {
   BottomSheetModal,
   WrapperScreen,
   FileItem,
+  StatusBanner,
 } from '@component';
 import { ETextVariant } from '@visuals/app_fonts';
 import {
@@ -21,25 +21,19 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import { WarningIcon } from '@assets/svgs';
 import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
 import { SectionListBlock } from '../components';
-import { getSections } from '../components/StaticData';
-import { createDocumentStyles } from '../styles/DocumentScreenStyles';
-import { TFunction } from 'i18next';
 import { DocumentViewer } from '@component/DocumentViewer';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-
-const ItemSeparator = ({ styles }: { styles: any }) => (
-  <ThemedView style={styles.separator} overrideTheme />
-);
-
-const createItemSeparator = (styles: any) => () =>
-  <ItemSeparator styles={styles} />;
+import routes from '@routes/routes';
+import { navigate } from '@routes/navigation_handler';
+import { DocumentType } from '@core/types/DocumentType';
 
 export const DocumentScreen: React.FC = () => {
-  const { colors } = useAppTheme();
   const { t } = useAppLocalization();
-  const styles = createDocumentStyles(colors);
-  const sections = getSections(t as TFunction<'translation'>);
   const {
+    styles,
+    colors,
+    getSectionsData,
+    createItemSeparator,
     warningSheetRef,
     handleBackPress,
     handleDocumentPress,
@@ -49,17 +43,43 @@ export const DocumentScreen: React.FC = () => {
     isLoadingWarnings,
     isLoadingDocument,
     handleWarningFilePress,
-    // handleTestPDF,
     handleDownloadCurrentDocument,
     isDownloadingDocument,
   } = useDocumentScreenLogic();
 
+  const sections = getSectionsData(t as any);
+
   return (
     <WrapperScreen>
       <ThemedView style={styles.container} overrideTheme>
-        <ScreenHeader
-          title={t('myDocuments.title')}
-          onBackPress={handleBackPress}
+        <ThemedView style={styles.headerContainer} overrideTheme>
+          <ScreenHeader
+            title={t('myDocuments.title')}
+            onBackPress={handleBackPress}
+          />
+        </ThemedView>
+
+        <StatusBanner
+          title={t('myDocuments.warnings.passport.title')}
+          subtitle={t('myDocuments.warnings.passport.subtitle')}
+          backgroundColor={colors.WARNING_BG}
+          borderColor={colors.WARNING_BORDER}
+          rightIcon={
+            <Ionicons name="chevron-forward" size={24} color={colors.GRAY} />
+          }
+          icon={
+            <Ionicons
+              name="warning-outline"
+              size={24}
+              color={colors.GOLDEN_AMBER}
+            />
+          }
+          onPress={() =>
+            navigate(routes.UPLOAD_DOCUMENT, {
+              documentType: DocumentType.PASSPORT, //hardcoded for now in future we will handle this with API
+              documentAction: 'uploadDocument',
+            })
+          }
         />
         <FlatList
           data={sections}
@@ -71,34 +91,8 @@ export const DocumentScreen: React.FC = () => {
               handleDocumentPress={handleDocumentPress}
             />
           )}
-          ItemSeparatorComponent={createItemSeparator(styles)}
+          ItemSeparatorComponent={createItemSeparator()}
           showsVerticalScrollIndicator={false}
-          // ListHeaderComponent={
-          //   <TouchableOpacity
-          //     onPress={() => {}}
-          //     style={[styles.warningBox2, styles.warningBox3]}
-          //   >
-          //     <ThemedView style={styles.iconConatiner} overrideTheme>
-          //       <Ionicons
-          //         name="warning-outline"
-          //         size={24}
-          //         style={styles.iconStyle}
-          //       />
-          //       <ThemedView overrideTheme>
-          //         <ThemedText size={ETextVariant.Size_04_Weight_500}>
-          //           {t('myDocuments.warnings.passport.title')}
-          //         </ThemedText>
-          //         <ThemedText
-          //           style={styles.description}
-          //           size={ETextVariant.Size_02_Weight_400}
-          //         >
-          //           {t('myDocuments.warnings.passport.subtitle')}
-          //         </ThemedText>
-          //       </ThemedView>
-          //     </ThemedView>
-          //     <Ionicons name="chevron-forward" size={24} />
-          //   </TouchableOpacity>
-          // }
           ListFooterComponent={
             <View>
               <ThemedText
@@ -157,13 +151,6 @@ export const DocumentScreen: React.FC = () => {
                       }
                     />
                   ))}
-
-                  {/* <TouchableOpacity
-                    onPress={handleTestPDF}
-
-                  >
-                    <Ionicons name="document-text" size={24} color="#fff" />
-                  </TouchableOpacity> */}
                 </ThemedView>
               ) : (
                 // No warnings found
@@ -173,7 +160,7 @@ export const DocumentScreen: React.FC = () => {
                   </ThemedText>
                 </View>
               )}
-              <View style={{ height: 24 }} />
+              <ThemedView style={styles.separator} overrideTheme />
             </View>
           }
         />
@@ -206,7 +193,7 @@ export const DocumentScreen: React.FC = () => {
           {isLoadingDocument ? (
             <ThemedView style={styles.pdfPlaceholder} overrideTheme>
               <ActivityIndicator size="large" color={colors.PRIMARY} />
-              <ThemedText style={{ marginTop: 10 }}>
+              <ThemedText style={styles.pdfLoadingText}>
                 {t('myDocuments.warnings.loadingDocument')}
               </ThemedText>
             </ThemedView>
@@ -229,8 +216,6 @@ export const DocumentScreen: React.FC = () => {
               </ThemedText>
             </ThemedView>
           )}
-
-{/*  sample test comment*/}
         </ThemedView>
       </BottomSheetModal>
     </WrapperScreen>

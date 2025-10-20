@@ -4,7 +4,13 @@ import { useAppTheme } from '@core/hooks';
 import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
 import { FONT } from '@visuals/typography';
-import React, { useEffect, useRef, useState } from 'react';
+import React, {
+  useEffect,
+  useRef,
+  useState,
+  forwardRef,
+  useImperativeHandle,
+} from 'react';
 import { Animated, TextInput } from 'react-native';
 import { ThemedText } from './ThemedText';
 
@@ -18,93 +24,116 @@ interface FloatingLabelInputProps {
   secureTextEntry?: boolean;
   multiline?: boolean;
   numberOfLines?: number;
+  onSubmitEditing?: () => void;
+  returnKeyType?: 'done' | 'next' | 'search' | 'send';
   style?: any;
 }
 
-export const ThemeInput: React.FC<FloatingLabelInputProps> = ({
-  label,
-  value,
-  onChangeText,
-  placeholder,
-  error,
-  keyboardType = 'default',
-  secureTextEntry = false,
-  multiline = false,
-  numberOfLines = 1,
-  style,
-}) => {
-  const { colors } = useAppTheme();
-  const styles = createFloatingLabelInputStyles(colors);
+export interface ThemeInputRef {
+  focus: () => void;
+  blur: () => void;
+}
 
-  const [isFocused, setIsFocused] = useState(false);
-  const animatedValue = useRef(new Animated.Value(value ? 1 : 0)).current;
+export const ThemeInput = forwardRef<ThemeInputRef, FloatingLabelInputProps>(
+  (
+    {
+      label,
+      value,
+      onChangeText,
+      placeholder,
+      error,
+      keyboardType = 'default',
+      secureTextEntry = false,
+      multiline = false,
+      numberOfLines = 1,
+      onSubmitEditing,
+      returnKeyType = 'next',
+      style,
+    },
+    ref,
+  ) => {
+    const { colors } = useAppTheme();
+    const styles = createFloatingLabelInputStyles(colors);
 
-  useEffect(() => {
-    Animated.timing(animatedValue, {
-      toValue: isFocused || value ? 1 : 0,
-      duration: 200,
-      useNativeDriver: false,
-    }).start();
-  }, [isFocused, value, animatedValue]);
+    const [isFocused, setIsFocused] = useState(false);
+    const animatedValue = useRef(new Animated.Value(value ? 1 : 0)).current;
+    const inputRef = useRef<TextInput>(null);
 
-  const inputStyle = [
-    styles.input,
-    isFocused && styles.inputFocused,
-    error && styles.inputError,
-    multiline && styles.multilineInput,
-    style,
-  ];
+    useImperativeHandle(ref, () => ({
+      focus: () => inputRef.current?.focus(),
+      blur: () => inputRef.current?.blur(),
+    }));
 
-  const labelStyle = {
-    position: 'absolute' as const,
-    left: WPX(8),
-    top: animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: [HPX(20), HPX(6)],
-    }),
-    fontSize: animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: [
-        FONT.Size_04_Weight_400.fontSize,
-        FONT.Size_01_Weight_400.fontSize,
-      ],
-    }),
-    color: error
-      ? colors.ERROR50
-      : isFocused
-      ? colors.PRIMARY
-      : colors.ON_SURFACE_VARIANT,
-    backgroundColor: colors.BACKGROUND,
-    paddingHorizontal: WPX(8),
-    zIndex: 1,
-  };
+    useEffect(() => {
+      Animated.timing(animatedValue, {
+        toValue: isFocused || value ? 1 : 0,
+        duration: 200,
+        useNativeDriver: false,
+      }).start();
+    }, [isFocused, value, animatedValue]);
 
-  return (
-    <ThemedView style={styles.container} overrideTheme>
-      <ThemedView style={styles.inputWrapper} overrideTheme>
-        <Animated.Text style={labelStyle}>{label}</Animated.Text>
-        <TextInput
-          style={inputStyle}
-          value={value}
-          onChangeText={onChangeText}
-          placeholder={isFocused ? placeholder : ''}
-          placeholderTextColor={colors.ON_SURFACE_VARIANT}
-          keyboardType={keyboardType}
-          secureTextEntry={secureTextEntry}
-          multiline={multiline}
-          numberOfLines={numberOfLines}
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-        />
+    const inputStyle = [
+      styles.input,
+      isFocused && styles.inputFocused,
+      error && styles.inputError,
+      multiline && styles.multilineInput,
+      style,
+    ];
+
+    const labelStyle = {
+      position: 'absolute' as const,
+      left: WPX(8),
+      top: animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [HPX(20), HPX(6)],
+      }),
+      fontSize: animatedValue.interpolate({
+        inputRange: [0, 1],
+        outputRange: [
+          FONT.Size_04_Weight_400.fontSize,
+          FONT.Size_01_Weight_400.fontSize,
+        ],
+      }),
+      color: error
+        ? colors.ERROR50
+        : isFocused
+        ? colors.PRIMARY
+        : colors.ON_SURFACE_VARIANT,
+      backgroundColor: colors.BACKGROUND,
+      paddingHorizontal: WPX(8),
+      zIndex: 1,
+    };
+
+    return (
+      <ThemedView style={styles.container} overrideTheme>
+        <ThemedView style={styles.inputWrapper} overrideTheme>
+          <Animated.Text style={labelStyle}>{label}</Animated.Text>
+          <TextInput
+            ref={inputRef}
+            style={inputStyle}
+            value={value}
+            onChangeText={onChangeText}
+            placeholder={isFocused ? placeholder : ''}
+            placeholderTextColor={colors.ON_SURFACE_VARIANT}
+            keyboardType={keyboardType}
+            secureTextEntry={secureTextEntry}
+            multiline={multiline}
+            numberOfLines={numberOfLines}
+            returnKeyType={returnKeyType}
+            onSubmitEditing={onSubmitEditing}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+          />
+        </ThemedView>
+
+        {/* Fixed space for error message - always rendered to prevent layout shift */}
+        <ThemedView style={styles.errorContainer} overrideTheme>
+          {error && <ThemedText style={styles.errorText}>{error}</ThemedText>}
+        </ThemedView>
       </ThemedView>
-
-      {/* Fixed space for error message - always rendered to prevent layout shift */}
-      <ThemedView style={styles.errorContainer} overrideTheme>
-        {error && <ThemedText style={styles.errorText}>{error}</ThemedText>}
-      </ThemedView>
-    </ThemedView>
-  );
-};
+    );
+  },
+);
 
 const createFloatingLabelInputStyles = (colors: ColorScheme) => ({
   container: {
