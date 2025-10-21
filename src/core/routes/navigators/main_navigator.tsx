@@ -34,6 +34,21 @@ export default function () {
         options={{ headerShown: false }}
       />
       <Stack.Screen
+        name={navigationStrings.LEAVE_TYPE_SELECTION_SCREEN}
+        component={Screens.LeaveTypeSelectionScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.LEAVE_REQUEST_SCREEN}
+        component={Screens.LeaveRequestScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name={navigationStrings.PAST_LEAVE_SCREEN}
+        component={Screens.PastLeaveScreen}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
         name={navigationStrings.PROFILE_SCREEN}
         component={Screens.ProfileScreen}
         options={{ headerShown: false }}

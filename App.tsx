@@ -7,9 +7,11 @@ import { PersistGate } from 'redux-persist/integration/react';
 import { persistor, store } from '@core/state/store';
 import { AppContextProvider } from './src/core/contexts/AppContext';
 import './src/core/localization'; // Initialize i18n
+import './src/core/config/calendar_locale';
 import lightColors from '@visuals/colors';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import AppToast from '@component/AppToast';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 const App = () => {
   return (
@@ -18,15 +20,17 @@ const App = () => {
         <PersistGate loading={null} persistor={persistor}>
           <AppContextProvider>
             {/* Global Status Bar Configuration */}
-            <BottomSheetModalProvider>
-              <StatusBar
-                barStyle="dark-content"
-                backgroundColor={lightColors.BLACK}
-                translucent={false}
-              />
-              <Navigation />
-              <AppToast />
-            </BottomSheetModalProvider>
+            <KeyboardProvider>
+              <BottomSheetModalProvider>
+                <StatusBar
+                  barStyle="dark-content"
+                  backgroundColor={lightColors.BLACK}
+                  translucent={false}
+                />
+                <Navigation />
+                <AppToast />
+              </BottomSheetModalProvider>
+            </KeyboardProvider>
           </AppContextProvider>
         </PersistGate>
       </GestureHandlerRootView>

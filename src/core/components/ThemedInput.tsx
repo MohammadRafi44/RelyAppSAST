@@ -29,20 +29,23 @@ export interface ThemedInputRef {
 }
 
 export const ThemedInput = forwardRef<ThemedInputRef, FloatingLabelInputProps>(
-  ({
-    label,
-    value,
-    onChangeText,
-    placeholder,
-    error,
-    keyboardType = 'default',
-    secureTextEntry = false,
-    multiline = false,
-    numberOfLines = 1,
-    onSubmitEditing,
-    returnKeyType = 'next',
-    style,
-  }) => {
+  (
+    {
+      label,
+      value,
+      onChangeText,
+      placeholder,
+      error,
+      keyboardType = 'default',
+      secureTextEntry = false,
+      multiline = false,
+      numberOfLines = 1,
+      onSubmitEditing,
+      returnKeyType = 'next',
+      style,
+    },
+    ref,
+  ) => {
     const { colors } = useAppTheme();
     const styles = createFloatingLabelInputStyles(colors);
 

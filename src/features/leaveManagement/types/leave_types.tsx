@@ -4,6 +4,7 @@ export type LeaveType =
   | 'unpaid'
   | 'emergency'
   | 'maternity'
+  | 'compassionate'
   | 'paternity';
 
 export enum LeaveTypeEnum {

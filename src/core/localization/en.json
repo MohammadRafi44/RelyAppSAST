@@ -537,22 +537,78 @@
     "seeCalendar": "See calendar",
     "leavePendingApproval": "Leave pending approval",
     "upcomingLeave": "Upcoming leave",
-    "pastLeave": "Past leave",
+    "pastLeaveText": "Past leave",
     "requestNewLeave": "Request new leave",
     "noPendingLeaves": "You don't have any leaves pending approval",
     "noUpcomingLeaves": "You don't have any upcoming leaves",
     "leaveTypes": {
-      "annual": "Annual leave",
-      "sick": "Sick leave",
-      "unpaid": "Unpaid leave",
-      "emergency": "Emergency leave",
-      "maternity": "Maternity leave",
-      "paternity": "Paternity leave"
+      "annual": "Annual",
+      "sick": "Sick",
+      "unpaid": "Unpaid",
+      "emergency": "Emergency",
+      "maternity": "Maternity",
+      "paternity": "Paternity",
+      "compassionate": "Compassionate"
     },
     "calendar": {
       "title": "Your calendar",
       "upcoming": "Upcoming",
-      "pending": "Pending"
+      "pending": "Pending",
+      "notAvailable": "Not available"
+    },
+    "pastLeave": {
+      "title": "Past leave",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "totalLeaveApproved": "Total leave approved",
+      "openRequest": "Open a request",
+      "annual": "Annual",
+      "sick": "Sick",
+      "unpaid": "Unpaid",
+      "compassionate": "Compassionate",
+      "maternity": "Maternity",
+      "emptyStateMessage": "Looks like you don't have any past leaves"
+    },
+    "leaveTypeSelection": {
+      "title": "What type of leave do you want to request?",
+      "continue": "Continue",
+      "cancelRequest": "Cancel request"
+    },
+    "leaveRequest": {
+      "title": "Leave request",
+      "leaveDates": "Leave dates",
+      "whenLeaving": "When are you leaving?",
+      "whenComingBack": "When are you coming back?",
+      "attachFiles": "Attach files",
+      "requestLeave": "Request leave",
+      "cancelRequest": "Cancel request",
+      "selectDate": "Select date",
+      "upcoming": "Upcoming",
+      "pending": "Pending",
+      "notAvailable": "Not available",
+      "dateSelectionTitles": {
+        "start": "When do you want to start your {{leaveType}} leave?",
+        "end": "When do you want to end your {{leaveType}} leave?"
+      },
+      "addComments": {
+        "title": "Add comments",
+        "placeholder": "Add your comments"
+      },
+      "summary": {
+        "title": "Summary",
+        "totalDays": "Total days requested",
+        "daysLeftAfterLeave": "Days left after leave",
+        "days": "days"
+      }
+    },
+    "sick": {
+      "attach": {
+        "info": "It is mandatory to upload a medical certificate verifying your illness.",
+        "cta": "Tap to upload a file",
+        "hint": "Only JPG, PNG, PDF, DOC. 2MB size max",
+        "invalidFormat": "Supported file format(s): PNG, JPG/JPEG, GIF image or DOC/DOCX or PDF. Please select a valid file.",
+        "sizeExceeded": "File size must be maximum 2MB."
+      }
     },
     "leaveDetails": "Leave details",
     "requestedOn": "Requested on",

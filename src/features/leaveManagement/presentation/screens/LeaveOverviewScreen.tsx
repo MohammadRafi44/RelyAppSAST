@@ -187,7 +187,7 @@ const LeaveOverviewScreen: React.FC = () => {
         <RedirectionTile
           icon={<PastLeaveIcon color={colors.BASE_TEXT} />}
           iconBackgroundColor={colors.SURFACE_CONTAINER}
-          title={t('leave.pastLeave')}
+          title={t('leave.pastLeaveText')}
           onPress={handlePastLeave}
         />
 

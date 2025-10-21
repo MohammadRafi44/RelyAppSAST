@@ -108,7 +108,7 @@ const LeaveCalendarScreen: React.FC = () => {
                   selectedDayTextColor: colors.ON_PRIMARY,
                   todayTextColor: colors.PRIMARY,
                   dayTextColor: colors.BASE_TEXT,
-                  textDisabledColor: colors.NEUTRAL_GRAY,
+                  textDisabledColor: colors.MUTED_VIOLET_GRAY,
                   dotColor: colors.PRIMARY,
                   selectedDotColor: colors.ON_PRIMARY,
                   arrowColor: colors.BASE_TEXT,
@@ -125,6 +125,7 @@ const LeaveCalendarScreen: React.FC = () => {
                   textDayHeaderFontWeight: FONT.Size_04_Weight_500.fontWeight,
                   'stylesheet.calendar.header': {
                     header: styles.headerStyle,
+                    monthText: styles.monthTextStyle,
                   },
                 } as any
               }

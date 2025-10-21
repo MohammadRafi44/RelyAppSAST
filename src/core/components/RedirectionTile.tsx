@@ -13,15 +13,17 @@ import { ETextVariant } from '@core/visuals/app_fonts';
 interface RedirectionTileProps {
   icon?: React.ReactNode;
   rightIcon?: React.ReactNode;
+  rightIconPress?: () => void;
   iconBackgroundColor?: string;
   title: string;
   subtitle?: string;
-  onPress: () => void;
+  onPress?: () => void;
 }
 
 export const RedirectionTile: React.FC<RedirectionTileProps> = ({
   icon,
   rightIcon,
+  rightIconPress,
   iconBackgroundColor,
   title,
   subtitle,
@@ -36,7 +38,7 @@ export const RedirectionTile: React.FC<RedirectionTileProps> = ({
   return (
     <TouchableOpacity
       onPress={onPress}
-      activeOpacity={0.7}
+      activeOpacity={0.8}
       style={styles.container}
     >
       <ThemedView style={styles.content}>
@@ -70,7 +72,13 @@ export const RedirectionTile: React.FC<RedirectionTileProps> = ({
           )}
         </ThemedView>
 
-        {!rightIcon && <ArrowIcon color={colors.MUTED_VIOLET_GRAY} />}
+        {!rightIcon ? (
+          <ArrowIcon color={colors.MUTED_VIOLET_GRAY} />
+        ) : (
+          <TouchableOpacity onPress={rightIconPress}>
+            {rightIcon}
+          </TouchableOpacity>
+        )}
       </ThemedView>
     </TouchableOpacity>
   );

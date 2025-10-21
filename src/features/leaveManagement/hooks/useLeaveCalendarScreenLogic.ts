@@ -51,8 +51,7 @@ const useLeaveCalendarScreenLogic = () => {
   };
 
   const handleRequestNewLeave = () => {
-    // TODO: Navigate to request new leave screen
-    console.log('Navigate to request new leave');
+    navigate(routes.LEAVE_TYPE_SELECTION_SCREEN);
   };
   // Marked dates for calendar
   const markedDates = {

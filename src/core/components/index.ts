@@ -23,3 +23,4 @@ export {
   type CustomDatePickerInputRef,
 } from './CustomDatePickerInput';
 export { default as ActionItem } from './ActionItem';
+export { default as RequestTypeCard } from './RequestTypeCard';
