@@ -45,18 +45,16 @@ const useLeaveOverviewScreenLogic = () => {
   };
 
   const handleSeeCalendar = () => {
-    // TODO: Navigate to calendar screen
     navigate(routes.LEAVE_CALENDAR_SCREEN);
   };
 
   const handlePastLeave = () => {
-    // TODO: Navigate to past leave screen
-    console.log('Navigate to past leave');
+    navigate(routes.PAST_LEAVE_SCREEN);
   };
 
   const handleRequestNewLeave = () => {
-    // TODO: Navigate to request new leave screen
-    console.log('Navigate to request new leave');
+    // Navigate to leave type selection screen
+    navigate(routes.LEAVE_TYPE_SELECTION_SCREEN);
   };
 
   const handleLeaveItemPress = (leaveId: string) => {

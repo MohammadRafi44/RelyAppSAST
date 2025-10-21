@@ -2,6 +2,7 @@ import { SPACE } from '@core/utils/designConstants';
 import { ColorScheme } from '@core/visuals/colors';
 import { StyleSheet } from 'react-native';
 import { WPX, HPX } from '@core/config/ui_config';
+import { FONT } from '@visuals/typography';
 
 export const createLeaveCalendarStyles = (colors: ColorScheme) =>
   StyleSheet.create({
@@ -12,6 +13,12 @@ export const createLeaveCalendarStyles = (colors: ColorScheme) =>
       flexGrow: 1,
       paddingHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,
       paddingBottom: HPX(20),
+    },
+    monthTextStyle: {
+      fontSize: FONT.Size_04_Weight_500.fontSize,
+      fontFamily: FONT.Size_04_Weight_500.fontFamily,
+      fontWeight: FONT.Size_04_Weight_500.fontWeight,
+      color: colors.BASE_TEXT,
     },
     calendarSection: {
       marginTop: HPX(24),

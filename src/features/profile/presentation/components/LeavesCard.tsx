@@ -7,6 +7,7 @@ import { RedirectIconComp } from './RedirectIconComp';
 
 interface LeavesCardProps {
   onPress?: () => void;
+  handleRedirectIcon?: () => void;
   approvedDays?: number;
   pendingDays?: number;
   daysOffLeft?: number;
@@ -15,6 +16,7 @@ interface LeavesCardProps {
 
 export const LeavesCard: React.FC<LeavesCardProps> = ({
   onPress,
+  handleRedirectIcon,
   approvedDays = 10,
   pendingDays = 3,
   daysOffLeft = 17,
@@ -34,15 +36,13 @@ export const LeavesCard: React.FC<LeavesCardProps> = ({
         <ThemedText variant="onSurface" style={styles.cardTitle}>
           {t('profile.leaves.title', 'Leaves')}
         </ThemedText>
-        <RedirectIconComp />
+        <RedirectIconComp onPress={handleRedirectIcon} />
       </ThemedView>
 
       {/* Summary Stats */}
       <ThemedView style={styles.summaryContainer} overrideTheme>
         <ThemedView style={styles.statItem} overrideTheme>
-          <ThemedText style={styles.statNumber}>
-            {approvedDays}
-          </ThemedText>
+          <ThemedText style={styles.statNumber}>{approvedDays}</ThemedText>
           <ThemedText style={styles.statLabel}>
             {t('profile.leaves.daysApproved', 'Days approved')}
           </ThemedText>
@@ -89,8 +89,12 @@ export const LeavesCard: React.FC<LeavesCardProps> = ({
             <ThemedText variant="onSurface" style={styles.progressDescription}>
               {t('profile.leaves.youHave', { count: daysOffLeft })}
             </ThemedText>
-            <ThemedText overrideTheme style={[styles.progressDescription,styles.daysOffText]}>
-              {' '}{t('profile.leaves.daysOff', { count: daysOffLeft })}{' '}
+            <ThemedText
+              overrideTheme
+              style={[styles.progressDescription, styles.daysOffText]}
+            >
+              {' '}
+              {t('profile.leaves.daysOff', { count: daysOffLeft })}{' '}
             </ThemedText>
             <ThemedText variant="onSurface" style={styles.progressDescription}>
               {t('profile.leaves.leftToEnjoy', { count: daysOffLeft })}

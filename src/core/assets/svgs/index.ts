@@ -55,6 +55,11 @@ import RightIcon from '@assets/svgs/RightIcon.svg';
 import BigClockIcon from '@assets/svgs/BigClockIcon.svg';
 import BankDetailsIcon from '@assets/svgs/requestCenterIcons/bankDetailsIcon.svg';
 import AirplanIcon from '@assets/svgs/requestCenterIcons/airplanIcon.svg';
+import DropdownIcon from '@assets/svgs/DropdownIcon.svg';
+import CompassionateLeaveIcon from '@assets/svgs/CompassionateLeaveIcon.svg';
+import MaternityLeaveIcon from '@assets/svgs/MaternityLeaveIcon.svg';
+import TrashIcon from '@assets/svgs/TrashIcon.svg';
+import UploadIcon from '@assets/svgs/UploadIcon.svg';
 
 export {
   HomeIcon,
@@ -113,5 +118,10 @@ export {
   RightIcon,
   BigClockIcon,
   BankDetailsIcon,
-  AirplanIcon
+  AirplanIcon,
+  DropdownIcon,
+  CompassionateLeaveIcon,
+  MaternityLeaveIcon,
+  TrashIcon,
+  UploadIcon,
 };

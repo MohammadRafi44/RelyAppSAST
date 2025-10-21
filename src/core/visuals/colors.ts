@@ -112,6 +112,7 @@ export const baseColors = {
   PROGRESS_COLOR: '#2EA0B0',
   TEAL_BLUE: '#2EA0B0',
   LIGHT_AQUA: '#E8FBFC',
+  LIGHT_AQUA_2: '#93D3DA',
   NEUTRAL_GRAY: '#656A70',
   MUTED_VIOLET_GRAY: '#948D9B',
   GOLDEN_AMBER: '#C08906',
@@ -119,6 +120,8 @@ export const baseColors = {
   DIVIDER_COLOR: '#EAE8ED',
   SOFT_LAVENDER: '#EAE8ED',
   GREEN_AMBER: '#009162',
+  GREEN_AMBER_LIGHT: '#A3D6C0',
+  PASTEL_PINK: '#FFF7FF',
 
   //Transparent
   TRANSPARENT: 'transparent',

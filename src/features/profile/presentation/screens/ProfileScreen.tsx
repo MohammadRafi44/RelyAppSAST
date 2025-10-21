@@ -28,7 +28,7 @@ const ProfileScreen: React.FC = () => {
     handleJobPortalPress,
     handleFloatingActionPress,
     handleLogoutPress,
-    employeeDetails
+    employeeDetails,
   } = useProfileScreenLogic();
 
   return (
@@ -46,12 +46,16 @@ const ProfileScreen: React.FC = () => {
         <PersonalDataCard
           onPress={handlePersonalDataPress}
           name={employeeDetails?.NameInfo?.FirstName || ''}
-          role={employeeDetails?.WorkRelationshipInfo[0]?.Assignments[0]?.PositionName || ''}
+          role={
+            employeeDetails?.WorkRelationshipInfo[0]?.Assignments[0]
+              ?.PositionName || ''
+          }
         />
 
         {/* Leaves Card */}
         <LeavesCard
           onPress={handleLeavesPress}
+          handleRedirectIcon={handleLeavesPress}
           approvedDays={10}
           pendingDays={3}
           daysOffLeft={17}

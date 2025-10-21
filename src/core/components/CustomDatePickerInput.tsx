@@ -27,15 +27,18 @@ export const CustomDatePickerInput = forwardRef<
   CustomDatePickerInputRef,
   CustomDatePickerInputProps
 >(
-  ({
-    label,
-    placeholder = 'Select Date',
-    value,
-    onChange,
-    error,
-    minimumDate: _minimumDate,
-    maximumDate: _maximumDate,
-  }) => {
+  (
+    {
+      label,
+      placeholder = 'Select Date',
+      value,
+      onChange,
+      error,
+      minimumDate: _minimumDate,
+      maximumDate: _maximumDate,
+    },
+    ref,
+  ) => {
     const { colors } = useAppTheme();
     const [showPicker, setShowPicker] = useState(false);
     const styles = createCustomDatePickerInputStyles(colors);

@@ -558,22 +558,78 @@
     "seeCalendar": "عرض التقويم",
     "leavePendingApproval": "إجازات في انتظار الموافقة",
     "upcomingLeave": "الإجازات القادمة",
-    "pastLeave": "الإجازات السابقة",
+    "pastLeaveText": "الإجازات السابقة",
     "requestNewLeave": "طلب إجازة جديدة",
     "noPendingLeaves": "ليس لديك أي إجازات في انتظار الموافقة",
     "noUpcomingLeaves": "ليس لديك أي إجازات قادمة",
     "leaveTypes": {
-      "annual": "الإجازة السنوية",
-      "sick": "إجازة مرضية",
-      "unpaid": "إجازة بدون راتب",
-      "emergency": "إجازة طارئة",
-      "maternity": "إجازة أمومة",
-      "paternity": "إجازة أبوة"
+      "annual": "سنوية",
+      "sick": "مرضية",
+      "unpaid": "بدون راتب",
+      "emergency": "طارئة",
+      "maternity": "أمومة",
+      "paternity": "أبوة",
+      "compassionate": "تعاطفية"
     },
     "calendar": {
       "title": "تقويمك",
       "upcoming": "قادمة",
-      "pending": "معلقة"
+      "pending": "معلقة",
+      "notAvailable": "غير متوفر"
+    },
+    "pastLeave": {
+      "title": "الإجازات السابقة",
+      "approved": "مُوافق عليها",
+      "rejected": "مرفوضة",
+      "totalLeaveApproved": "إجمالي الإجازات المُوافق عليها",
+      "openRequest": "فتح طلب",
+      "annual": "سنوية",
+      "sick": "مرضية",
+      "unpaid": "بدون راتب",
+      "compassionate": "تعاطفية",
+      "maternity": "أمومة",
+      "emptyStateMessage": "يبدو أنه ليس لديك أي إجازات سابقة"
+    },
+    "leaveTypeSelection": {
+      "title": "ما نوع الإجازة التي تريد طلبها؟",
+      "continue": "متابعة",
+      "cancelRequest": "إلغاء الطلب"
+    },
+    "leaveRequest": {
+      "title": "طلب إجازة",
+      "leaveDates": "تواريخ الإجازة",
+      "whenLeaving": "متى ستغادر؟",
+      "whenComingBack": "متى ستعود؟",
+      "attachFiles": "إرفاق ملفات",
+      "requestLeave": "طلب إجازة",
+      "cancelRequest": "إلغاء الطلب",
+      "selectDate": "اختر التاريخ",
+      "upcoming": "قادمة",
+      "pending": "معلقة",
+      "notAvailable": "غير متاحة",
+      "dateSelectionTitles": {
+        "start": "متى تريد أن تبدأ إجازة {{leaveType}}؟",
+        "end": "متى تريد أن تنهي إجازة {{leaveType}}؟"
+      },
+      "addComments": {
+        "title": "إضافة تعليقات",
+        "placeholder": "أضف تعليقاتك"
+      },
+      "summary": {
+        "title": "ملخص",
+        "totalDays": "إجمالي الأيام المطلوبة",
+        "daysLeftAfterLeave": "الأيام المتبقية بعد الإجازة",
+        "days": "أيام"
+      }
+    },
+    "sick": {
+      "attach": {
+        "info": "من الإلزامي رفع شهادة طبية تثبت مرضك.",
+        "cta": "اضغط لرفع ملف",
+        "hint": "فقط JPG, PNG, PDF, DOC. الحد الأقصى 2MB",
+        "invalidFormat": "الصيغ المدعومة: PNG أو JPG/JPEG أو GIF أو DOC/DOCX أو PDF. يرجى اختيار ملف صالح.",
+        "sizeExceeded": "يجب ألا يتجاوز حجم الملف 2MB."
+      }
     },
     "leaveDetails": "تفاصيل الإجازة",
     "requestedOn": "تم الطلب في",
