@@ -24,12 +24,13 @@ import { DocumentViewer } from '@component/DocumentViewer';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { createRequestScreenStyles } from '../styles/CreateRequestScreenStyles';
 import { useCreateRequestScreenLogic } from '../../hooks/useCreateRequestScreenLogic';
-
+import { SectionListBlock } from '../../../document/presentation/components/SectionListBlock';
+import { getCategories } from '../components/CategoryData';
 export const CreateRequestScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useAppLocalization();
   const styles = createRequestScreenStyles(colors);
-  // const sections = getSections(t as TFunction<'translation'>);
+  const sections = getCategories(t as TFunction<'translation'>);
   const {
     handleBackPress,
     // handleDocumentPress,
@@ -41,10 +42,22 @@ export const CreateRequestScreen: React.FC = () => {
     <WrapperScreen>
       <ThemedView style={styles.container} overrideTheme>
         <ScreenHeader
-          title={t('myDocuments.title')}
+          title={t('requestCenter.title')}
           onBackPress={handleBackPress}
         />
-      
+        {/* <FlatList
+          data={sections}
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <SectionListBlock
+              // title={item.title}
+              data={item.data}
+              handleDocumentPress={()=>{}}
+            />
+          )}
+          ItemSeparatorComponent={()=><ThemedView style={styles.separator} overrideTheme />}
+          showsVerticalScrollIndicator={false}
+          /> */}
       </ThemedView>
     
     </WrapperScreen>

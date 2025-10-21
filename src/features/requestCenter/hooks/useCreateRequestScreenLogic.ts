@@ -15,6 +15,6 @@ export const useCreateRequestScreenLogic = () => {
 
       return {
         handleBackPress,
-        isLoadingDocument
+        isLoadingDocument,
       }
 }

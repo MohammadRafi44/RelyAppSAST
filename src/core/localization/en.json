@@ -533,5 +533,12 @@
       "subtitle": "Please check your internet connection and try again",
       "buttonText": "Retry"
     }
+  },
+  "requestCenter": {
+    "title": "Request Center",
+    "subtitle": "Request Center",
+    "openNewRequest": "Open new request",
+    "whatIsYourRequestAbout": "What is your request about?",
+    "areYouSureYouWantToResign": "Are you sure you want to resign?"
   }
 }

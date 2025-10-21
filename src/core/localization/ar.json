@@ -522,5 +522,12 @@
       "subtitle": "يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى",
       "buttonText": "إعادة المحاولة"
     }
+  },
+  "requestCenter": {
+    "title": "مركز الطلبات",
+    "subtitle": "مركز الطلبات",
+    "openNewRequest": "فتح طلب جديد",
+    "whatIsYourRequestAbout": "ما هي طلبك؟",
+    "areYouSureYouWantToResign": "هل أنت متأكد من أنك تريد الاشتراك؟"
   }
 }
