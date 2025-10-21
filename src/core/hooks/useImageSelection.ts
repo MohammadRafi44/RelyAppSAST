@@ -27,9 +27,12 @@ interface UseImageSelectionReturn {
   selectFromFiles: () => Promise<void>;
   selectFromDrive: () => Promise<void>;
   clearSelectedImage: () => void;
+  fileTypes?: string[];
 }
 
-export const useImageSelection = (): UseImageSelectionReturn => {
+export const useImageSelection = (
+  fileTypes: string[] = [types.images],
+): UseImageSelectionReturn => {
   const [selectedImage, setSelectedImage] =
     useState<ImageSelectionResult | null>(null);
   const [isSelecting, setIsSelecting] = useState(false);
@@ -254,7 +257,7 @@ export const useImageSelection = (): UseImageSelectionReturn => {
       setIsSelecting(true);
 
       const options = {
-        type: [types.images], // Only allow image files
+        type: fileTypes,
         allowMultiSelection: false,
         copyTo: 'cachesDirectory', // Copy file to app's cache directory
       };
@@ -263,7 +266,17 @@ export const useImageSelection = (): UseImageSelectionReturn => {
 
       if (result && result.length > 0) {
         const file = result[0];
+        const isImage = file.type?.startsWith('image/');
+        const isPDF = file.type === 'application/pdf';
 
+        if (!isImage && !isPDF) {
+          handleApiError(
+            { message: 'Unsupported file type' },
+            'Only images (JPG, PNG) and PDF files are allowed.',
+          );
+          setIsSelecting(false);
+          return;
+        }
         // Convert file to base64
         try {
           const response = await fetch(file.uri);

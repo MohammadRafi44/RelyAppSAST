@@ -7,6 +7,7 @@ import { useDocumentReviewScreenLogic } from '../../hooks';
 import { ETextVariant } from '@visuals/app_fonts';
 import { _fontPX } from '@config/ui_config';
 import { useAppLocalization } from '@core/hooks';
+import Pdf from 'react-native-pdf';
 
 interface DocumentReviewScreenProps {
   route?: {
@@ -16,6 +17,7 @@ interface DocumentReviewScreenProps {
         name?: string;
         type?: string;
         size?: number;
+        base64?: string;
       };
       documentType?: string;
       onConfirm?: (image: any) => void;
@@ -37,6 +39,15 @@ export const DocumentReviewScreen: React.FC<DocumentReviewScreenProps> = ({
     handleRetakePress,
     isProcessing,
   } = useDocumentReviewScreenLogic({ route });
+  const isPDF = capturedImage?.type === 'application/pdf';
+
+  // Construct PDF source (supports both base64 and URI)
+  const pdfSource =
+    capturedImage?.base64 && isPDF
+      ? { uri: `data:application/pdf;base64,${capturedImage.base64}` }
+      : capturedImage?.uri
+      ? { uri: capturedImage.uri }
+      : undefined;
 
   return (
     <WrapperScreen>
@@ -67,9 +78,16 @@ export const DocumentReviewScreen: React.FC<DocumentReviewScreenProps> = ({
             </ThemedText>
           </ThemedView>
 
-          {/* Document Image Section */}
+          {/* Document Preview Section */}
           <ThemedView style={styles.imageSection} overrideTheme>
-            {capturedImage?.uri ? (
+            {isPDF && pdfSource ? (
+              <Pdf
+                source={pdfSource}
+                style={styles.pdfViewer}
+                trustAllCerts={false}
+                onError={error => console.log('PDF error:', error)}
+              />
+            ) : capturedImage?.uri ? (
               <Image
                 source={{ uri: capturedImage.uri }}
                 style={styles.documentImage}

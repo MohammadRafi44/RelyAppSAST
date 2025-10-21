@@ -17,6 +17,7 @@ import {
   getFileSizeInMB,
   CapturedImage,
 } from '../utils/recordUtils';
+import { types } from '@react-native-documents/picker';
 interface AdditionalDocumentPageScreenLogicProps {
   route?: {
     params?: {
@@ -72,6 +73,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
   );
 
   const onFinishUpload = route?.params?.onFinishUpload;
+  const fileTypes: string[] = [types.images, types.pdf];
 
   const {
     selectedImage,
@@ -80,7 +82,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
     selectFromGallery,
     selectFromFiles,
     clearSelectedImage,
-  } = useImageSelection();
+  } = useImageSelection(fileTypes);
 
   // Save captured images from route params to state
   useEffect(() => {

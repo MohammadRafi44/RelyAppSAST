@@ -10,7 +10,7 @@ import { ThemedText } from '@core/components/ThemedText';
 import WrapperScreen from '@core/components/WrapperScreen';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
 import { ETextVariant } from '@visuals/app_fonts';
-import { BigClockIcon, CheckIcon, ErrorIcon, RightIcon } from '@assets/svgs';
+import { BigClockIcon, CheckIcon, ErrorIcon } from '@assets/svgs';
 import { LeaveDetailsInfoCard } from '../components';
 import useLeaveDetailsScreenLogic from '../../hooks/useLeaveDetailsScreenLogic';
 import { createLeaveDetailsStyles } from '../styles/leaveDetailsScreenStyles';
@@ -35,7 +35,6 @@ const LeaveDetailsScreen: React.FC<LeaveDetailsScreenProps> = ({ route }) => {
     isLoading,
     screenTitle,
     statusMessage,
-    shouldShowEditButton,
     shouldShowDaysLeftAfterLeave,
     handleCancelRequest,
     handleEditRequest,
