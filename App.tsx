@@ -24,7 +24,7 @@ const App = () => {
               <BottomSheetModalProvider>
                 <StatusBar
                   barStyle="dark-content"
-                  backgroundColor={lightColors.BLACK}
+                  backgroundColor={lightColors.SURFACE_VARIANT}
                   translucent={false}
                 />
                 <Navigation />
