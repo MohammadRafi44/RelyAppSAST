@@ -25,7 +25,7 @@ const App = () => {
                 <StatusBar
                   barStyle="dark-content"
                   backgroundColor={lightColors.SURFACE_VARIANT}
-                  translucent={false}
+                  translucent={true}
                 />
                 <Navigation />
                 <AppToast />
