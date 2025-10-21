@@ -24,3 +24,4 @@ export {
 } from './CustomDatePickerInput';
 export { default as ActionItem } from './ActionItem';
 export { default as RequestTypeCard } from './RequestTypeCard';
+export { default as InfoBottomSheet } from './InfoBottomSheet';

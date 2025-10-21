@@ -60,6 +60,18 @@ import CompassionateLeaveIcon from '@assets/svgs/CompassionateLeaveIcon.svg';
 import MaternityLeaveIcon from '@assets/svgs/MaternityLeaveIcon.svg';
 import TrashIcon from '@assets/svgs/TrashIcon.svg';
 import UploadIcon from '@assets/svgs/UploadIcon.svg';
+import PayrollIcon from '@assets/svgs/requestCenterIcons/PayrollIcon.svg';
+import DutyIcon from '@assets/svgs/requestCenterIcons/DutyIcon.svg';
+import OnboardingIcon from '@assets/svgs/requestCenterIcons/OnboardingIcon.svg';
+import GeneralIcon from '@assets/svgs/requestCenterIcons/GeneralIcon.svg';
+import BenefitsIcon from '@assets/svgs/requestCenterIcons/BenefitsIcon.svg';
+import RelationsIcon from '@assets/svgs/requestCenterIcons/RelationsIcon.svg';
+import PerformanceIcon from '@assets/svgs/requestCenterIcons/PerformanceIcon.svg';
+import RecruitmentIcon from '@assets/svgs/requestCenterIcons/RecruitmentIcon.svg';
+import IncidentIcon from '@assets/svgs/requestCenterIcons/IncidentIcon.svg';
+import LeavesIcon from '@assets/svgs/requestCenterIcons/LeavesIcon.svg';
+import ReqPassportIcon from '@assets/svgs/requestCenterIcons/PassportIcon.svg';
+import ResignationIcon from '@assets/svgs/requestCenterIcons/ResignationIcon.svg';
 
 export {
   HomeIcon,
@@ -124,4 +136,16 @@ export {
   MaternityLeaveIcon,
   TrashIcon,
   UploadIcon,
+  PayrollIcon,
+  DutyIcon,
+  OnboardingIcon,
+  GeneralIcon,
+  BenefitsIcon,
+  RelationsIcon,
+  PerformanceIcon,
+  RecruitmentIcon,
+  IncidentIcon,
+  LeavesIcon,
+  ReqPassportIcon,
+  ResignationIcon,
 };

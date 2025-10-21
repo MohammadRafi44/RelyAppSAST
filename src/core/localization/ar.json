@@ -683,6 +683,11 @@
     "subtitle": "مركز الطلبات",
     "openNewRequest": "فتح طلب جديد",
     "whatIsYourRequestAbout": "ما هي طلبك؟",
-    "areYouSureYouWantToResign": "هل أنت متأكد من أنك تريد الاشتراك؟"
+    "areYouSureYouWantToResign": "هل أنت متأكد من أنك تريد الاشتراك؟",
+    "offboardingBottomSheet": {
+      "title": "هل أنت متأكد من أنك تريد الاشتراك؟",
+      "message": "أنت على وشك إرسال طلب استقالة رسمي. سيتم إبلاغ شركتك ويتطلب الموافقة.",
+      "continue": "متابعة"
+    }
   }
 }

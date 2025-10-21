@@ -662,6 +662,11 @@
     "subtitle": "Request Center",
     "openNewRequest": "Open new request",
     "whatIsYourRequestAbout": "What is your request about?",
-    "areYouSureYouWantToResign": "Are you sure you want to resign?"
+    "areYouSureYouWantToResign": "Are you sure you want to resign?",
+    "offboardingBottomSheet": {
+      "title": "Are you sure you want to resign?",
+      "message": "You’re about to submit a formal resignation. This action will notify your company and requires approval.",
+      "continue": "Continue"
+    }
   }
 }

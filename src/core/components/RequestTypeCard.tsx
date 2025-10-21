@@ -40,6 +40,7 @@ export const RequestTypeCard: React.FC<RequestTypeCardProps> = ({
           variant="onSurface"
           style={styles.label}
           size={ETextVariant.Size_03_Weight_500}
+          numberOfLines={2}
         >
           {title}
         </ThemedText>
@@ -64,7 +65,7 @@ const createStyles = (colors: ColorScheme, isSelected: boolean) =>
       paddingHorizontal: WPX(16),
       alignItems: 'center',
       justifyContent: 'center',
-      minHeight: HPX(105),
+      height: HPX(120),
     },
     iconContainer: {
       marginBottom: HPX(12),
