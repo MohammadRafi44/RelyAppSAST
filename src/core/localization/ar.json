@@ -621,5 +621,12 @@
     "minLength": "يجب أن يكون على الأقل {{min}} أحرف",
     "maxLength": "لا يمكن أن يتجاوز {{max}} أحرف",
     "exactLength": "يجب أن يكون بالضبط {{length}} أحرف"
+  },
+  "requestCenter": {
+    "title": "مركز الطلبات",
+    "subtitle": "مركز الطلبات",
+    "openNewRequest": "فتح طلب جديد",
+    "whatIsYourRequestAbout": "ما هي طلبك؟",
+    "areYouSureYouWantToResign": "هل أنت متأكد من أنك تريد الاشتراك؟"
   }
 }

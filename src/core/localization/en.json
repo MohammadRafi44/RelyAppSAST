@@ -600,5 +600,12 @@
     "minLength": "must be at least {{min}} characters",
     "maxLength": "cannot exceed {{max}} characters",
     "exactLength": "must be exactly {{length}} characters"
+  },
+  "requestCenter": {
+    "title": "Request Center",
+    "subtitle": "Request Center",
+    "openNewRequest": "Open new request",
+    "whatIsYourRequestAbout": "What is your request about?",
+    "areYouSureYouWantToResign": "Are you sure you want to resign?"
   }
 }

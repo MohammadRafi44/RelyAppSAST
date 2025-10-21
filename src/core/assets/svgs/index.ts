@@ -53,6 +53,8 @@ import PastLeaveIcon from '@assets/svgs/PastLeaveIcon.svg';
 import LeftIcon from '@assets/svgs/LeftIcon.svg';
 import RightIcon from '@assets/svgs/RightIcon.svg';
 import BigClockIcon from '@assets/svgs/BigClockIcon.svg';
+import BankDetailsIcon from '@assets/svgs/requestCenterIcons/bankDetailsIcon.svg';
+import AirplanIcon from '@assets/svgs/requestCenterIcons/airplanIcon.svg';
 
 export {
   HomeIcon,
@@ -110,4 +112,6 @@ export {
   LeftIcon,
   RightIcon,
   BigClockIcon,
+  BankDetailsIcon,
+  AirplanIcon
 };
