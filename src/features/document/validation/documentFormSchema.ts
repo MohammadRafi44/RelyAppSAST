@@ -1,53 +1,113 @@
 import * as yup from 'yup';
+import { DocumentType } from '@core/types/DocumentType';
+import { t } from 'i18next';
 
-export const documentFormSchema = yup.object().shape({
+const today = new Date();
+today.setHours(0, 0, 0, 0);
+
+// 🔹 Shared date validation rules
+const issueDateValidation = yup
+  .date()
+  .typeError(t('uploadForm.fields.issueDate.errorInvalid'))
+  .required(t('uploadForm.fields.issueDate.errorRequired'));
+
+const expiryDateValidation = yup
+  .date()
+  .typeError(t('uploadForm.fields.expirationDate.errorInvalid'))
+  .required(t('uploadForm.fields.expirationDate.errorRequired'))
+  .min(today, t('uploadForm.fields.expirationDate.errorPast'))
+  .when('issueDate', (issueDate: any, schema: any) => {
+    if (issueDate) {
+      return schema.min(
+        issueDate,
+        t('uploadForm.fields.expirationDate.errorAfterIssue'),
+      );
+    }
+    return schema;
+  });
+
+const dateFields = {
+  issueDate: issueDateValidation,
+  expiryDate: expiryDateValidation,
+};
+
+// 🔹 Passport Schema
+export const passportSchema = yup.object({
   passportNumber: yup
     .string()
-    .required('Passport number is required')
-    .min(6, 'Passport number must be at least 6 characters')
-    .max(20, 'Passport number cannot exceed 20 characters'),
-
-  issueDate: yup
+    .required(t('uploadForm.fields.passportNumber.errorRequired'))
+    .min(6, t('uploadForm.fields.passportNumber.errorMinLength'))
+    .max(20, t('uploadForm.fields.passportNumber.errorMaxLength')),
+  issuingCountry: yup
     .string()
-    .required('Issue date is required')
-    .test('valid-date', 'Please enter a valid date', function (value) {
-      if (!value) return false;
-      const date = new Date(value);
-      return !isNaN(date.getTime());
-    })
-    .test('not-future', 'Issue date cannot be in the future', function (value) {
-      if (!value) return true;
-      const date = new Date(value);
-      return date <= new Date();
-    }),
-
-  expiryDate: yup
-    .string()
-    .required('Expiry date is required')
-    .test('valid-date', 'Please enter a valid date', function (value) {
-      if (!value) return false;
-      const date = new Date(value);
-      return !isNaN(date.getTime());
-    })
-    .test(
-      'after-issue',
-      'Expiry date must be after issue date',
-      function (value) {
-        const { issueDate } = this.parent;
-        if (!value || !issueDate) return true;
-        const expiryDate = new Date(value);
-        const issueDateObj = new Date(issueDate);
-        return expiryDate > issueDateObj;
-      },
-    ),
-
-  issuingCountry: yup.string().required('Issuing country is required'),
-
+    .required(t('uploadForm.fields.country.errorRequired')),
   placeOfBirth: yup
     .string()
-    .required('Place of birth is required')
-    .min(2, 'Place of birth must be at least 2 characters')
-    .max(100, 'Place of birth cannot exceed 100 characters'),
+    .required(t('uploadForm.fields.placeOfBirth.errorRequired')),
+  ...dateFields,
 });
 
-export type DocumentFormData = yup.InferType<typeof documentFormSchema>;
+// 🔹 Residence Visa Schema
+export const residenceVisaSchema = yup.object({
+  uidNumber: yup
+    .string()
+    .required(t('uploadForm.fields.uidNumber.errorRequired'))
+    .length(15, t('uploadForm.fields.uidNumber.errorLength')),
+  fileNumber: yup
+    .string()
+    .required(t('uploadForm.fields.fileNumber.errorRequired'))
+    .matches(
+      /^\d{3}\/\d{4}\/\d{1}\/\d{5}$/,
+      t('uploadForm.fields.fileNumber.errorFormat'),
+    ),
+  visaSponsor: yup
+    .string()
+    .required(t('uploadForm.fields.visaSponsor.errorRequired')),
+  issuingEmirate: yup
+    .string()
+    .required(t('uploadForm.fields.issuingEmirate.errorRequired')),
+  ...dateFields,
+});
+
+// 🔹 Emirates ID Schema
+export const emiratesIdSchema = yup.object({
+  emiratesIdNumber: yup
+    .string()
+    .required(t('uploadForm.fields.emiratesIdNumber.errorRequired'))
+    .matches(
+      /^\d{3}-\d{4}-\d{7}-\d{1}$/,
+      t('uploadForm.fields.emiratesIdNumber.errorFormat'),
+    ),
+  issuingEmirate: yup
+    .string()
+    .required(t('uploadForm.fields.issuingEmirate.errorRequired')),
+  ...dateFields,
+});
+
+// 🔹 ILOE Schema
+export const iloeSchema = yup.object({
+  iloeNumber: yup
+    .string()
+    .required(t('uploadForm.fields.iloeNumber.errorRequired')),
+  ...dateFields,
+});
+
+// 🔹 Driver's License Schema
+export const driversLicenseSchema = yup.object({
+  driversLicenseNumber: yup
+    .string()
+    .required(t('uploadForm.fields.driversLicenseNumber.errorRequired')),
+  driversLicenseType: yup
+    .string()
+    .required(t('uploadForm.fields.driversLicenseType.errorRequired')),
+  ...dateFields,
+});
+
+// 🔹 Schema map for lookup
+export const schemaByDocumentType = {
+  [DocumentType.PASSPORT]: passportSchema,
+  [DocumentType.RESIDENCE_VISA]: residenceVisaSchema,
+  [DocumentType.EMIRATES_ID]: emiratesIdSchema,
+  [DocumentType.ILOE]: iloeSchema,
+  [DocumentType.DRIVERS_LICENSE]: driversLicenseSchema,
+};

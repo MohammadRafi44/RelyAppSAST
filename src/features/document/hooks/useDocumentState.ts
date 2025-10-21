@@ -6,19 +6,20 @@ import {
   setLoading,
   setError,
   clearCurrentRecord,
-  addCapturedImage,
-  removeCapturedImage,
+  setFrontImage,
+  setBackImage,
   clearCapturedImages,
-  replaceAllCapturedImages,
   clearInvalidAttachments,
 } from '../state/documentState';
 import { RecordData } from '../utils/recordUtils';
 import { RootState } from '@core/state/root_reducer';
+import { CapturedImage } from '../state/documentState';
 
 export const useDocumentState = () => {
   const dispatch = useDispatch();
   const documentState = useSelector((state: RootState) => state.document);
 
+  // ✅ Save record and employee info
   const saveRecordData = useCallback(
     (recordData: RecordData, employeeId: string) => {
       dispatch(setCurrentRecord(recordData));
@@ -46,16 +47,17 @@ export const useDocumentState = () => {
     dispatch(clearCurrentRecord());
   }, [dispatch]);
 
-  const addImage = useCallback(
-    (image: any) => {
-      dispatch(addCapturedImage(image));
+  // ✅ Manage single images
+  const setFrontPic = useCallback(
+    (image: CapturedImage | null) => {
+      dispatch(setFrontImage(image));
     },
     [dispatch],
   );
 
-  const removeImage = useCallback(
-    (index: number) => {
-      dispatch(removeCapturedImage(index));
+  const setBackPic = useCallback(
+    (image: CapturedImage | null) => {
+      dispatch(setBackImage(image));
     },
     [dispatch],
   );
@@ -64,34 +66,27 @@ export const useDocumentState = () => {
     dispatch(clearCapturedImages());
   }, [dispatch]);
 
-  const replaceAllImages = useCallback(
-    (images: any[]) => {
-      dispatch(replaceAllCapturedImages(images));
-    },
-    [dispatch],
-  );
-
   const clearInvalidImages = useCallback(() => {
     dispatch(clearInvalidAttachments());
   }, [dispatch]);
 
   return {
-    // State
+    // ✅ State
     currentRecord: documentState.currentRecord,
     employeeId: documentState.employeeId,
-    capturedImages: documentState.capturedImages,
+    frontImage: documentState.frontImage,
+    backImage: documentState.backImage,
     isLoading: documentState.isLoading,
     error: documentState.error,
 
-    // Actions
+    // ✅ Actions
     saveRecordData,
     setLoadingState,
     setErrorState,
     clearRecordData,
-    addImage,
-    removeImage,
+    setFrontPic,
+    setBackPic,
     clearImages,
-    replaceAllImages,
     clearInvalidImages,
   };
 };

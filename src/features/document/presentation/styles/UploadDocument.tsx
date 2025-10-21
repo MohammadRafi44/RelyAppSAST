@@ -23,6 +23,7 @@ export const createUploadDocumentStyles = (colors: ColorScheme) =>
     tipText: {
       flex: 1,
       lineHeight: 22,
+      color: colors.GRAY,
     },
     button: {
       marginHorizontal: SPACE.HORIZONTAL.SCREEN_SPACING,

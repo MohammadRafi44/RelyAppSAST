@@ -13,7 +13,10 @@ export interface CapturedImage {
 interface DocumentState {
   currentRecord: RecordData | null;
   employeeId: string | null;
-  capturedImages: CapturedImage[];
+  documentType: string | null;
+  documentAction: string | null;
+  frontImage: CapturedImage | null; // ✅ single front image
+  backImage: CapturedImage | null; // ✅ single back image
   isLoading: boolean;
   error: string | null;
 }
@@ -21,7 +24,10 @@ interface DocumentState {
 const initialState: DocumentState = {
   currentRecord: null,
   employeeId: null,
-  capturedImages: [],
+  documentType: null,
+  documentAction: null,
+  frontImage: null,
+  backImage: null,
   isLoading: false,
   error: null,
 };
@@ -37,6 +43,12 @@ const documentSlice = createSlice({
     setEmployeeId: (state, action: PayloadAction<string>) => {
       state.employeeId = action.payload;
     },
+    setDocumentType: (state, action: PayloadAction<string>) => {
+      state.documentType = action.payload;
+    },
+    setDocumentAction: (state, action: PayloadAction<string>) => {
+      state.documentAction = action.payload;
+    },
     setLoading: (state, action: PayloadAction<boolean>) => {
       state.isLoading = action.payload;
     },
@@ -46,39 +58,31 @@ const documentSlice = createSlice({
     clearCurrentRecord: state => {
       state.currentRecord = null;
       state.employeeId = null;
-      state.capturedImages = [];
+      state.documentType = null;
+      state.documentAction = null;
+      state.frontImage = null;
+      state.backImage = null;
       state.error = null;
     },
-    addCapturedImage: (state, action: PayloadAction<CapturedImage>) => {
-      if (!state.capturedImages) {
-        state.capturedImages = [];
-      }
-      // Add the new image to the array (support multiple images)
-      state.capturedImages.push(action.payload);
+
+    // ✅ Front / Back Image Setters
+    setFrontImage: (state, action: PayloadAction<CapturedImage | null>) => {
+      state.frontImage = action.payload;
     },
-    removeCapturedImage: (state, action: PayloadAction<number>) => {
-      if (
-        state.capturedImages &&
-        state.capturedImages.length > action.payload
-      ) {
-        state.capturedImages.splice(action.payload, 1);
-      }
+    setBackImage: (state, action: PayloadAction<CapturedImage | null>) => {
+      state.backImage = action.payload;
     },
+
+    // ✅ Clear both images
     clearCapturedImages: state => {
-      state.capturedImages = [];
+      state.frontImage = null;
+      state.backImage = null;
     },
-    replaceAllCapturedImages: (
-      state,
-      action: PayloadAction<CapturedImage[]>,
-    ) => {
-      // Replace all captured images with the new array
-      state.capturedImages = action.payload;
-    },
+
+    // ✅ Remove invalid (empty base64) images if needed
     clearInvalidAttachments: state => {
-      // Keep all valid captured images (attachmentId will be taken from record data)
-      state.capturedImages = state.capturedImages.filter(
-        img => img.base64 && img.base64.length > 0,
-      );
+      if (state.frontImage && !state.frontImage.base64) state.frontImage = null;
+      if (state.backImage && !state.backImage.base64) state.backImage = null;
     },
   },
 });
@@ -86,13 +90,14 @@ const documentSlice = createSlice({
 export const {
   setCurrentRecord,
   setEmployeeId,
+  setDocumentType,
+  setDocumentAction,
   setLoading,
   setError,
   clearCurrentRecord,
-  addCapturedImage,
-  removeCapturedImage,
+  setFrontImage,
+  setBackImage,
   clearCapturedImages,
-  replaceAllCapturedImages,
   clearInvalidAttachments,
 } = documentSlice.actions;
 

@@ -1,6 +1,6 @@
 import { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { goBack, navigate, popToScreen } from '@routes/navigation_handler';
-import { FC, useCallback, useRef, useState, useEffect } from 'react';
+import React, { FC, useCallback, useRef, useState, useEffect } from 'react';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import routes from '@routes/routes';
 import { SvgProps } from 'react-native-svg';
@@ -16,6 +16,11 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@core/state/root_reducer';
 import { Platform } from 'react-native';
 import { t } from 'i18next';
+import { TFunction } from 'i18next';
+import { getSections } from '../presentation/components/StaticData';
+import { ThemedView } from '@component';
+import { createDocumentStyles } from '../presentation/styles/DocumentScreenStyles';
+import { useAppTheme } from '@core/hooks';
 
 type FileType = 'pdf' | 'image' | 'document' | 'unsupported';
 
@@ -30,6 +35,9 @@ const getFileType = (extension: string): FileType => {
 };
 
 export const useDocumentScreenLogic = () => {
+  const { colors } = useAppTheme();
+  const styles = createDocumentStyles(colors);
+
   const warningSheetRef = useRef<BottomSheetModal>(null);
   const submitSheetRef = useRef<BottomSheetModal>(null);
   const [form, setForm] = useState({
@@ -81,9 +89,11 @@ export const useDocumentScreenLogic = () => {
         setIsDownloadingDocument(true);
 
         const result = await downloadDocumentMutation({
+          employeeNumber: employeeId,
           documentId: currentDocumentDetails.recordId,
           attachmentId: currentDocumentDetails.attachmentId,
           isForPreview: false,
+          documentType: 'DisciplinaryFinalWarningLetter',
         }).unwrap();
 
         if (result?.success && result?.data) {
@@ -130,7 +140,7 @@ export const useDocumentScreenLogic = () => {
         setIsDownloadingDocument(false);
       }
     },
-    [downloadDocumentMutation],
+    [downloadDocumentMutation, employeeId],
   );
 
   // Fetch warning records
@@ -223,9 +233,10 @@ export const useDocumentScreenLogic = () => {
         warningSheetRef.current?.snapToIndex(0);
 
         const result = await previewDocumentMutation({
+          employeeNumber: employeeId,
           documentId: recordId,
           attachmentId: attachmentId,
-          documentType: 'Warning_Letter',
+          documentType: 'DisciplinaryFinalWarningLetter',
         }).unwrap();
 
         if (result?.success && result?.data) {
@@ -300,7 +311,7 @@ export const useDocumentScreenLogic = () => {
         handleCloseWarningSheet();
       }
     },
-    [previewDocumentMutation, handleCloseWarningSheet],
+    [previewDocumentMutation, handleCloseWarningSheet, employeeId],
   );
 
   const handleDocumentPress = (documentTitle: string, icon: FC<SvgProps>) => {
@@ -340,7 +351,10 @@ export const useDocumentScreenLogic = () => {
   };
 
   const handleUploadDoc = () => {
-    navigate(navigationStrings.UPLOAD_DOCUMENT);
+    navigate(navigationStrings.UPLOAD_DOCUMENT, {
+      documentType: DocumentType.EMIRATES_ID,
+      documentAction: 'uploadDocument',
+    });
   };
 
   const handleForm = () => {
@@ -407,29 +421,58 @@ export const useDocumentScreenLogic = () => {
       });
   }, []);
 
+  // Business logic functions moved from component
+  const getSectionsData = useCallback((t: TFunction<'translation'>) => {
+    return getSections(t);
+  }, []);
+
+  const createItemSeparator = useCallback(() => {
+    const ItemSeparator = ({ styles }: { styles: any }) => (
+      <ThemedView style={styles.separator} overrideTheme />
+    );
+    return () => <ItemSeparator styles={styles} />;
+  }, [styles]);
+
   return {
+    // Form state
     form,
+    handleChange,
+    isFormValid: isFormValid(),
+
+    // Navigation handlers
     handleBackPress,
+    handleDocumentPress,
+    handleUploadDoc,
+    handleForm,
+
+    // Bottom sheet handlers
     handleCloseWarningSheet,
     openWarningSheet,
     warningSheetRef,
     submitSheetRef,
-    handleDocumentPress,
+
+    // Document handlers
     handleDownload,
-    handleUploadDoc,
-    handleForm,
-    handleChange,
-    isFormValid: isFormValid(),
+    handleDownloadCurrentDocument,
+    handleWarningFilePress,
+    handleTestPDF,
+
+    // Form submission
     handleSubmit,
     handleCloseSubmitSheet,
+
+    // Data and state
     warningRecords,
     selectedDocument,
     isLoadingWarnings,
     isLoadingDocument,
     isDownloadingDocument,
-    handleWarningFilePress,
     fetchWarningRecords,
-    handleTestPDF,
-    handleDownloadCurrentDocument,
+
+    // Business logic functions
+    getSectionsData,
+    createItemSeparator,
+    styles,
+    colors,
   };
 };

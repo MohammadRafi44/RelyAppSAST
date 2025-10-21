@@ -3,18 +3,20 @@
  *
  * Defines the possible document types that can be retrieved for an employee.
  * These values are used in API calls to specify which type of record to retrieve.
- * 
+ *
  * This enum is located in core types as it's used across multiple features.
  */
 export enum DocumentType {
+  EDUCATION_CERTIFICATE = 'Education Certificate',
   PASSPORT = 'Passport',
   EMIRATES_ID = 'Emirates ID',
   RESIDENCE_VISA = 'Residence Visa',
   SALARY_CERTIFICATE = 'Salary Certificate',
   DRIVERS_LICENSE = 'Drivers License',
-  HEALTH_INSURANCE = 'Health Insurance',
+  ILOE = 'ILOE',
   WORK_PERMIT = 'Work Permit',
   DISCIPLINARY_FINAL_WARNING_LETTER = 'Disciplinary - Final Warning Letter',
+  HEALTH_INSURANCE = 'Health Insurance',
 }
 
 /**
@@ -31,11 +33,13 @@ export const DOCUMENT_TYPE_VALUES = Object.values(DocumentType);
  */
 export const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
   [DocumentType.PASSPORT]: 'Passport',
+  [DocumentType.EDUCATION_CERTIFICATE]: 'Education Certificate',
   [DocumentType.EMIRATES_ID]: 'Emirates ID',
   [DocumentType.RESIDENCE_VISA]: 'Residence Visa',
   [DocumentType.SALARY_CERTIFICATE]: 'Salary Certificate',
   [DocumentType.DRIVERS_LICENSE]: 'Drivers License',
   [DocumentType.HEALTH_INSURANCE]: 'Health Insurance',
+  [DocumentType.ILOE]: 'ILOE',
   [DocumentType.WORK_PERMIT]: 'Work Permit',
   [DocumentType.DISCIPLINARY_FINAL_WARNING_LETTER]:
     'Disciplinary - Final Warning Letter',
@@ -74,7 +78,7 @@ export const getDocumentTypeFromTitle = (title: string): DocumentType => {
     Visa: DocumentType.RESIDENCE_VISA,
     'Drivers License': DocumentType.DRIVERS_LICENSE,
     'Salary Certificate': DocumentType.SALARY_CERTIFICATE,
-    ILOE: DocumentType.HEALTH_INSURANCE,
+    ILOE: DocumentType.ILOE,
     'Work Permit': DocumentType.WORK_PERMIT,
     'Disciplinary - Final Warning Letter':
       DocumentType.DISCIPLINARY_FINAL_WARNING_LETTER,

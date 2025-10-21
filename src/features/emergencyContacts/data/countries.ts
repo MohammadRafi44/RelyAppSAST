@@ -4,12 +4,6 @@ export interface Country {
   prefix: string;
 }
 
-export interface Country {
-  code: string;
-  name: string;
-  prefix: string;
-}
-
 export const countries: Country[] = [
   { code: 'AF', name: 'Afghanistan', prefix: '+93' },
   { code: 'AL', name: 'Albania', prefix: '+355' },

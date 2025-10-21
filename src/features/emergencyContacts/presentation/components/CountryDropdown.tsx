@@ -1,23 +1,13 @@
 import { ThemedText } from '@component/ThemedText';
 import { ThemedView } from '@component/ThemedView';
-import {
-  _fontPX,
-  HPX,
-  WPX
-} from '@config/ui_config';
+import { _fontPX, HPX, WPX } from '@config/ui_config';
 import { useAppLocalization, useAppTheme } from '@core/hooks';
-import { BottomSheetTextInput } from '@gorhom/bottom-sheet';
+import { TextInput } from 'react-native';
 import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
 import { FONT } from '@visuals/typography';
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Animated,
-  FlatList,
-  Modal,
-  Text,
-  TouchableOpacity
-} from 'react-native';
+import { Animated, FlatList, Modal, TouchableOpacity } from 'react-native';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { countries, Country } from '../../data/countries';
 
@@ -46,7 +36,7 @@ const CountryDropdown: React.FC<CountryDropdownProps> = ({
 
   const [isOpen, setIsOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
+  const [isFocused] = useState(false);
   const animatedValue = useRef(new Animated.Value(value ? 1 : 0)).current;
 
   const selectedCountry = countries.find(country => country.name === value);
@@ -64,7 +54,7 @@ const CountryDropdown: React.FC<CountryDropdownProps> = ({
   );
 
   const handleSelect = (country: Country) => {
-    onSelect(country);
+    onSelect(country.name as unknown as Country);
     setIsOpen(false);
     setSearchQuery('');
   };
@@ -130,7 +120,10 @@ const CountryDropdown: React.FC<CountryDropdownProps> = ({
           />
         </TouchableOpacity>
       </ThemedView>
-      {error && <Text style={styles.errorText}>{error}</Text>}
+
+      <ThemedView style={styles.errorContainer} overrideTheme>
+        {error && <ThemedText style={styles.errorText}>{error}</ThemedText>}
+      </ThemedView>
 
       <Modal
         visible={isOpen}
@@ -145,7 +138,7 @@ const CountryDropdown: React.FC<CountryDropdownProps> = ({
         >
           <ThemedView style={styles.modalContent} overrideTheme>
             <ThemedView style={styles.searchContainer} overrideTheme>
-              <BottomSheetTextInput
+              <TextInput
                 style={styles.searchInput}
                 placeholder={t('emergencyContacts.searchCountries')}
                 placeholderTextColor={colors.ON_SURFACE_VARIANT}
@@ -210,6 +203,11 @@ const createCountryDropdownStyles = (
   },
   inputWrapper: {
     position: 'relative' as const,
+  },
+  errorContainer: {
+    height: HPX(22),
+    justifyContent: 'flex-start' as const,
+    paddingTop: HPX(1),
   },
   input: {
     borderWidth: 1,
