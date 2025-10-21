@@ -1,29 +1,55 @@
+import { DocumentType } from '@core/types/DocumentType';
+
 /**
  * Utility functions for record data transformation
  */
+export interface UploadRecordPayload {
+  RecordNumber?: string;
+  RecordType: string;
+  ValidFrom: string;
+  ValidTo: string;
+  IssuingCountryName?: string;
+  PlaceOfBirth?: string;
+  IssuingEmirates?: string;
+  VisaSponsor?: string;
+  VisaStatus?: string;
+  FileNumber?: string;
+  LicenseType?: string;
+  Attachments: {
+    Name: string;
+    FileLength: number;
+    FileContentType: string;
+    FileContent: string;
+    Description: string;
+  }[];
+}
 
-// Utility function to validate file format
+// ✅ File format validation
 export const isValidFileFormat = (fileName: string): boolean => {
   const validFormats = ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'doc', 'docx'];
   const fileExtension = fileName?.split('.').pop()?.toLowerCase();
   return fileExtension ? validFormats.includes(fileExtension) : false;
 };
 
-// Utility function to validate file size (2MB limit)
+// ✅ File size validation (2MB limit)
 export const isValidFileSize = (fileSize: number): boolean => {
   const maxSizeInBytes = 2 * 1024 * 1024; // 2MB in bytes
   return fileSize <= maxSizeInBytes;
 };
 
-// Utility function to validate maximum file count (2 files max)
+// ✅ Max file count validation (2 files max)
 export const isValidFileCount = (fileCount: number): boolean => {
   return fileCount <= 2;
 };
 
-// Utility function to get file size in MB
+// ✅ Convert file size in MB
 export const getFileSizeInMB = (fileSize: number): number => {
   return fileSize / (1024 * 1024);
 };
+
+// ==========================================================
+// ====================== INTERFACES =========================
+// ==========================================================
 
 export interface RecordData {
   RecordId: string;
@@ -32,6 +58,10 @@ export interface RecordData {
   ValidTo: string;
   IssuingCountryName: string;
   PlaceOfBirth: string;
+  IssuingEmirate?: string;
+  VisaSponsor?: string;
+  FileNumber?: string;
+  LicenseType?: string;
   Attachments?: Array<{
     AttachmentId: number;
     Name: string;
@@ -41,6 +71,12 @@ export interface RecordData {
 }
 
 export interface UpdateRecordPayload {
+  PlaceOfBirth?: string;
+  IssuingEmirates?: string;
+  VisaSponsor?: string;
+  VisaStatus?: string;
+  FileNumber?: string;
+  LicenseType?: string;
   IssuingCountryName: string;
   RecordType: string;
   RecordNumber: string;
@@ -64,177 +100,240 @@ export interface CapturedImage {
   attachmentId?: number;
 }
 
+// ==========================================================
+// =========== UPDATED TRANSFORMATION FUNCTION ===============
+// ==========================================================
+
 /**
- * Transform form data to update record payload with dynamic attachment mapping
+ * Transform form data + images (front & back) → API payload
  */
+
+export const transformFormDataToUploadPayload = (
+  formData: any,
+  frontImage: CapturedImage | null,
+  backImage: CapturedImage | null,
+  documentType: string,
+): UploadRecordPayload => {
+  const attachments: UploadRecordPayload['Attachments'] = [];
+
+  // helper for image processing
+  const processImage = (
+    image: CapturedImage | null,
+    position: 'front' | 'back',
+    description: string,
+  ) => {
+    if (!image || !image.base64) return;
+
+    const originalFileName = image.fileName || 'document';
+    const fileExtension =
+      originalFileName.split('.').pop()?.toLowerCase() === 'jpg'
+        ? 'jpeg'
+        : originalFileName.split('.').pop()?.toLowerCase() || 'jpeg';
+
+    const cleanBase64 = image.base64.includes(',')
+      ? image.base64.split(',')[1]
+      : image.base64;
+
+    attachments.push({
+      Name: `${position}_page.${fileExtension}`,
+      FileLength: cleanBase64.length,
+      FileContentType: 'image/jpeg',
+      FileContent: cleanBase64,
+      Description: description,
+    });
+  };
+
+  // add front/back image(s)
+  processImage(frontImage, 'front', `${documentType} front page`);
+  processImage(backImage, 'back', `${documentType} back page`);
+
+  // base payload
+  const payload: UploadRecordPayload = {
+    RecordType:
+      documentType === 'ILOE'
+        ? 'Health Insurance'
+        : (documentType as DocumentType),
+    ValidFrom: formData.issueDate.toISOString().split('T')[0],
+    ValidTo: formData.expiryDate.toISOString().split('T')[0],
+    IssuingCountryName: formData.issuingCountry,
+    Attachments: attachments,
+  };
+
+  // per-document-type fields
+  switch (documentType) {
+    case 'Passport':
+      payload.RecordNumber = formData.passportNumber;
+      payload.PlaceOfBirth = formData.placeOfBirth;
+      break;
+
+    case 'Emirates ID':
+      payload.RecordNumber = formData.emiratesIdNumber;
+      payload.IssuingEmirates = formData.issuingEmirate;
+      break;
+
+    case 'Residence Visa':
+      payload.RecordNumber = formData.uidNumber;
+      payload.VisaSponsor = formData.visaSponsor;
+      payload.VisaStatus = 'Active';
+      payload.IssuingEmirates = formData.issuingEmirate;
+      payload.FileNumber = formData.fileNumber;
+      break;
+
+    case 'Drivers License':
+      payload.RecordNumber = formData.driversLicenseNumber;
+      payload.LicenseType = formData.driversLicenseType;
+
+      break;
+
+    case 'Health Insurance':
+      // no RecordNumber, IssuingCountryName is optional
+      payload.RecordType = 'Health Insurance';
+      break;
+
+    default:
+      console.warn(`Unknown documentType: ${documentType}`);
+      break;
+  }
+
+  return payload;
+};
+
+// ==========================================================
+// ============= OTHER UTILITY HELPERS ======================
+// ==========================================================
+
 export const transformFormDataToUpdatePayload = (
   formData: any,
   recordData: RecordData,
-  capturedImages: CapturedImage[] = [],
+  frontImage: CapturedImage | null,
+  backImage: CapturedImage | null,
+  documentType: string,
 ): UpdateRecordPayload => {
-  // Get all existing attachment IDs from record data
   const existingAttachments = recordData?.Attachments || [];
+  const validAttachments: UpdateRecordPayload['Attachments'] = [];
 
-  const validAttachments: Array<{
-    AttachmentId: number;
-    FileLength: number;
-    Name: string;
-    FileContentType: string;
-    FileContent: string;
-  }> = [];
+  // helper for image processing
+  const processImage = (
+    image: CapturedImage | null,
+    position: 'front' | 'back',
+    existingAttachmentId?: number,
+  ) => {
+    if (!image || !image.base64) return;
 
-  // Process each captured image and map it to existing attachment IDs
-  capturedImages.forEach((image, index) => {
-    // Get the corresponding existing attachment ID
-    const existingAttachment = existingAttachments[index];
-
-    if (!existingAttachment) {
-      return;
-    }
-
-    const existingAttachmentId = existingAttachment.AttachmentId;
-
-    // Create descriptive file name based on position (front/back) and original file name
-    const position = index === 0 ? 'front' : 'back';
     const originalFileName = image.fileName || 'document';
+    const fileExtension =
+      originalFileName.split('.').pop()?.toLowerCase() === 'jpg'
+        ? 'jpeg'
+        : originalFileName.split('.').pop()?.toLowerCase() || 'jpeg';
 
-    // Extract file extension properly
-    let fileExtension = 'jpeg'; // Default fallback
-    if (originalFileName.includes('.')) {
-      const extension = originalFileName.split('.').pop()?.toLowerCase();
-      // Normalize common image extensions
-      if (extension === 'jpeg' || extension === 'jpg') {
-        fileExtension = 'jpeg';
-      } else if (extension === 'png') {
-        fileExtension = 'png';
-      } else if (extension === 'gif') {
-        fileExtension = 'gif';
-      } else {
-        fileExtension = extension || 'jpeg';
-      }
-    }
-
-    // Build fileName with proper extension
-    let fileName = `${position}_document`;
-
-    // Only add extension if the original filename doesn't already have one
-    if (!originalFileName.includes('.')) {
-      fileName = `${fileName}.${fileExtension}`;
-    }
-
-    // Ensure MIME type is correct
-    let mimeType = image.mimeType;
-    if (!mimeType || !mimeType.startsWith('image/')) {
-      mimeType = 'image/jpeg';
-    }
-
-    // Validate base64 content
-    if (!image.base64 || image.base64.length === 0) {
-      console.error('Invalid base64 content for attachment:', image.fileName);
-      return;
-    }
-
-    // Ensure base64 is properly formatted (remove data URL prefix if present)
-    let cleanBase64 = image.base64;
-    if (cleanBase64.includes(',')) {
-      cleanBase64 = cleanBase64.split(',')[1]; // Remove data:image/jpeg;base64, prefix
-    }
+    const cleanBase64 = image.base64.includes(',')
+      ? image.base64.split(',')[1]
+      : image.base64;
 
     validAttachments.push({
-      AttachmentId: existingAttachmentId, // Use existing ID from record data
+      AttachmentId: existingAttachmentId ?? 0,
       FileLength: cleanBase64.length,
-      Name: `${fileName}.jpeg`,
+      Name: `${position}_document.${fileExtension}`,
       FileContentType: 'image/jpeg',
       FileContent: cleanBase64,
     });
-  });
-
-  return {
-    IssuingCountryName: formData.issuingCountry,
-    RecordType: 'Passport',
-    RecordNumber: formData.passportNumber,
-    ValidFrom: formData.issueDate,
-    ValidTo: formData.expiryDate,
-    Attachments: validAttachments, // Dynamic attachments based on captured images
   };
+
+  // Map each side to existing attachments
+  processImage(frontImage, 'front', existingAttachments[0]?.AttachmentId);
+  processImage(backImage, 'back', existingAttachments[1]?.AttachmentId);
+
+  // Base payload
+  const payload: UpdateRecordPayload = {
+    IssuingCountryName: formData.issuingCountry,
+    RecordType:
+      documentType === 'ILOE'
+        ? 'Health Insurance'
+        : (documentType as DocumentType),
+    RecordNumber: '',
+    ValidFrom: formData.issueDate.toISOString().split('T')[0],
+    ValidTo: formData.expiryDate.toISOString().split('T')[0],
+    Attachments: validAttachments,
+  };
+
+  // 🔹 Apply document-type specific fields (same as Upload)
+  switch (documentType) {
+    case 'Passport':
+      payload.RecordNumber = formData.passportNumber;
+      payload.PlaceOfBirth = formData.placeOfBirth;
+      break;
+
+    case 'Emirates ID':
+      payload.RecordNumber = formData.emiratesIdNumber;
+      payload.IssuingEmirates = formData.issuingEmirate;
+      break;
+
+    case 'Residence Visa':
+      payload.RecordNumber = formData.emiratesIdNumber;
+      payload.VisaSponsor = formData.visaSponsor;
+      payload.VisaStatus = 'Active';
+      payload.IssuingEmirates = formData.issuingEmirate;
+      payload.FileNumber = formData.residenceVisaNumber;
+      break;
+
+    case 'Drivers License':
+      payload.RecordNumber = formData.driversLicenseNumber;
+      payload.LicenseType = formData.driversLicenseType;
+      break;
+
+    case 'Health Insurance':
+      // Health Insurance doesn’t need IssuingCountryName
+      break;
+
+    default:
+      console.warn(`Unknown documentType: ${documentType}`);
+      break;
+  }
+
+  return payload;
 };
 
-/**
- * Get attachment ID for a specific image position (front/back)
- */
 export const getAttachmentIdForPosition = (
   recordData: RecordData,
   position: 'front' | 'back' = 'front',
 ): number | null => {
   const attachments = recordData?.Attachments || [];
-
-  if (position === 'front') {
-    return attachments[0]?.AttachmentId || null;
-  } else if (position === 'back') {
-    return attachments[1]?.AttachmentId || null;
-  }
-
-  return null;
+  return position === 'front'
+    ? attachments[0]?.AttachmentId || null
+    : attachments[1]?.AttachmentId || null;
 };
 
-/**
- * Get all available attachment IDs from record data
- */
 export const getAllAttachmentIds = (recordData: RecordData): number[] => {
   return recordData?.Attachments?.map(att => att.AttachmentId) || [];
 };
 
-/**
- * Map captured images to their corresponding attachment IDs
- */
-export const mapImagesToAttachmentIds = (
-  capturedImages: CapturedImage[],
-  recordData: RecordData,
-): Array<{ image: CapturedImage; attachmentId: number }> => {
-  const attachments = recordData?.Attachments || [];
-  const mappedImages: Array<{ image: CapturedImage; attachmentId: number }> =
-    [];
-
-  capturedImages.forEach((image, index) => {
-    const attachment = attachments[index];
-    if (attachment) {
-      mappedImages.push({
-        image,
-        attachmentId: attachment.AttachmentId,
-      });
-    }
-  });
-
-  return mappedImages;
-};
-
-/**
- * Extract record data from API response
- */
 export const extractRecordFromApiResponse = (
   apiResponse: any,
 ): RecordData | null => {
   try {
-    if (apiResponse?.Data?.Records && apiResponse.Data.Records.length > 0) {
-      const record = apiResponse.Data.Records[0];
-      return {
-        RecordId: record.RecordId,
-        RecordNumber: record.RecordNumber,
-        ValidFrom: record.ValidFrom,
-        ValidTo: record.ValidTo,
-        IssuingCountryName: record.IssuingCountryName,
-        PlaceOfBirth: record.PlaceOfBirth,
-        Attachments: record.Attachments?.map((att: any) => ({
-          AttachmentId: att.AttachmentId,
-          FileLength: att.FileLength || 0,
-          Name: att.Name,
-          FileContentType: att.ContentType || 'application/octet-stream',
-          FileContent: '', // File content is not retrieved in this API
-        })),
-      };
-    }
+    const record = apiResponse;
+    return {
+      RecordId: record?.RecordId ?? '',
+      RecordNumber: record.RecordNumber ?? '',
+      ValidFrom: record.ValidFrom ?? '',
+      ValidTo: record.ValidTo ?? '',
+      IssuingCountryName: record.IssuingCountryName ?? '',
+      PlaceOfBirth: record.PlaceOfBirth ?? '',
+      IssuingEmirate: record.IssuingEmirates || record.IssuingEmirate || '',
+      VisaSponsor: record.VisaSponsor ?? '',
+      FileNumber: record.FileNumber ?? '',
+      Attachments: record?.Attachments?.map((att: any) => ({
+        AttachmentId: att.AttachmentId,
+        Name: att.Name,
+        Description: att.Description ?? '',
+        FileLength: att.FileLength ?? 0,
+        FileLink: att.FileLink ?? '',
+        FileContentType: att.ContentType ?? 'application/octet-stream',
+        FileContent: '', // intentionally empty for later file fetch
+      })),
+    };
   } catch (error) {
-    console.error('Error extracting record from API response:', error);
+    console.error('❌ Error extracting record from API response:', error);
+    return null;
   }
-  return null;
 };

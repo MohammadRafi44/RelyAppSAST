@@ -2,7 +2,6 @@ import { endPoints } from '@config/endpoints';
 import { HUMAN_RESOURCES_API } from '@core/config/api_config';
 import { DocumentType } from '@core/types/DocumentType';
 
-
 /**
  * Employee Service
  *
@@ -20,7 +19,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
         url: endPoints.RETRIEVE_EMPLOYEE_RECORD(employeeNumber, recordType),
         method: 'POST',
         body: {
-          Details: ['attachments'],
+          Details: ['attachments', 'documentRecordsDFF'],
         },
         headers: {
           'Content-Type': 'application/json',
@@ -33,6 +32,4 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
   overrideExisting: true,
 });
 
-export const { 
-  useGetEmployeeRecordMutation 
-} = extendedApi;
+export const { useGetEmployeeRecordMutation } = extendedApi;

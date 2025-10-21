@@ -55,4 +55,24 @@ export const createDocumentFormStyles = (
       textAlign: 'center',
       marginTop: HPX(20),
     },
+    employeeInfoSection: {
+      backgroundColor: colors.SURFACE,
+      borderRadius: HPX(12),
+      padding: SPACE.HORIZONTAL.SCREEN_SPACING,
+      marginBottom: HPX(20),
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
+    employeeInfoTitle: {
+      fontSize: _fontPX(18),
+      fontWeight: '600',
+      color: colors.ON_SURFACE,
+      marginBottom: HPX(12),
+    },
+    employeeInfoText: {
+      fontSize: _fontPX(14),
+      color: colors.ON_SURFACE_VARIANT,
+      marginBottom: HPX(6),
+      lineHeight: HPX(20),
+    },
   });

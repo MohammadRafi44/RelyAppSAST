@@ -22,7 +22,6 @@ interface DocumentReviewScreenLogicProps {
         size?: number;
         base64?: string;
       };
-      documentType?: string;
       onConfirm?: (image: any) => void;
       onRetake?: () => void;
       isBackPicture?: boolean; // New parameter to distinguish back picture capture
@@ -58,10 +57,9 @@ export const useDocumentReviewScreenLogic = ({
   const [isProcessing, setIsProcessing] = useState(false);
 
   // Get document state
-  const { currentRecord: recordData, addImage } = useDocumentState();
+  const { currentRecord: recordData, setFrontPic } = useDocumentState();
 
   const capturedImage = route?.params?.capturedImage;
-  const documentType = route?.params?.documentType;
   const onConfirm = route?.params?.onConfirm;
   const onRetake = route?.params?.onRetake;
   const isBackPicture = route?.params?.isBackPicture;
@@ -90,12 +88,12 @@ export const useDocumentReviewScreenLogic = ({
           mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
         };
 
-        addImage(capturedImageData);
+        setFrontPic(capturedImageData);
       } catch (error: any) {
-        handleApiError(error, 'Failed to process captured image');
+        console.log('Failed to process captured image');
       }
     }
-  }, [capturedImage, addImage, getAttachmentId]);
+  }, [capturedImage, setFrontPic, getAttachmentId]);
 
   const handleBackPress = useCallback(() => {
     goBack();
@@ -123,14 +121,11 @@ export const useDocumentReviewScreenLogic = ({
         // If this is a back picture from AdditionalDocumentPageScreen, go to DOCUMENT_FORM
         navigate(routes.DOCUMENT_FORM, {
           capturedImages: [capturedImage],
-          documentType: documentType,
         });
-        handleApiSuccess('Back page captured successfully');
       } else {
         // If this is initial document capture, go to AdditionalDocumentPageScreen
         navigate(routes.ADDITIONAL_DOCUMENT_PAGE_SCREEN, {
           capturedImages: [capturedImage],
-          documentType: documentType,
           onFinishUpload: (images: any[]) => {
             console.log('All document pages uploaded:', images);
             handleApiSuccess('All document pages uploaded successfully');
@@ -140,7 +135,6 @@ export const useDocumentReviewScreenLogic = ({
             // Handle adding more pages logic here
           },
         });
-        handleApiSuccess('Front page captured successfully');
       }
     } catch (error: any) {
       console.error('Error confirming document:', error);
@@ -153,7 +147,7 @@ export const useDocumentReviewScreenLogic = ({
     } finally {
       setIsProcessing(false);
     }
-  }, [capturedImage, onConfirm, t, isBackPicture, documentType]);
+  }, [capturedImage, onConfirm, t, isBackPicture]);
 
   const handleRetakePress = useCallback(() => {
     if (onRetake) {
@@ -168,7 +162,6 @@ export const useDocumentReviewScreenLogic = ({
     styles,
     colors,
     capturedImage,
-    documentType,
     isProcessing,
 
     // Handlers

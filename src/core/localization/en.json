@@ -304,7 +304,15 @@
       "failedToDownloadDocument": "Failed to download document",
       "failedToSaveDocument": "Failed to save document",
       "loadingDocumentDetails": "Loading document details...",
-      "pleaseWait": "Please wait while we fetch your documents"
+      "pleaseWait": "Please wait while we fetch your documents",
+      "recordDetailsNotAvailable": "Record details not available",
+      "noDocumentsAvailable": "No documents are available at this moment",
+      "fullName": "Full Name",
+      "validFrom": "Valid From",
+      "validTo": "Valid To",
+      "issuingCountry": "Issuing Country",
+      "placeOfBirth": "Place of Birth",
+      "updatedDate": "Updated Date"
     },
     "certificates": {
       "salaryCertificate": {
@@ -420,23 +428,77 @@
     "fields": {
       "passportNumber": {
         "label": "Passport Number",
-        "placeholder": "Enter your passport number"
+        "placeholder": "Enter your passport number",
+        "errorRequired": "Passport Number is required",
+        "errorMinLength": "Passport Number must be at least 6 characters",
+        "errorMaxLength": "Passport Number cannot exceed 20 characters"
       },
       "country": {
         "label": "Country",
-        "placeholder": "Enter your country"
+        "placeholder": "Enter your country",
+        "errorRequired": "Country is required"
       },
       "placeOfBirth": {
         "label": "Place of birth",
-        "placeholder": "Enter your place of birth"
+        "placeholder": "Enter your place of birth",
+        "errorRequired": "Place of birth is required"
       },
       "issueDate": {
         "label": "Issue Date",
-        "placeholder": "DD/MM/YYYY"
+        "placeholder": "DD/MM/YYYY",
+        "errorRequired": "Issue date is required",
+        "errorInvalid": "Issue date must be a valid date"
       },
       "expirationDate": {
-        "label": "Expiration date",
-        "placeholder": "DD/MM/YYYY"
+        "label": "Expiration Date",
+        "placeholder": "DD/MM/YYYY",
+        "errorRequired": "Expiry date is required",
+        "errorInvalid": "Expiry date must be a valid date",
+        "errorPast": "Expiry date cannot be in the past",
+        "errorAfterIssue": "Expiry date must be after issue date"
+      },
+      "uidNumber": {
+        "label": "U ID Number",
+        "placeholder": "Enter your U ID number",
+        "errorRequired": "U ID No is required",
+        "errorLength": "U ID No must be 15 digits"
+      },
+      "fileNumber": {
+        "label": "File Number",
+        "placeholder": "Enter your file number",
+        "errorRequired": "File number is required",
+        "errorFormat": "File number format: xxx/xxxx/x/xxxxx"
+      },
+      "visaSponsor": {
+        "label": "Visa Sponsor",
+        "placeholder": "Enter visa sponsor",
+        "errorRequired": "Visa Sponsor is required"
+      },
+      "issuingEmirate": {
+        "label": "Issuing Emirate",
+        "placeholder": "Enter issuing emirate",
+        "errorRequired": "Issuing Emirate is required"
+      },
+      "emiratesIdNumber": {
+        "label": "Emirates ID Number",
+        "placeholder": "Enter Emirates ID number",
+        "errorRequired": "Emirates ID Number is required",
+        "errorFormat": "Emirates ID format: xxx-xxxx-xxxxxxx-x"
+      },
+      "iloeNumber": {
+        "label": "ILOE Number",
+        "placeholder": "Enter ILOE number",
+        "errorRequired": "ILOE Number is required"
+      },
+      "driversLicenseNumber": {
+        "label": "Driver's License Number",
+        "placeholder": "Enter license number",
+        "errorRequired": "License number is required"
+      },
+      "driversLicenseType": {
+        "label": "Driver's License Type",
+        "placeholder": "Enter license type",
+        "errorRequired": "License type is required"
       }
     },
     "button": "Submit for review",
@@ -533,6 +595,11 @@
       "subtitle": "Please check your internet connection and try again",
       "buttonText": "Retry"
     }
+  },
+  "commonErrors": {
+    "minLength": "must be at least {{min}} characters",
+    "maxLength": "cannot exceed {{max}} characters",
+    "exactLength": "must be exactly {{length}} characters"
   },
   "requestCenter": {
     "title": "Request Center",

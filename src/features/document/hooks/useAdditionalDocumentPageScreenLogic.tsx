@@ -39,7 +39,6 @@ interface AdditionalDocumentPageScreenLogic {
   styles: ReturnType<typeof createAdditionalDocumentPageStyles>;
   colors: any;
   capturedImages: any[];
-  documentType: string | undefined;
   isProcessing: boolean;
   isSelecting: boolean;
   documentUpdateBottomSheetRef: React.RefObject<BottomSheet | null>;
@@ -57,7 +56,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
   const { colors } = useAppTheme();
   const { isRTL, t } = useAppLocalization();
   const styles = createAdditionalDocumentPageStyles(colors, isRTL);
-  const { addImage, currentRecord: recordData } = useDocumentState();
+  const { setBackPic, currentRecord: recordData } = useDocumentState();
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [capturedImages, setCapturedImages] = useState<any[]>(
@@ -72,7 +71,6 @@ export const useAdditionalDocumentPageScreenLogic = ({
     null,
   );
 
-  const documentType = route?.params?.documentType;
   const onFinishUpload = route?.params?.onFinishUpload;
 
   const {
@@ -101,10 +99,10 @@ export const useAdditionalDocumentPageScreenLogic = ({
           attachmentId: (image as any).attachmentId, // Type assertion for attachmentId
         };
 
-        addImage(capturedImageData);
+        setBackPic(capturedImageData);
       });
     }
-  }, [route?.params?.capturedImages, addImage]);
+  }, [route?.params?.capturedImages, setBackPic]);
 
   // Handle navigation when image is selected
   useEffect(() => {
@@ -134,7 +132,7 @@ export const useAdditionalDocumentPageScreenLogic = ({
           mimeType: mimeType.includes('image/') ? mimeType : 'image/jpeg',
         };
 
-        addImage(capturedImageData);
+        setBackPic(capturedImageData);
       }
 
       // Add the new image to the captured images array
@@ -145,7 +143,6 @@ export const useAdditionalDocumentPageScreenLogic = ({
       // Navigate to DocumentReviewScreen for the new image
       navigate(routes.DOCUMENT_REVIEW_SCREEN, {
         capturedImage: selectedImage,
-        documentType: documentType || 'Document',
         isBackPicture: true, // Mark this as a back picture capture
 
         onRetake: () => {
@@ -170,12 +167,11 @@ export const useAdditionalDocumentPageScreenLogic = ({
     pendingNavigation,
     lastSelectionMethod,
     capturedImages,
-    documentType,
     selectFromCamera,
     selectFromGallery,
     selectFromFiles,
     clearSelectedImage,
-    addImage,
+    setBackPic,
     recordData?.Attachments,
     t,
   ]);
@@ -256,14 +252,13 @@ export const useAdditionalDocumentPageScreenLogic = ({
       // Navigate to document form with all captured images
       navigate(routes.DOCUMENT_FORM, {
         capturedImages: capturedImages,
-        documentType: documentType,
       });
     } catch (error: any) {
       handleApiError(error, 'Failed to upload back page. Please try again.');
     } finally {
       setIsProcessing(false);
     }
-  }, [capturedImages, onFinishUpload, documentType]);
+  }, [capturedImages, onFinishUpload]);
 
   const handleCameraPress = useCallback(async () => {
     documentUpdateBottomSheetRef.current?.close();
@@ -305,7 +300,6 @@ export const useAdditionalDocumentPageScreenLogic = ({
     styles,
     colors,
     capturedImages,
-    documentType,
     isProcessing,
     isSelecting,
     documentUpdateBottomSheetRef,

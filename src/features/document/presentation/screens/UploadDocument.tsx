@@ -1,27 +1,35 @@
 import {
+  PictureBottomSheet,
   ScreenHeader,
   ThemedButton,
   ThemedText,
   ThemedView,
   WrapperScreen,
 } from '@component';
-import { useAppLocalization, useAppTheme } from '@core/hooks';
+import { useAppLocalization } from '@core/hooks';
 import { ETextVariant } from '@visuals/app_fonts';
 import { TFunction } from 'i18next';
 import React from 'react';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { useDocumentScreenLogic } from '../../hooks/useDocumentScreenLogic';
+import { useUploadDocumentLogic } from '../../hooks/useUploadDocumentLogic';
 import { getUploadTips } from '../components/StaticData';
-import { createUploadDocumentStyles } from '../styles/UploadDocument';
+import { useRoute } from '@react-navigation/native';
 
 export const UploadDocument: React.FC = () => {
-  const { colors } = useAppTheme();
   const { t } = useAppLocalization();
-  const styles = createUploadDocumentStyles(colors);
-
+  const route = useRoute();
   const tips = getUploadTips(t as TFunction<'translation'>);
 
-  const { handleBackPress, handleForm } = useDocumentScreenLogic();
+  const {
+    styles,
+    documentUploadBottomSheetRef,
+    handleBackPress,
+    handleForm,
+    handleCameraPress,
+    handleGalleryPress,
+    handleFilesPress,
+    isSelecting,
+  } = useUploadDocumentLogic({ route });
 
   return (
     <WrapperScreen>
@@ -54,6 +62,15 @@ export const UploadDocument: React.FC = () => {
       <ThemedButton onPress={handleForm} style={styles.button}>
         {t('uploadDocument.button')}
       </ThemedButton>
+      {/* Document upload Selection Bottom Sheet - Outside ScrollView */}
+      <PictureBottomSheet
+        bottomSheetRef={documentUploadBottomSheetRef}
+        onCameraPress={handleCameraPress}
+        onGalleryPress={handleGalleryPress}
+        onFilesPress={handleFilesPress}
+        onDrivePress={() => null} // Drive is not implemented for documents
+        isSelecting={isSelecting}
+      />
     </WrapperScreen>
   );
 };

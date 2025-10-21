@@ -23,6 +23,7 @@ export const createDocumentDetailsStyles = (
       flex: 1,
       paddingHorizontal: _scaleWidth(4),
       marginTop: SPACE.VERTICAL.CONTAINER_SPACING,
+      marginBottom: HPX(15),
     },
     content: {
       flexGrow: 1,
@@ -95,7 +96,9 @@ export const createDocumentDetailsStyles = (
       height: _scaleWidth(5),
       color: colors.PRIMARY,
     },
-    detailsSection: {},
+    detailsSection: {
+      marginTop: _scaleHeight(6),
+    },
     collectButtonSection: {
       marginTop: _scaleHeight(3),
       marginBottom: _scaleHeight(2),
@@ -177,6 +180,17 @@ export const createDocumentDetailsStyles = (
       opacity: 0.7,
     },
     // ✅ Loading screen styles
+    errorContainer: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingHorizontal: _scaleWidth(6),
+      paddingVertical: _scaleHeight(8),
+      backgroundColor: colors.BACKGROUND,
+      marginTop: HPX(10),
+      borderRadius: _scaleBorderRadius(2),
+      borderWidth: 1,
+      borderColor: colors.OUTLINE,
+    },
     loadingContainer: {
       flex: 1,
       justifyContent: 'center',
@@ -203,7 +217,6 @@ export const createDocumentDetailsStyles = (
       paddingVertical: HPX(3),
       flex: 1,
       justifyContent: 'flex-end',
-      zIndex: -1,
     },
     updateButton: {
       width: '100%',

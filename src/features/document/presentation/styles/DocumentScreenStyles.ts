@@ -13,7 +13,12 @@ export const createDocumentStyles = (colors: ColorScheme) =>
     separator: {
       height: HPX(22),
     },
-
+    headerContainer: {
+      marginBottom: HPX(16),
+    },
+    pdfLoadingText: {
+      marginTop: HPX(10),
+    },
     warningBox: {
       height: HPX(84),
       borderWidth: 1,
