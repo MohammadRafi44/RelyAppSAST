@@ -4,13 +4,7 @@ import { useAppTheme } from '@core/hooks';
 import { SPACE } from '@utils/designConstants';
 import { ColorScheme } from '@visuals/colors';
 import { FONT } from '@visuals/typography';
-import React, {
-  useEffect,
-  useRef,
-  useState,
-  forwardRef,
-  useImperativeHandle,
-} from 'react';
+import React, { useEffect, useRef, useState, forwardRef } from 'react';
 import { Animated, TextInput } from 'react-native';
 import { ThemedText } from './ThemedText';
 
@@ -29,40 +23,32 @@ interface FloatingLabelInputProps {
   style?: any;
 }
 
-export interface ThemeInputRef {
+export interface ThemedInputRef {
   focus: () => void;
   blur: () => void;
 }
 
-export const ThemeInput = forwardRef<ThemeInputRef, FloatingLabelInputProps>(
-  (
-    {
-      label,
-      value,
-      onChangeText,
-      placeholder,
-      error,
-      keyboardType = 'default',
-      secureTextEntry = false,
-      multiline = false,
-      numberOfLines = 1,
-      onSubmitEditing,
-      returnKeyType = 'next',
-      style,
-    },
-    ref,
-  ) => {
+export const ThemedInput = forwardRef<ThemedInputRef, FloatingLabelInputProps>(
+  ({
+    label,
+    value,
+    onChangeText,
+    placeholder,
+    error,
+    keyboardType = 'default',
+    secureTextEntry = false,
+    multiline = false,
+    numberOfLines = 1,
+    onSubmitEditing,
+    returnKeyType = 'next',
+    style,
+  }) => {
     const { colors } = useAppTheme();
     const styles = createFloatingLabelInputStyles(colors);
 
     const [isFocused, setIsFocused] = useState(false);
     const animatedValue = useRef(new Animated.Value(value ? 1 : 0)).current;
     const inputRef = useRef<TextInput>(null);
-
-    useImperativeHandle(ref, () => ({
-      focus: () => inputRef.current?.focus(),
-      blur: () => inputRef.current?.blur(),
-    }));
 
     useEffect(() => {
       Animated.timing(animatedValue, {

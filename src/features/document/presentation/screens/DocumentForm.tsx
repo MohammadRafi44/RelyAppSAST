@@ -5,14 +5,14 @@ import { Controller } from 'react-hook-form';
 import {
   ScreenHeader,
   ThemedButton,
-  ThemeInput,
+  ThemedInput,
   WrapperScreen,
   ThemedText,
   ThemedView,
   CustomDatePickerInput,
   CustomDatePickerInputRef,
 } from '@component';
-import { ThemeInputRef } from '@component/ThemInput';
+import { ThemedInputRef } from '@component/ThemedInput';
 import { useAppLocalization } from '@core/hooks';
 import { useDocumentFormLogic } from '../../hooks/useDocumentFormLogic';
 import CountryDropdown from '../../../emergencyContacts/presentation/components/CountryDropdown';
@@ -39,19 +39,19 @@ export const DocumentForm: React.FC = () => {
   } = useDocumentFormLogic({});
 
   // Refs for focusing
-  const passportRef = useRef<ThemeInputRef>(null);
+  const passportRef = useRef<ThemedInputRef>(null);
   const issueDateRef = useRef<CustomDatePickerInputRef>(null);
   const expiryDateRef = useRef<CustomDatePickerInputRef>(null);
   const countryRef = useRef<any>(null);
-  const birthRef = useRef<ThemeInputRef>(null);
-  const uidRef = useRef<ThemeInputRef>(null);
-  const fileNumberRef = useRef<ThemeInputRef>(null);
+  const birthRef = useRef<ThemedInputRef>(null);
+  const uidRef = useRef<ThemedInputRef>(null);
+  const fileNumberRef = useRef<ThemedInputRef>(null);
   const sponsorRef = useRef<any>(null);
   const emirateRef = useRef<any>(null);
-  const emirateIDRef = useRef<ThemeInputRef>(null);
-  const iloeNumberRef = useRef<ThemeInputRef>(null);
-  const driversLicenseNumberRef = useRef<ThemeInputRef>(null);
-  const driversLicenseTypeRef = useRef<ThemeInputRef>(null);
+  const emirateIDRef = useRef<ThemedInputRef>(null);
+  const iloeNumberRef = useRef<ThemedInputRef>(null);
+  const driversLicenseNumberRef = useRef<ThemedInputRef>(null);
+  const driversLicenseTypeRef = useRef<ThemedInputRef>(null);
 
   // ---------------------
   // DOCUMENT FORM SECTIONS
@@ -65,7 +65,7 @@ export const DocumentForm: React.FC = () => {
         name="passportNumber"
         rules={{ required: 'Passport Number is required' }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={passportRef}
             label="Passport Number"
             placeholder="Enter Passport Number"
@@ -140,7 +140,7 @@ export const DocumentForm: React.FC = () => {
         name="placeOfBirth"
         rules={{ required: 'Place of Birth is required' }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={birthRef}
             label="Place of Birth"
             placeholder="Enter Place of Birth"
@@ -166,7 +166,7 @@ export const DocumentForm: React.FC = () => {
           minLength: { value: 15, message: 'Must be 15 digits' },
         }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={uidRef}
             label="U ID Number"
             placeholder="Enter 15-digit UID Number"
@@ -232,7 +232,7 @@ export const DocumentForm: React.FC = () => {
           },
         }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={fileNumberRef}
             label="File Number"
             placeholder="Format: xxx/xxxx/x/xxxxx"
@@ -294,7 +294,7 @@ export const DocumentForm: React.FC = () => {
           },
         }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={emirateIDRef}
             label="Emirates ID Number"
             placeholder="xxx-xxxx-xxxxxxx-x"
@@ -382,7 +382,7 @@ export const DocumentForm: React.FC = () => {
         name="iloeNumber"
         rules={{ required: 'ILOE Number is required' }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={iloeNumberRef}
             label="ILOE Number"
             placeholder="Enter ILOE Number"
@@ -441,7 +441,7 @@ export const DocumentForm: React.FC = () => {
         name="driversLicenseNumber"
         rules={{ required: 'Drivers License Number is required' }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={driversLicenseNumberRef}
             label="Drivers License Number"
             placeholder="Enter Drivers License Number"
@@ -495,7 +495,7 @@ export const DocumentForm: React.FC = () => {
         name="driversLicenseType"
         rules={{ required: 'Drivers License Type is required' }}
         render={({ field: { onChange, value } }) => (
-          <ThemeInput
+          <ThemedInput
             ref={driversLicenseTypeRef}
             label="Drivers License Type"
             placeholder="Enter Drivers License Type"

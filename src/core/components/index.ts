@@ -13,10 +13,9 @@ export { ThemeToggle } from './ThemeToggle';
 export { LanguageToggle } from './LanguageToggle';
 export { ThemedIconButton } from './ThemedIconButton';
 export { BottomSheetModal } from './BottomSheetModal';
-export { ThemeInput } from './ThemInput';
+export { ThemedInput } from './ThemedInput';
 export { default as PictureBottomSheet } from './PictureBottomSheet';
 export { default as FileItem } from './FileItem';
-export { DatePickerInput } from './DatePickerInput';
 export { RedirectionTile } from './RedirectionTile';
 export { StatusBanner } from './StatusBanner';
 export {

@@ -23,13 +23,7 @@ interface StatusBannerProps {
   onPress?: () => void;
 }
 
-interface BannerContentProps extends StatusBannerProps {
-  colors: ColorScheme;
-  isRTL: boolean;
-}
-
-// ✅ Move BannerContent OUTSIDE StatusBanner
-const BannerContent: React.FC<BannerContentProps> = ({
+export const StatusBanner: React.FC<StatusBannerProps> = ({
   title,
   subtitle,
   icon,
@@ -38,12 +32,13 @@ const BannerContent: React.FC<BannerContentProps> = ({
   borderColor,
   dividerColor,
   remarks,
-  colors,
-  isRTL,
+  onPress,
 }) => {
+  const { colors } = useAppTheme();
+  const { isRTL } = useAppLocalization();
   const styles = createStyles(colors, isRTL);
 
-  return (
+  const BannerContent = () => (
     <ThemedView
       style={[
         styles.container,
@@ -53,13 +48,16 @@ const BannerContent: React.FC<BannerContentProps> = ({
       overrideTheme
     >
       <ThemedView style={styles.content} overrideTheme>
+        {/* Icon Section */}
         {icon && (
           <ThemedView style={styles.iconContainer} overrideTheme>
             {icon}
           </ThemedView>
         )}
 
+        {/* Text Content Section */}
         <ThemedView style={styles.textContainer} overrideTheme>
+          {/* Title */}
           <ThemedText
             variant="onSurface"
             style={styles.title}
@@ -68,6 +66,7 @@ const BannerContent: React.FC<BannerContentProps> = ({
             {title}
           </ThemedText>
 
+          {/* Subtitle */}
           {subtitle && (
             <ThemedText
               variant="onSurfaceVariant"
@@ -79,6 +78,7 @@ const BannerContent: React.FC<BannerContentProps> = ({
           )}
         </ThemedView>
 
+        {/* Right Icon Section */}
         {rightIcon && (
           <ThemedView style={styles.rightIconContainer} overrideTheme>
             {rightIcon}
@@ -86,51 +86,48 @@ const BannerContent: React.FC<BannerContentProps> = ({
         )}
       </ThemedView>
 
+      {/* Divider (full width) */}
       {remarks && (
-        <>
-          <ThemedView
-            style={[
-              styles.fullWidthDivider,
-              dividerColor && { backgroundColor: dividerColor },
-            ]}
-            overrideTheme
-          />
-          <ThemedView style={styles.remarksContainer} overrideTheme>
-            <ThemedText
-              variant="onSurfaceVariant"
-              style={styles.remarksLabel}
-              size={ETextVariant.Size_01_Weight_400}
-            >
-              {remarks.label}
-            </ThemedText>
-            <ThemedText
-              variant="onSurface"
-              style={styles.remarksContent}
-              size={ETextVariant.Size_02_Weight_400}
-            >
-              {remarks.content}
-            </ThemedText>
-          </ThemedView>
-        </>
+        <ThemedView
+          style={[
+            styles.fullWidthDivider,
+            dividerColor && { backgroundColor: dividerColor },
+          ]}
+          overrideTheme
+        />
+      )}
+
+      {/* Remarks Section */}
+      {remarks && (
+        <ThemedView style={styles.remarksContainer} overrideTheme>
+          <ThemedText
+            variant="onSurfaceVariant"
+            style={styles.remarksLabel}
+            size={ETextVariant.Size_01_Weight_400}
+          >
+            {remarks.label}
+          </ThemedText>
+          <ThemedText
+            variant="onSurface"
+            style={styles.remarksContent}
+            size={ETextVariant.Size_02_Weight_400}
+          >
+            {remarks.content}
+          </ThemedText>
+        </ThemedView>
       )}
     </ThemedView>
   );
-};
 
-// ✅ Now StatusBanner is purely a wrapper
-export const StatusBanner: React.FC<StatusBannerProps> = props => {
-  const { colors } = useAppTheme();
-  const { isRTL } = useAppLocalization();
-
-  if (props.onPress) {
+  if (onPress) {
     return (
-      <TouchableOpacity onPress={props.onPress} activeOpacity={0.7}>
-        <BannerContent {...props} colors={colors} isRTL={isRTL} />
+      <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
+        <BannerContent />
       </TouchableOpacity>
     );
   }
 
-  return <BannerContent {...props} colors={colors} isRTL={isRTL} />;
+  return <BannerContent />;
 };
 
 const createStyles = (colors: ColorScheme, isRTL: boolean) =>
@@ -140,7 +137,7 @@ const createStyles = (colors: ColorScheme, isRTL: boolean) =>
       paddingHorizontal: WPX(16),
       paddingVertical: HPX(10),
       marginBottom: HPX(16),
-      backgroundColor: colors.ERROR90,
+      backgroundColor: colors.ERROR90, // Default light red background
     },
     content: {
       flexDirection: isRTL ? 'row-reverse' : 'row',
@@ -173,7 +170,7 @@ const createStyles = (colors: ColorScheme, isRTL: boolean) =>
       backgroundColor: colors.NEUTRAL_GRAY,
       marginTop: HPX(8),
       marginBottom: HPX(8),
-      alignSelf: 'stretch',
+      alignSelf: 'stretch', // full width inside parent
     },
     remarksContainer: {
       marginTop: HPX(4),

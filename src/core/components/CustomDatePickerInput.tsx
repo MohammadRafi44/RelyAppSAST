@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useImperativeHandle } from 'react';
+import React, { useState, forwardRef } from 'react';
 import { TouchableOpacity } from 'react-native';
 import DatePicker, { useDefaultStyles } from 'react-native-ui-datepicker';
 import dayjs from 'dayjs';
@@ -27,27 +27,19 @@ export const CustomDatePickerInput = forwardRef<
   CustomDatePickerInputRef,
   CustomDatePickerInputProps
 >(
-  (
-    {
-      label,
-      placeholder = 'Select Date',
-      value,
-      onChange,
-      error,
-      minimumDate: _minimumDate,
-      maximumDate: _maximumDate,
-    },
-    ref,
-  ) => {
+  ({
+    label,
+    placeholder = 'Select Date',
+    value,
+    onChange,
+    error,
+    minimumDate: _minimumDate,
+    maximumDate: _maximumDate,
+  }) => {
     const { colors } = useAppTheme();
     const [showPicker, setShowPicker] = useState(false);
     const styles = createCustomDatePickerInputStyles(colors);
     const defaultStyles = useDefaultStyles();
-
-    useImperativeHandle(ref, () => ({
-      focus: () => setShowPicker(true),
-      blur: () => setShowPicker(false),
-    }));
 
     const handleDateChange = (params: { date: any }) => {
       if (params.date) {

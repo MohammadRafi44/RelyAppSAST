@@ -137,7 +137,7 @@ export const transformFormDataToUploadPayload = (
     attachments.push({
       Name: `${position}_page.${fileExtension}`,
       FileLength: cleanBase64.length,
-      FileContentType: image.mimeType || 'image/jpeg',
+      FileContentType: 'image/jpeg',
       FileContent: cleanBase64,
       Description: description,
     });
@@ -234,7 +234,7 @@ export const transformFormDataToUpdatePayload = (
       AttachmentId: existingAttachmentId ?? 0,
       FileLength: cleanBase64.length,
       Name: `${position}_document.${fileExtension}`,
-      FileContentType: image.mimeType || 'image/jpeg',
+      FileContentType: 'image/jpeg',
       FileContent: cleanBase64,
     });
   };
