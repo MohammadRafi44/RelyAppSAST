@@ -13,6 +13,7 @@ import { isValidFileFormat } from '../utils/recordUtils';
 import { createUploadDocumentStyles } from '../presentation/styles/UploadDocument';
 import { useDispatch } from 'react-redux';
 import { setDocumentType, setDocumentAction } from '../state/documentState';
+import { types } from '@react-native-documents/picker';
 
 interface UseUploadDocumentLogicProps {
   route?: {
@@ -69,7 +70,7 @@ export const useUploadDocumentLogic = ({
 
   const documentType = route?.params?.documentType;
   const documentAction = route?.params?.documentAction;
-
+  const fileTypes: string[] = [types.images, types.pdf];
   const {
     selectedImage,
     isSelecting,
@@ -77,7 +78,7 @@ export const useUploadDocumentLogic = ({
     selectFromGallery,
     selectFromFiles,
     clearSelectedImage,
-  } = useImageSelection();
+  } = useImageSelection(fileTypes);
 
   useEffect(() => {
     if (documentType) {

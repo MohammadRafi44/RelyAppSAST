@@ -40,6 +40,7 @@ import {
   HealthIcon,
 } from '@assets/svgs';
 import { SvgProps } from 'react-native-svg';
+import { types } from '@react-native-documents/picker';
 
 interface DocumentDetailsScreenLogicProps {
   route?: {
@@ -132,6 +133,7 @@ export const useDocumentDetailsScreenLogic = ({
     useSelector(
       (state: RootState) => state.auth.employeeDetails?.EmployeeNumber,
     ) || '90029520'; // Fallback to your employee ID
+  const fileTypes: string[] = [types.images, types.pdf];
 
   // Image selection hook
   const {
@@ -141,8 +143,7 @@ export const useDocumentDetailsScreenLogic = ({
     selectFromFiles,
     isSelecting,
     clearSelectedImage,
-  } = useImageSelection();
-
+  } = useImageSelection(fileTypes);
   // Bottom sheet ref for document update
   const documentUpdateBottomSheetRef = useRef<BottomSheet | null>(null);
   const [pendingNavigation, setPendingNavigation] = useState<string | null>(

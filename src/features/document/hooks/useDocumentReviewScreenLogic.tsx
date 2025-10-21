@@ -37,6 +37,7 @@ interface DocumentReviewScreenLogic {
     name?: string;
     type?: string;
     size?: number;
+    base64?: string;
   };
   documentType?: string;
   isProcessing: boolean;

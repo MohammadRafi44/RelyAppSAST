@@ -21,6 +21,12 @@ export const createDocumentReviewStyles = (
     mainContent: {
       flex: 1,
     },
+    pdfViewer: {
+      width: '100%',
+      height: 500,
+      borderRadius: 8,
+      backgroundColor: '#f2f2f2',
+    },
     questionSection: {
       marginTop: HPX(16),
       marginBottom: HPX(6),
