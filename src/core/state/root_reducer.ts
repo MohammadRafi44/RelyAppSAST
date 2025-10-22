@@ -8,7 +8,8 @@ import common_types from '@core/types/common_types';
 import {
   AGFS_COMMUNICATION_API,
   COMMUNICATION_OTP_API,
-  HUMAN_RESOURCES_API,
+  HUMAN_RESOURCES_EMPLOYEE_API,
+  HUMAN_RESOURCES_UTILITY_API,
 } from '../config/api_config';
 
 // Combine multiple reducers
@@ -20,7 +21,10 @@ const appReducer = combineReducers({
   document: documentReducer,
   [AGFS_COMMUNICATION_API.reducerPath]: AGFS_COMMUNICATION_API.reducer,
   [COMMUNICATION_OTP_API.reducerPath]: COMMUNICATION_OTP_API.reducer,
-  [HUMAN_RESOURCES_API.reducerPath]: HUMAN_RESOURCES_API.reducer,
+  [HUMAN_RESOURCES_EMPLOYEE_API.reducerPath]:
+    HUMAN_RESOURCES_EMPLOYEE_API.reducer,
+  [HUMAN_RESOURCES_UTILITY_API.reducerPath]:
+    HUMAN_RESOURCES_UTILITY_API.reducer,
 });
 
 // Define the RootState type

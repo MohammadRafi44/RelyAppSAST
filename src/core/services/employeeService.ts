@@ -1,5 +1,5 @@
 import { endPoints } from '@config/endpoints';
-import { HUMAN_RESOURCES_API } from '@core/config/api_config';
+import { HUMAN_RESOURCES_EMPLOYEE_API } from '@core/config/api_config';
 import { DocumentType } from '@core/types/DocumentType';
 
 /**
@@ -9,7 +9,7 @@ import { DocumentType } from '@core/types/DocumentType';
  * This service contains functions that are used across multiple features.
  */
 
-const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
+const extendedApi = HUMAN_RESOURCES_EMPLOYEE_API.injectEndpoints({
   endpoints: builder => ({
     getEmployeeRecord: builder.mutation<
       any,

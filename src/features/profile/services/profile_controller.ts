@@ -1,5 +1,5 @@
 import { endPoints } from '@core/config/endpoints';
-import { HUMAN_RESOURCES_API } from '@core/config/api_config';
+import { HUMAN_RESOURCES_EMPLOYEE_API } from '@core/config/api_config';
 import {
   ProfilePictureResponse,
   ProfilePictureRequest,
@@ -8,7 +8,10 @@ import {
   EmployeeDetailsRequest,
   EmployeeDetailsResponse,
 } from '../types/api_types';
-import { setProfilePicture, setEmployeeDetails } from 'src/features/auth/state/auth_slice';
+import {
+  setProfilePicture,
+  setEmployeeDetails,
+} from 'src/features/auth/state/auth_slice';
 import { convertBase64ToDataUrl } from '@core/utils/helper_functions';
 import { API_TAGS } from '@config/api_tags';
 
@@ -18,7 +21,7 @@ import { API_TAGS } from '@config/api_tags';
  * API endpoints for profile-related operations.
  */
 
-const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
+const extendedApi = HUMAN_RESOURCES_EMPLOYEE_API.injectEndpoints({
   endpoints: builder => ({
     // Get Profile Picture
     getProfilePicture: builder.query<
@@ -57,7 +60,7 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           return { error: { status: 'FETCH_ERROR', error: String(error) } };
         }
       },
-      providesTags: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE]
+      providesTags: [API_TAGS.HUMAN_RESOURCES_EMPLOYEE.PROFILE_PICTURE],
     }),
     // Update Profile Picture
     updateProfilePicture: builder.mutation<
@@ -100,57 +103,66 @@ const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
           return { error: { status: 'FETCH_ERROR', error: String(error) } };
         }
       },
-      invalidatesTags: [API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE]
+      invalidatesTags: [API_TAGS.HUMAN_RESOURCES_EMPLOYEE.PROFILE_PICTURE],
     }),
-     // Get Employee Details
-     getEmployeeDetails: builder.query<
-       EmployeeDetailsResponse,
-       EmployeeDetailsRequest
-     >({
-       queryFn: async (
-         { employeeNumber, details },
-         { getState, dispatch },
-         extraOptions,
-         baseQuery,
-       ) => {
-         try {
-           const result = await baseQuery({
-             url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
-             method: 'POST',
-             headers: {
-               'Content-Type': 'application/json',
-               'Cache-Control': 'no-cache',
-               'Ocp-Apim-Subscription-Key': '8c7d760e030a4d5da3c56c0653ce14c8', // Employee details specific key
-             },
-             body: {
-               Details: details || ['phones', 'names', 'addresses', 'emails', 'workRelationships.assignments'],
-             },
-           });
+    // Get Employee Details
+    getEmployeeDetails: builder.query<
+      EmployeeDetailsResponse,
+      EmployeeDetailsRequest
+    >({
+      queryFn: async (
+        { employeeNumber, details },
+        { getState, dispatch },
+        extraOptions,
+        baseQuery,
+      ) => {
+        try {
+          const result = await baseQuery({
+            url: endPoints.GET_EMPLOYEE_DETAILS(employeeNumber),
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Cache-Control': 'no-cache',
+              'Ocp-Apim-Subscription-Key': '8c7d760e030a4d5da3c56c0653ce14c8', // Employee details specific key
+            },
+            body: {
+              Details: details || [
+                'phones',
+                'names',
+                'addresses',
+                'emails',
+                'workRelationships.assignments',
+              ],
+            },
+          });
 
-           if (result.error) {
-             return { error: result.error };
-           }
+          if (result.error) {
+            return { error: result.error };
+          }
 
-           const responseData = result.data as EmployeeDetailsResponse;
+          const responseData = result.data as EmployeeDetailsResponse;
 
-           // Dispatch employee details to auth state
-           dispatch(setEmployeeDetails(responseData.Data));
-           console.log('Employee details response data to be added to auth state', responseData);
+          // Dispatch employee details to auth state
+          dispatch(setEmployeeDetails(responseData.Data));
+          console.log(
+            'Employee details response data to be added to auth state',
+            responseData,
+          );
 
-           return { data: responseData };
-         } catch (error) {
-           return { error: { status: 'FETCH_ERROR', error: String(error) } };
-         }
-       },
-       providesTags: [API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS]
-     }),
+          return { data: responseData };
+        } catch (error) {
+          return { error: { status: 'FETCH_ERROR', error: String(error) } };
+        }
+      },
+      providesTags: [API_TAGS.HUMAN_RESOURCES_EMPLOYEE.EMPLOYEE_DETAILS],
+    }),
   }),
   overrideExisting: true,
 });
 
-export const { 
-  useGetProfilePictureQuery, 
+export const {
+  useGetProfilePictureQuery,
   useUpdateProfilePictureMutation,
   useGetEmployeeDetailsQuery,
-  useLazyGetEmployeeDetailsQuery
+  useLazyGetEmployeeDetailsQuery,
 } = extendedApi;

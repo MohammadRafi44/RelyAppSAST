@@ -16,5 +16,6 @@ export const getCommonHeaders = () => ({
 export const API_BASE_URLS = {
   AGFS_COMMUNICATION: 'https://api-uat.al-ghurair.com/agfs/communication/v1',
   COMMUNICATION_OTP: 'https://api-uat.al-ghurair.com/communication/otp/v1',
-  HUMAN_RESOURCES: 'https://api-uat.al-ghurair.com/humanresource/employee/v1',
+  HUMAN_RESOURCES_EMPLOYEE: 'https://api-uat.al-ghurair.com/humanresource/employee/v1',
+  HUMAN_RESOURCES_UTILITY: 'https://api-uat.al-ghurair.com/humanresource/utility/v1',
 } as const;

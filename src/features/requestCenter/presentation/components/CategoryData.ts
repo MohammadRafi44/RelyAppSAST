@@ -445,18 +445,3 @@ export const getCategories = (t: TFunction<'translation'>) => [
     "IsPartialSuccess": false
 }
 ];
-
-export const getUploadTips = (t: TFunction) => [
-  {
-    id: 'tip1',
-    text: t('uploadDocument.tips.tip1'),
-  },
-  {
-    id: 'tip2',
-    text: t('uploadDocument.tips.tip2'),
-  },
-  {
-    id: 'tip3',
-    text: t('uploadDocument.tips.tip3'),
-  },
-];

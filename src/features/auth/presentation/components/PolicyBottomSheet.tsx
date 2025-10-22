@@ -4,8 +4,8 @@ import { useAppLocalization, useAppTheme } from '@core/hooks';
 import {
   BottomSheetModal,
   BottomSheetBackdrop,
-  BottomSheetScrollView,
 } from '@gorhom/bottom-sheet';
+import { ScrollView } from 'react-native';
 import React, { useState, useCallback } from 'react';
 import { createPolicySheetStyles } from '../styles/policySheetStyles';
 import { ETextVariant } from '@visuals/app_fonts';
@@ -13,7 +13,7 @@ import { CloseIcon } from '@assets/svgs';
 import RenderHtml from 'react-native-render-html';
 import { Dimensions } from 'react-native';
 import { ActivityIndicator } from 'react-native';
-import { fetch } from 'react-native-ssl-pinning';
+// import { fetch } from 'react-native-ssl-pinning';
 
 interface Props {
   bottomSheetRef: React.RefObject<BottomSheetModal>;
@@ -42,22 +42,19 @@ const PolicyBottomSheet: React.FC<Props> = ({
     setContentLoaded(false);
     
     try {
-      // Try CMS first with SSL pinning
+      // Try CMS first with regular fetch (SSL pinning disabled for now)
       const cmsUrl = `https://a3a4a6a24849b41b19bd6848c132a9d2-1008302639.me-central-1.elb.amazonaws.com/wcm/connect/agfs/agfs_employeeapp/general?cmpntid=f6849d7c-da41-48fd-9619-b7c6feb0aafc&srv=cmpnt&source=library&WCM_Page.ResetAll=TRUE&CACHE=NONE&CONTENTCACHE=NONE&CONNECTORCACHE=NONE&subtype=json&CONTENTKEY=${contentKey}`;
       
-      console.log('Attempting SSL pinning fetch from CMS...');
+      console.log('Attempting regular fetch from CMS...');
       const response = await fetch(cmsUrl, {
         method: 'GET',
-        sslPinning: {
-          certs: ['cms_certificate'], // Certificate name without extension
-        },
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         },
       });
       const data = await response.json();
-      console.log('SSL pinning fetch successful');
+      console.log('Regular fetch successful');
       
       // Extract content from CMS response
       if (data && data.ContentValue) {
@@ -72,7 +69,7 @@ const PolicyBottomSheet: React.FC<Props> = ({
       setContentLoaded(true);
       
     } catch (error) {
-      console.log('SSL pinning fetch failed, falling back to local file:', error);
+      console.log('Regular fetch failed, falling back to local file:', error);
       
       // Fallback to local file
       try {
@@ -121,7 +118,8 @@ const PolicyBottomSheet: React.FC<Props> = ({
       ref={bottomSheetRef}
       backdropComponent={renderBackdrop}
       enablePanDownToClose
-      snapPoints={['90%']}
+      snapPoints={['80%']}
+      enableDynamicSizing={false}
       backgroundStyle={styles.bottomSheetBackgroundStyle}
       handleIndicatorStyle={styles.handleIndicatorStyles}
       onChange={handleSheetChanges}
@@ -141,15 +139,13 @@ const PolicyBottomSheet: React.FC<Props> = ({
         </ThemedView>
 
         {/* Content */}
-        <BottomSheetScrollView
+        <ScrollView
           showsVerticalScrollIndicator={true}
           contentContainerStyle={styles.scrollContainer}
-          style={{ flex: 1 }}
+          style={styles.scrollViewStyle}
           nestedScrollEnabled={true}
           bounces={true}
-          overScrollMode="auto"
           keyboardShouldPersistTaps="handled"
-          scrollEventThrottle={16}
         >
           {isLoading ? (
             <ThemedView style={styles.loadingContainer}>
@@ -180,7 +176,7 @@ const PolicyBottomSheet: React.FC<Props> = ({
                 }}
               />
               {/* Spacer to ensure content is fully scrollable */}
-              <ThemedView style={{ height: 200 }} />
+              <ThemedView style={styles.spacerStyle} />
             </>
           ) : (
             <ThemedView style={styles.errorContainer}>
@@ -192,7 +188,7 @@ const PolicyBottomSheet: React.FC<Props> = ({
               </ThemedText> */}
             </ThemedView>
           )}
-        </BottomSheetScrollView>
+        </ScrollView>
       </ThemedView>
     </BottomSheetModal>
   );

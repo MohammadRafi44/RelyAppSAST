@@ -28,7 +28,7 @@ export { SosScreen } from '../../features/sos';
 export { LeaveOverviewScreen } from '../../features/leaveManagement';
 export { LeaveCalendarScreen } from '../../features/leaveManagement';
 export { LeaveDetailsScreen } from '../../features/leaveManagement';
-export { CreateRequestScreen } from '../../features/requestCenter';
+export { CreateRequestScreen, CreateRequestReasonScreen } from '../../features/requestCenter';
 export { PastLeaveScreen } from '../../features/leaveManagement';
 export { LeaveTypeSelectionScreen } from '../../features/leaveManagement';
 export { LeaveRequestScreen } from '../../features/leaveManagement';

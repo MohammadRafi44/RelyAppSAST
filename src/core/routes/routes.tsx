@@ -29,6 +29,7 @@ export default {
   LEAVE_CALENDAR_SCREEN: 'LeaveCalendarScreen',
   LEAVE_DETAILS_SCREEN: 'LeaveDetailsScreen',
   CREATE_REQUEST_SCREEN: 'CreateRequestScreen',
+  CREATE_REQUEST_REASON_SCREEN: 'CreateRequestReasonScreen',
   PAST_LEAVE_SCREEN: 'PastLeaveScreen',
   LEAVE_TYPE_SELECTION_SCREEN: 'LeaveTypeSelectionScreen',
   LEAVE_REQUEST_SCREEN: 'LeaveRequestScreen',
