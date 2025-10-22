@@ -6,7 +6,7 @@ import { persistReducer, persistStore } from 'redux-persist';
 import {
   AGFS_COMMUNICATION_API,
   COMMUNICATION_OTP_API,
-  HUMAN_RESOURCES_API,
+  HUMAN_RESOURCES_EMPLOYEE_API,
 } from '@core/config/api_config';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState } from './root_reducer';
@@ -28,7 +28,7 @@ export const store = configureStore({
     }).concat(
       AGFS_COMMUNICATION_API.middleware,
       COMMUNICATION_OTP_API.middleware,
-      HUMAN_RESOURCES_API.middleware,
+      HUMAN_RESOURCES_EMPLOYEE_API.middleware,
     ),
 });
 

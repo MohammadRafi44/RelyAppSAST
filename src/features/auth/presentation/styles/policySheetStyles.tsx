@@ -96,4 +96,10 @@ export const createPolicySheetStyles = (
       fontSize: _fontPX(14),
       lineHeight: 20,
     },
+    scrollViewStyle: {
+      flex: 1,
+    },
+    spacerStyle: {
+      height: HPX(200),
+    },
   });

@@ -156,7 +156,10 @@ const baseQueryWithErrorHandling = (baseQuery: any) => {
 
 export const AGFS_COMMUNICATION_API_BASE_URL = API_BASE_URLS.AGFS_COMMUNICATION;
 export const COMMUNICATION_OTP_BASE_URL = API_BASE_URLS.COMMUNICATION_OTP;
-export const HUMAN_RESOURCES_BASE_URL = API_BASE_URLS.HUMAN_RESOURCES;
+export const HUMAN_RESOURCES_EMPLOYEE_BASE_URL =
+  API_BASE_URLS.HUMAN_RESOURCES_EMPLOYEE;
+export const HUMAN_RESOURCES_UTILITY_BASE_URL =
+  API_BASE_URLS.HUMAN_RESOURCES_UTILITY;
 
 export const AGFS_COMMUNICATION_API = createApi({
   reducerPath: 'AGFS_COMMUNICATION_API',
@@ -176,15 +179,24 @@ export const COMMUNICATION_OTP_API = createApi({
   tagTypes: [''],
 });
 
-export const HUMAN_RESOURCES_API = createApi({
-  reducerPath: 'HUMAN_RESOURCES_API',
+export const HUMAN_RESOURCES_EMPLOYEE_API = createApi({
+  reducerPath: 'HUMAN_RESOURCES_EMPLOYEE_API',
   baseQuery: baseQueryWithErrorHandling(
-    createBaseQueryWithRetry(HUMAN_RESOURCES_BASE_URL),
+    createBaseQueryWithRetry(HUMAN_RESOURCES_EMPLOYEE_BASE_URL),
   ), // ✅ Using retry logic + global error handling
   endpoints: () => ({}),
   tagTypes: [
-    API_TAGS.HUMAN_RESOURCES.PROFILE_PICTURE,
-    API_TAGS.HUMAN_RESOURCES.EMPLOYEE_DETAILS,
-    API_TAGS.HUMAN_RESOURCES.EMERGENCY_CONTACTS,
+    API_TAGS.HUMAN_RESOURCES_EMPLOYEE.PROFILE_PICTURE,
+    API_TAGS.HUMAN_RESOURCES_EMPLOYEE.EMPLOYEE_DETAILS,
+    API_TAGS.HUMAN_RESOURCES_EMPLOYEE.EMERGENCY_CONTACTS,
   ],
+});
+
+export const HUMAN_RESOURCES_UTILITY_API = createApi({
+  reducerPath: 'HUMAN_RESOURCES_UTILITY_API',
+  baseQuery: baseQueryWithErrorHandling(
+    createBaseQueryWithRetry(HUMAN_RESOURCES_UTILITY_BASE_URL),
+  ), // ✅ Using retry logic + global error handling
+  endpoints: () => ({}),
+  tagTypes: [API_TAGS.HUMAN_RESOURCES_UTILITY.LOOK_UP_VALUES],
 });

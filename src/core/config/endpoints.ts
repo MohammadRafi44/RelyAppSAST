@@ -3,9 +3,11 @@ export const endPoints = {
   GENERATE_AND_SENDOTP: '/otp/generate',
   VERIFY_OTP: '/otp/verification',
   RESEND_SMS_OTP: '/ResendSMSOTP',
+
   //COMMUNICATION_OTP_API
   SEND_OTP: '/api/otp/send',
-  //HUMAN_RESOURCES_API
+
+  //HUMAN_RESOURCES_EMPLOYEE_API
   RETRIEVE_EMPLOYEE_RECORD: (employeeNumber: string, recordType: string) =>
     `/${employeeNumber}/documents/${recordType}?&limit=5&offset=0`,
   DOWNLOAD_DOCUMENT: (
@@ -30,4 +32,7 @@ export const endPoints = {
     `/${employeeId}/contacts/create`,
   UPDATE_RECORD_DETAIL: (employeeId: number, documentId: number) =>
     `/${employeeId}/documents/${documentId}`,
+
+  //HUMAN_RESOURCES_EMPLOYEE_API
+  GET_LOOK_UP_VALUES: (type: string) => `/lov/${type}`,
 };

@@ -1,5 +1,5 @@
 import { endPoints } from '@config/endpoints';
-import { HUMAN_RESOURCES_API } from '@core/config/api_config';
+import { HUMAN_RESOURCES_EMPLOYEE_API } from '@core/config/api_config';
 /**
  * Document Controller
  *
@@ -7,7 +7,7 @@ import { HUMAN_RESOURCES_API } from '@core/config/api_config';
  * Uses DocumentType enum for type-safe record type specification.
  */
 
-const extendedApi = HUMAN_RESOURCES_API.injectEndpoints({
+const extendedApi = HUMAN_RESOURCES_EMPLOYEE_API.injectEndpoints({
   endpoints: builder => ({
     downloadDocument: builder.mutation<
       any,

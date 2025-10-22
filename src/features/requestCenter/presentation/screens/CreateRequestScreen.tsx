@@ -35,13 +35,14 @@ import {
   RequestType,
   RequestTypeEnum,
 } from '../../../requestCenter/types/request_types';
+import ConfirmationSheet from '@component/ConfirmationSheet';
 export const CreateRequestScreen: React.FC = () => {
   const { colors } = useAppTheme();
   const { t } = useAppLocalization();
   const styles = createRequestScreenStyles(colors);
   const sections = getCategories(t as TFunction<'translation'>);
   const categories = sections[0]?.Data?.Items || []; // Extract Items from API response
-  
+
   const {
     handleBackPress,
     // handleDocumentPress,
@@ -53,6 +54,7 @@ export const CreateRequestScreen: React.FC = () => {
     handleCancel,
     bottomSheetRef,
     handleBottomSheetContinue,
+    handleBottomSheetCancel,
   } = useCreateRequestScreenLogic();
 
   const renderRequestTypeItem = ({ item }: { item: any }) => {
@@ -135,12 +137,14 @@ export const CreateRequestScreen: React.FC = () => {
       </ThemedView>
 
       {/* Bottom Sheet for Offboarding Queries */}
-      <InfoBottomSheet
+      <ConfirmationSheet
         bottomSheetRef={bottomSheetRef as React.RefObject<BottomSheetModal>}
         title={t('requestCenter.offboardingBottomSheet.title')}
         message={t('requestCenter.offboardingBottomSheet.message')}
-        onButtonPress={handleBottomSheetContinue}
-        buttonLabel={t('requestCenter.offboardingBottomSheet.continue')}
+        onConfirm={handleBottomSheetContinue}
+        confirmLabel={t('requestCenter.offboardingBottomSheet.continue')}
+        onCancel={handleBottomSheetCancel}
+        cancelLabel={t('requestCenter.offboardingBottomSheet.cancel')}
       />
     </WrapperScreen>
   );

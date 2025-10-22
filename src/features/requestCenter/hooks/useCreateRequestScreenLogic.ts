@@ -32,7 +32,7 @@ export const useCreateRequestScreenLogic = () => {
       }
       
       // Navigate to leave request screen with selected leave type
-      navigate(routes.LEAVE_REQUEST_SCREEN, {
+      navigate(routes.CREATE_REQUEST_REASON_SCREEN, {
         requestType: selectedRequestType,
       });
     }
@@ -41,9 +41,14 @@ export const useCreateRequestScreenLogic = () => {
   const handleBottomSheetContinue = () => {
     // Close bottom sheet and navigate to next screen
     bottomSheetRef.current?.dismiss();
-    navigate(routes.LEAVE_REQUEST_SCREEN, {
+    navigate(routes.CREATE_REQUEST_REASON_SCREEN, {
       requestType: selectedRequestType,
     });
+  };
+
+  const handleBottomSheetCancel = () => {
+    // Close bottom sheet
+    bottomSheetRef.current?.dismiss();
   };
 
   const handleCancel = () => {
@@ -65,5 +70,6 @@ export const useCreateRequestScreenLogic = () => {
     handleCancel,
     bottomSheetRef,
     handleBottomSheetContinue,
+    handleBottomSheetCancel,
   };
 };

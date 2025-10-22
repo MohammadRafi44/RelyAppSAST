@@ -94,7 +94,8 @@ const createBottomNavigatorStyles = (colors: ColorScheme, isRTL: boolean) =>
     tabBar: {
       backgroundColor: colors.WHITE,
       borderTopWidth: 0,
-      borderRadius: WPX(16),
+      borderTopLeftRadius: WPX(16),
+      borderTopRightRadius: WPX(16),
       shadowColor: colors.BLACK,
       shadowOffset: {
         width: 0,
@@ -103,6 +104,7 @@ const createBottomNavigatorStyles = (colors: ColorScheme, isRTL: boolean) =>
       shadowOpacity: 0.1,
       shadowRadius: 8,
       elevation: 5,
+      height: HPX(70),
     },
     iconContainer: {
       width: WPX(46),
