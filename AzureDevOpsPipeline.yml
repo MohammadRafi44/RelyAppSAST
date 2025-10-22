@@ -1,0 +1,32 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSpec: '20.x'
+  displayName: 'Use Node.js'
+
+# (optional) Helpful for type-aware rules; safe to skip if you want it even faster
+- script: npm ci
+  displayName: 'Install deps'
+
+# Uses your service connection = "sonarcloud"
+- task: SonarCloudPrepare@3
+  displayName: 'SonarCloud: Prepare (CLI mode)'
+  inputs:
+    SonarCloud: 'sonarcloud'      # <- your service connection name
+    organization: 'agfs'
+    scannerMode: 'CLI'
+    configMode: 'file'            # reads sonar-project.properties
+
+- task: SonarCloudAnalyze@3
+  displayName: 'SonarCloud: Analyze'
+
+- task: SonarCloudPublish@3
+  displayName: 'SonarCloud: Publish Quality Gate'
+  inputs:
+    pollingTimeoutSec: '300'
