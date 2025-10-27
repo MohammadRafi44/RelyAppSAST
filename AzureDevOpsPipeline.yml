@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  vmImage: Hosted Agent     
+  name: Azure Pipelines      
 
 steps:
 - task: NodeTool@0
