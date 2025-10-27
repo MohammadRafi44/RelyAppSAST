@@ -2,7 +2,7 @@ trigger:
 - main
 
 pool:
-  vmImage: ubuntu-latest     
+  vmImage: Hosted Agent     
 
 steps:
 - task: NodeTool@0
