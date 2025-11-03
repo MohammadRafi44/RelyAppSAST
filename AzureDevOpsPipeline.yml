@@ -1,22 +1,22 @@
-# Build from GitHub repo: https://github.com/MohammadRafi44/RelyAppSAST
+# # Build from GitHub repo: https://github.com/MohammadRafi44/RelyAppSAST
 
-resources:
-  repositories:
-    - repository: relyapp               # alias you will checkout below
-      type: github
-      name: MohammadRafi44/RelyAppSAST # owner/repo
-      ref: refs/heads/main
-      endpoint: github-connection      # <-- your GitHub service connection
-      # Trigger this pipeline when the GitHub repo changes:
-      trigger:
-        branches:
-          include:
-            - main
-            - develop
-            - 'feature/*'
+# resources:
+#   repositories:
+#     - repository: relyapp               # alias you will checkout below
+#       type: github
+#       name: MohammadRafi44/RelyAppSAST # owner/repo
+#       ref: refs/heads/main
+#       endpoint: github-connection      # <-- your GitHub service connection
+#       # Trigger this pipeline when the GitHub repo changes:
+#       trigger:
+#         branches:
+#           include:
+#             - main
+#             - develop
+#             - 'feature/*'
             
-# trigger:
-# - main
+trigger:
+- main
 
 pool:
   name: Azure Pipelines      
@@ -35,8 +35,8 @@ steps:
 - task: SonarCloudPrepare@3
   displayName: 'SonarCloud: Prepare (CLI mode)'
   inputs:
-    SonarCloud: 'sonarcloud'      # <- your service connection name
-    organization: 'agfs'
+    SonarCloud: 'scloud'      # <- your service connection name
+    organization: 'rafitest444'
     scannerMode: 'CLI'
     configMode: 'file'            # reads sonar-project.properties
 
