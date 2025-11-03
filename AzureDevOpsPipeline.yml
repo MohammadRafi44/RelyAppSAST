@@ -1,5 +1,22 @@
-trigger:
-- main
+# Build from GitHub repo: https://github.com/MohammadRafi44/RelyAppSAST
+
+resources:
+  repositories:
+    - repository: relyapp               # alias you will checkout below
+      type: github
+      name: MohammadRafi44/RelyAppSAST # owner/repo
+      ref: refs/heads/main
+      endpoint: github-connection      # <-- your GitHub service connection
+      # Trigger this pipeline when the GitHub repo changes:
+      trigger:
+        branches:
+          include:
+            - main
+            - develop
+            - 'feature/*'
+            
+# trigger:
+# - main
 
 pool:
   name: Azure Pipelines      
